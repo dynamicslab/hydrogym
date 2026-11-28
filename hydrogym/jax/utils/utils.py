@@ -71,19 +71,20 @@ def compute_velocity_fft(omega_hat, kx, ky):
 
 def dealiasing(advection_term):
     """
-    Adds the 2/3 aliasing technique to the velocity field, which
-    sets the last 1/3 high frequency Fourier modes to 0.
+    Apply the 2/3 dealiasing rule to a 2D field stored in rfft2/rfftn layout,
+    i.e. shape (Nx, Ny // 2 + 1) for a real (Nx, Ny) grid with even Ny.
     Reference: https://notes.yeshiwei.com/pseudo_spectral_method/algorithm.html
 
     Args:
-        vel_hat: velocity field in Fourier space
-    """
-    n, m = advection_term.shape[0], advection_term.shape[1]
-    kn, km = int(n // 2 * 2 // 3), int(m * 2 // 3)
-    advection_term.at[kn : 2 * kn, :].set(0.0)
-    advection_term.at[:, km:].set(0.0)
+        advection_term: Fourier coefficients in rfft layout, shape (Nx, Ny // 2 + 1)
 
-    return advection_term
+    Returns:
+        A new array with the aliased modes removed.
+    """
+    nx, ny_half = advection_term.shape[0], advection_term.shape[1]
+    ny = 2 * (ny_half - 1)
+    mask = dealias_mask_2_3(nx, ny)[:, :ny_half]
+    return advection_term * mask
 
 
 def compute_energy_mode(uhat, vhat, kx, ky, n, m):
