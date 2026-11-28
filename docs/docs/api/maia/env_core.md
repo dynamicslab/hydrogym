@@ -54,6 +54,9 @@ Initialize the MaiaFlowEnv environment.
   - probe_locations (list): Probe coordinate locations.
   - obs_normalization_strategy (str): One of 'U_inf', 'probewise_mean_std',
   'none', 'customized'.
+  - obs_normalization_seed (int): Optional. Seed of the random actions used to compute the
+  'probewise_mean_std' factors; set it (or store the printed factors and use 'customized')
+  to make the normalisation reproducible. Default: None (not reproducible).
   - obs_loc (list): Required if strategy is 'customized'.
   - obs_scale (list): Required if strategy is 'customized'.
   - nproc (int): Optional. Expected number of m-AIA solver
@@ -196,8 +199,8 @@ Advance the state of the environment by one step.
 
   Tuple of (observation, reward, terminated, truncated, info).
   terminated is always False (no in-band physics-failure signal);
-  truncated becomes True once the step budget
-  (max_episode_steps) is reached.
+  truncated becomes True once more than max_episode_steps steps have been
+  taken, so an episode has max_episode_steps + 1 steps.
 
 #### reset
 
@@ -330,7 +333,7 @@ Check if the episode is complete.
 
 **Returns**:
 
-  True if the episode has reached max_episode_steps.
+  True once `iter > max_episode_steps` (an episode has `max_episode_steps + 1` steps).
 
 #### close
 

@@ -14,6 +14,10 @@ import sys
 import time
 from typing import Any, NamedTuple, Sequence
 
+if len(os.sched_getaffinity(0)) < 4 and "xla_cpu_multi_thread_eigen" not in os.environ.get("XLA_FLAGS", ""):
+    # XLA's CPU thread pool can deadlock in the channel case on fewer than 4 CPUs (as in the run_*_docker.sh scripts)
+    os.environ["XLA_FLAGS"] = (os.environ.get("XLA_FLAGS", "") + " --xla_cpu_multi_thread_eigen=false").strip()
+
 import distrax
 import flax.linen as nn
 import flax.serialization

@@ -440,9 +440,7 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
                 self.maiaInterface.setControlProperties(self.convert_action(action=np.zeros(shape=self.num_inputs)))
             else:
                 self.maiaInterface.setControlProperties(
-                    self.convert_action(
-                        action=rng.uniform(-self.MAX_CONTROL, self.MAX_CONTROL, size=self.num_inputs)
-                    )
+                    self.convert_action(action=rng.uniform(-self.MAX_CONTROL, self.MAX_CONTROL, size=self.num_inputs))
                 )
 
             probes[i, :] = self._read_probes()

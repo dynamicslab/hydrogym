@@ -191,6 +191,9 @@ ignore = ["F401", "E731"]
 "examples/nekrs/wing/postprocess.py" = ["E402"]
 "examples/nekrs/wing/fit_utau.py" = ["E402"]
 "examples/nekrs/channel/client.py" = ["E402"]
+# imports after the XLA_FLAGS guard for the CPU thread pool
+"examples/jax/getting_started/2_channel/test_channel_env.py" = ["E402"]
+"examples/jax/getting_started/3_ppo/run_ppo.py" = ["E402"]
 
 [tool.isort]
 profile = "black"

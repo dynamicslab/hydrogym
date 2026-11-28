@@ -36,10 +36,10 @@ the historical IDs), `hydrogym-maia`, `hydrogym-nek`, `hydrogym-jaxfluids`.
   in `gym.make` would present a misleading API; use
   `hydrogym.jax.envs.*` directly (see docs/docs/developers/adding-a-solver.md,
   Pattern 3).
-  - The MAIA/NEK/JAX-Fluids IDs below are representative entry points, not an
-  exhaustive catalog: the HF Hub hosts many more environments per backend,
-  and each backend's own `from_hf` accepts any registered environment
-  name (see docs/docs/developers/adding-an-environment.md).
+  - Every environment of the catalogue (docs/docs/environments.md) that has data is registered under its
+  Hugging Face name: `hydrogym-maia/<name>-v0`, `hydrogym-nek/<name>-v0`, `hydrogym-jaxfluids/<name>-v0`; the
+  Firedrake flows are `hydrogym/<Flow>-v0` (the mesh and Reynolds number are flow_config entries). Each backend's own
+  `from_hf` accepts the same names.
 
 #### register\_all
 

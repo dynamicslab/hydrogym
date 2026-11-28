@@ -25,6 +25,7 @@ solver (e.g. `.MAIA_LB`). Used for automatic profile detection.
 - `required_files`:  Files that must exist for validation to pass.
 - `required_dirs`:   Directories that must exist and be non-empty.
 - `optional_files`:  Files that are logged but not required.
+- `download_ignore`: Hub path patterns inside the environment folder that are not downloaded.
 - `workspace_files`: `{source_filename: target_rel_path}` mapping used by
 `HFDataManager.prepare_working_directory` to create
 solver-specific symlinks in a run directory.

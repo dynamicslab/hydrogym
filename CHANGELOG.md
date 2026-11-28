@@ -53,8 +53,9 @@ Notable user-facing changes to HydroGym. Format loosely follows
   link of an environment is created atomically, so concurrent runs with the same cache do not fail.
 - Nek5000 examples: `prepare_workspace.py` takes the solver version (`--profile`) from the environment when it is
   not given; `gym_make_demo.py` takes `--local-dir` for offline use.
-- JAX run scripts: with fewer than 4 CPUs they set `XLA_FLAGS=--xla_cpu_multi_thread_eigen=false`, which avoids a
-  hang of the XLA CPU thread pool in the channel case.
+- JAX run scripts and the channel/PPO example scripts: with fewer than 4 CPUs they set
+  `XLA_FLAGS=--xla_cpu_multi_thread_eigen=false`, which avoids a hang of the XLA CPU thread pool in the channel case.
+- m-AIA `prepare_run.py`: `--dim` is only checked when given; a policy with a single case (the gust) refuses the other dimension.
 - Firedrake, JAX and Nek fixes for substepping, start-up order and configuration handling; `gymnax` pinned to `<1`;
   `navix>=4` in the JAX extras (Python >= 3.12), imported only by the Navix wrapper.
 

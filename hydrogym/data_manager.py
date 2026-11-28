@@ -307,7 +307,9 @@ class HFDataManager:
         self.repo_id = repo_id
         self.token = token
         self.revision = revision
-        self.resolved_revision: Optional[str] = None  # dataset commit of the last download (set by get_environment_path)
+        self.resolved_revision: Optional[str] = (
+            None  # dataset commit of the last download (set by get_environment_path)
+        )
         self.cache_dir = cache_dir or os.path.expanduser("~/.cache/hydrogym")
         # cache_dir as the user actually passed it (None when defaulted). Only
         # an explicitly-set cache_dir is forwarded to snapshot_download(); see

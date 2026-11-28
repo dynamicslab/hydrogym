@@ -59,8 +59,12 @@ def set_properties(path, values):
         fh.write(txt)
 
 
-def prepare(pid, work_dir, dim=2, env_dir=None, revision=None, copy_restart=None, file_role=None):
-    name = PC.env_name(pid, dim)
+def prepare(pid, work_dir, dim=None, env_dir=None, revision=None, copy_restart=None, file_role=None):
+    name = PC.env_name(pid, dim or 2)
+    if dim is not None and PC.env_dim(name) != dim:
+        raise SystemExit(
+            f"{pid} is released only as a {PC.env_dim(name)}D case ({name}); there is no {dim}D case of it"
+        )
     dim = PC.env_dim(name)
     pi = PC.load_for_run(pid, dim, file_role)
     src = os.path.abspath(env_dir) if env_dir else fetch_environment(name, revision)
@@ -120,7 +124,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--policy", required=True, help="policy id of policies/MANIFEST.yaml")
     ap.add_argument("--work-dir", required=True, help="run directory to create")
-    ap.add_argument("--dim", type=int, default=2, choices=(2, 3), help="2D or 3D target case (gust policies)")
+    ap.add_argument(
+        "--dim", type=int, default=None, choices=(2, 3), help="2D or 3D target case (default: the case of the policy)"
+    )
     ap.add_argument("--env-dir", default=None, help="local copy of the environment folder (instead of the HF Hub)")
     ap.add_argument("--hf-revision", default=None, help="HF dataset revision to use")
     ap.add_argument("--copy-restart", action="store_true", default=None, help="copy also restarts larger than 2 GB")
@@ -136,7 +142,10 @@ def main():
     print(f"  cd {work}")
     # GPU image: one m-AIA rank per GPU (2D: 1, 3D: 4 GPUs); with the CPU build use one rank per core
     n = 1 if a.dim == 2 and "_3d_" not in a.policy else 4
-    print(f"  mpirun -np 1 python {here}/run_policy.py --policy {a.policy} --out run.npz : -np {n} maia properties_run.toml --silent")
+    print(
+        f"  mpirun -np 1 python {here}/run_policy.py --policy {a.policy} --out run.npz"
+        f" : -np {n} maia properties_run.toml --silent"
+    )
     print("  (with fewer cores than ranks: mpirun --bind-to none --oversubscribe ...; run_example.sh does all of this)")
 
 
