@@ -9,7 +9,7 @@ fields:
   observation: 'probes_file: observation probe coordinates in probes/'
   action: 'scale_2d_to_3d: 3D command = clip(scale_2d_to_3d * a, -1, 1)'
   loader: format of load_policy.py, the role of the file it reads, max_control (command = a * max_control)
-  files: role, path relative to this folder, sha256, size in bytes, whether tracked in git
+  files: role, path relative to this folder, sha256, size in bytes, whether tracked in git (as a Git LFS file)
 policies:
 - id: pinball_2d_re150/ppo/seed2
   group: pinball

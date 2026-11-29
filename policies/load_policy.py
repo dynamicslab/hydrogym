@@ -56,6 +56,26 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "MANIFEST.yaml")
+LFS_POINTER_PREFIX = b"version https://git-lfs"
+
+
+def _is_lfs_pointer(path):
+    """True if path is a Git LFS pointer file: the policy files are Git LFS files, and a checkout without git-lfs holds
+    small text pointers instead of them"""
+    try:
+        with open(path, "rb") as f:
+            return f.read(len(LFS_POINTER_PREFIX)) == LFS_POINTER_PREFIX
+    except OSError:
+        return False
+
+
+def _check_not_lfs_pointer(path):
+    """raise RuntimeError with the commands to run if path is a Git LFS pointer file"""
+    if _is_lfs_pointer(path):
+        raise RuntimeError(
+            f"{path} is a Git LFS pointer, not the policy file itself. Install Git LFS and run "
+            "`git lfs install && git lfs pull` in the HydroGym checkout."
+        )
 
 
 # ------------------------------------------------------------------------------------------------ manifest
@@ -94,6 +114,7 @@ def _file(e, role):
                 if os.path.exists(alt):
                     return alt
                 raise FileNotFoundError(f"{p} (large files live in policies/_large/, not in git)")
+            _check_not_lfs_pointer(p)
             return p
     return None
 
@@ -487,6 +508,7 @@ def main(argv=None):
         bad = 0
         rng = np.random.default_rng(0)
         for p in man["policies"]:
+            pointers = 0
             for f in p["files"]:
                 path = os.path.join(HERE, f["path"])
                 if not os.path.exists(path):
@@ -495,11 +517,16 @@ def main(argv=None):
                     print("MISSING", f["path"])
                     bad += 1
                     continue
+                if _is_lfs_pointer(path):
+                    print("GIT LFS POINTER (run 'git lfs install && git lfs pull')", f["path"])
+                    bad += 1
+                    pointers += 1
+                    continue
                 if os.path.getsize(path) != f["size_bytes"] or _sha(path) != f["sha256"]:
                     print("SIZE/SHA256 MISMATCH", f["path"])
                     bad += 1
             fmt = (p.get("loader") or {}).get("format")
-            if fmt in LOADERS:
+            if fmt in LOADERS and not pointers:
                 y = np.asarray(_smoke(load_policy(p["id"]), rng))
                 if not np.all(np.isfinite(y)) or np.abs(y).max() > 1.0 + 1e-12:
                     print("BAD ACTION", p["id"], y)

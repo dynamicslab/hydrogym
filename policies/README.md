@@ -19,7 +19,7 @@ This folder holds policies for HydroGym environments:
 - `action.scale_2d_to_3d` (3D pinball): the 3D command is `clip(scale_2d_to_3d * a, -1, 1)`;
 - `loader`: the file format, the role of the file the loader reads and, where set, `max_control`
   (command = `a * max_control`);
-- `files`: role, path, sha256, size and whether the file is tracked in git.
+- `files`: role, path, sha256, size and whether the file is tracked in git (as a Git LFS file).
 
 Variant names: `ppo`, `td3`, `gppo` name the training algorithm; `_tuned` marks PPO policies with
 case-specific training settings; `td3_long` is a TD3 policy from a longer training run. On the NACA0012 wing, `td3`
@@ -122,6 +122,9 @@ released m-AIA selects, so that the probe -> cell mapping is the same in every m
 
 ## Files
 
-All files are tracked in git; the largest is 2.8 MB. Files larger than 20 MB would go to `policies/_large/`, which is
-listed in `.gitignore`. For the Kolmogorov policies, `kolmogorov_re40/*/seed30/params.msgpack` (role `weights_flax`)
+The files of the policies (everything in `<case>/<variant>/seed<k>/`) are tracked in git as
+[Git LFS](https://git-lfs.com) files: run `git lfs install` before cloning, or `git lfs pull` in an existing clone;
+otherwise they are small pointer files and `load_policy.py` stops with "... is a Git LFS pointer". `MANIFEST.yaml`,
+`load_policy.py` and `probes/` are ordinary files. The largest file is 2.8 MB. Files larger than 20 MB would go to
+`policies/_large/`, which is listed in `.gitignore`. For the Kolmogorov policies, `kolmogorov_re40/*/seed30/params.msgpack` (role `weights_flax`)
 holds the same weights in the format of the Flax trainers of `examples/jax/kolmogorov_gppo/`.

@@ -1,10 +1,3 @@
-{
- "id": "pinball_2d_re150/ppo/seed2",
- "hydrogym_env": "Pinball_2D_Re150",
- "env_settings": {
-  "max_control": 0.4,
-  "num_sim_substeps_per_actuation": 152,
-  "omega": 0.0
- },
- "loader": "jax_ppo_pkl"
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:992fa59d014a6b70426b8c4393b1fca10dd1c64d8981b06160a37324661d1384
+size 204
