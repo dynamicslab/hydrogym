@@ -103,6 +103,8 @@ for sub in Nek5000 Toolbox; do
     stage_submodule . "${HYDROGYM_REF}" "third_party/nek5000/solver/KTH_DRL_Framework/${sub}" \
         "${STAGE_DIR}/nek5000/solver/KTH_DRL_Framework/${sub}"
 done
+stage_submodule . "${HYDROGYM_REF}" third_party/nek5000/solver/DEC_DRL_Nek5000 \
+    "${STAGE_DIR}/nek5000/solver/DEC_DRL_Nek5000"
 # The solver sources are separate context directories, not again in hydrogym/
 # (the images link /opt/hydrogym/third_party/nek5000 to /opt/nek5000).
 rm -rf "${STAGE_DIR}/hydrogym/third_party/nekrs" "${STAGE_DIR}/hydrogym/third_party/m-AIA" \

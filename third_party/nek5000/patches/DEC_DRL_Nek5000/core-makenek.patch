@@ -1,0 +1,13 @@
+diff --git i/core/makenek w/core/makenek
+index 93122a0..062ccae 100755
+--- i/core/makenek
++++ w/core/makenek
+@@ -18,7 +18,7 @@ CC="mpicc"
+ # -----------------
+ 
+ # generic compiler flags
+-#G="-g"
++G="-g"
+ 
+ # pre-processor symbol list 
+ # (set PPLIST=? to get a list of available symbols)

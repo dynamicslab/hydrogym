@@ -1,0 +1,28 @@
+diff --git i/core/multimesh.f w/core/multimesh.f
+index ee3c4c2..f11a87f 100644
+--- i/core/multimesh.f
++++ w/core/multimesh.f
+@@ -21,13 +21,19 @@ C     Read from a file: number of sessions (nsessions),
+ C     session name (SESSION_MULT(n-1)),
+ C     number of pocessors in each session (npsess(n-1)) 
+ C     and path (PATH_MULT(n-1))
+-
++      
+ 
+       call mpi_initialized(mpi_is_initialized, ierr) !  Initialize MPI
++#ifdef YWDEBUG
++      print *, "[NEK] MPI IS INIT",mpi_is_initialized
++#endif
+       if ( mpi_is_initialized .eq. 0 ) call mpi_init (ierr)
+-
+-      call mpi_comm_size(mpi_comm_world,np_global,ierr)
+-      call mpi_comm_rank(mpi_comm_world,nid_global,ierr)
++      
++      call mpi_comm_dup(mpi_comm_world,intracomm,ierr)
++      call iniproc(intracomm)
++      
++      call mpi_comm_size(intracomm,np_global,ierr)
++      call mpi_comm_rank(intracomm,nid_global,ierr)
+ 
+       nid=nid_global
+       nekcomm=mpi_comm_world

@@ -4,7 +4,7 @@
 # NOTE: this runs during `docker build` (image build time), *before* the
 # workspace bind mount is attached, so /workspace isn't visible
 # here yet - and the actual case source now lives in-repo, under
-# third_party/nek5000/ (git submodules for Nek5000 core + KTH Toolbox, plus
+# third_party/nek5000/ (git submodules for the Nek5000 cores + KTH Toolbox, plus
 # the four case sources), not as something this script can fetch on its
 # own. The build therefore happens in postCreateCommand.sh instead, once
 # the mount is live and (assuming `git submodule update --init` has been

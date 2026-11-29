@@ -1,0 +1,24 @@
+diff --git i/core/singlmesh.f w/core/singlmesh.f
+index 3958c76..eb44bb9 100644
+--- i/core/singlmesh.f
++++ w/core/singlmesh.f
+@@ -7,12 +7,17 @@ c-----------------------------------------------------------------------
+ 
+ C     Find out the session name:
+ C
+-
++      
++      ! YW Modified here
++      ! print *, "[NEK] AT SINGLEMESH"
+       call mpi_initialized(mpi_is_initialized, ierr) !  Initialize MPI
++      ! print *, "[NEK] MPI IS INIT",mpi_is_initialized
+       if ( mpi_is_initialized .eq. 0 ) call mpi_init (ierr)
+ 
+-      call mpi_comm_dup(mpi_comm_world,intracomm,ierr)
++      call mpi_comm_dup(intracomm,intracomm,ierr)
++      ! print *, "MPI_COMM_DUP DONE"
+       call iniproc(intracomm)
++      ! print *, "INI PROC"
+ 
+       CALL BLANK(SESSION,132)
+       CALL BLANK(PATH   ,132)

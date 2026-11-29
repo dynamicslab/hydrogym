@@ -9,7 +9,7 @@ referenced as git submodules; the licence texts in the respective directories ar
 
 | Path | Component | Licence |
 |---|---|---|
-| `third_party/nek5000/solver/DEC_DRL_Nek5000/` | Nek5000 (UChicago Argonne, LLC), fork used by the Nek5000 environments | GNU GPL v3 or later (`LICENSE` in that directory) |
+| `third_party/nek5000/patches/` | patches to Nek5000 (UChicago Argonne, LLC) source files, applied to the Nek5000 submodules at build time | GNU GPL v3 or later, as the files they modify |
 | `third_party/nek5000/cases/*/` (files with a `Copyright : GPL` header, e.g. `naca0012_200k/stats/*.f`, `err_est.f`) | KTH case and statistics sources used by the Nek5000 cases | GPL, as stated in the file headers |
 | `hydrogym/jax/env_core.py` (wrappers), `examples/jax/getting_started/3_ppo/run_ppo.py` | adapted from PureJaxRL (Chris Lu, 2023) | Apache License 2.0 (`hydrogym/jax/LICENSE-purejaxrl`) |
 
@@ -20,7 +20,8 @@ binaries, the GPL terms apply to them.
 ## Git submodules (`.gitmodules`)
 
 `third_party/m-AIA` (m-AIA solver, LGPL-3.0), `third_party/nekrs` (NekRS), `third_party/firedrake` (Firedrake),
-`third_party/nek5000/solver/KTH_DRL_Framework/{Nek5000,Toolbox}` (Nek5000, KTH Toolbox) and `third_party/NekStatsPy`
+`third_party/nek5000/solver/KTH_DRL_Framework/{Nek5000,Toolbox}` (Nek5000, KTH Toolbox),
+`third_party/nek5000/solver/DEC_DRL_Nek5000` (Nek5000 v16.0.0, GNU GPL v3 or later) and `third_party/NekStatsPy`
 are separate projects with their own licences; see the licence file in each repository.
 
 ## Data

@@ -6,8 +6,8 @@
 # hydrogym/ (a `git archive` of the HydroGym revision, plus the NekRS channel
 # case files), build/ (the build scripts of this directory), nekrs/
 # (third_party/nekrs), maia/ (third_party/m-AIA with include/Eigen and
-# include/doctest) and nek5000/ (third_party/nek5000 with the KTH Nek5000 and
-# Toolbox submodules).
+# include/doctest) and nek5000/ (third_party/nek5000 with the KTH Nek5000,
+# Toolbox and DEC_DRL_Nek5000 submodules).
 #
 # GPU architectures (build arguments; build_release_images.sh sets them,
 # all_gpus: cc75-cc120 in one image):

@@ -1,0 +1,14 @@
+diff --git i/core/makenek.inc w/core/makenek.inc
+index 0c27472..8f1ab9a 100644
+--- i/core/makenek.inc
++++ w/core/makenek.inc
+@@ -214,7 +214,8 @@ case $F77comp in
+                ;;
+   *pathf*)      P="-r8 -cpp -fno-second-underscore"
+                ;;
+-  *ftn*)        P="-s default64 -eF"
++#  *ftn*)        P="-s default64 -eF"
++  *ftn*)        P="-r8 -fpconstant -fpp"
+                ;;
+   *xlf*)       P="-qrealsize=8 -qdpc=e -qsuffix=cpp=f"
+                PPPO="-WF,"

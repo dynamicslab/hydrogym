@@ -85,7 +85,7 @@ submodule doesn't already have one, and syncs its `PSTL` value to whatever
 `workspaceMount` binds the repo itself (`${localWorkspaceFolder}`) to
 `/workspace` in the container — no host-specific paths to edit. Every
 solver's source lives inside this one clone: `third_party/m-AIA` (MAIA,
-see caveat above), `third_party/nek5000` (Nek5000 core + KTH Toolbox +
+see caveat above), `third_party/nek5000` (Nek5000 cores + KTH Toolbox +
 case sources), `third_party/firedrake`.
 
 ## Release images: self-contained
@@ -180,8 +180,8 @@ GPU=1 .devcontainer/scripts/test_release_image.sh clagemann/hydrogym-nvhpc-26.5_
 
 The build context comes from `git archive` of `HYDROGYM_REF` plus the solver
 submodules it pins (`third_party/nekrs`, `third_party/m-AIA` with
-`include/Eigen` and `include/doctest`, the KTH Nek5000/Toolbox), so they must
-be initialised. HydroGym is the last layer of each image: a newer
+`include/Eigen` and `include/doctest`, the KTH Nek5000/Toolbox, the Nek5000
+v16.0.0 core `DEC_DRL_Nek5000`), so they must be initialised. HydroGym is the last layer of each image: a newer
 `HYDROGYM_REF` with the same solver pins and lock file only rebuilds that
 layer. A build takes several hours (NVHPC base image ~50 GB; m-AIA six
 times, NekRS; PETSc and Firedrake for the CPU image);
@@ -324,7 +324,8 @@ GPU_ARCH="gfx90a;gfx942" .devcontainer/scripts/build_rocm_image.sh
 
 The build context comes from `git archive` plus the solver submodules
 (`third_party/nekrs`, `third_party/m-AIA` with `include/Eigen` and
-`include/doctest`, the KTH Nek5000/Toolbox), so they must be initialised.
+`include/doctest`, the KTH Nek5000/Toolbox, the Nek5000 v16.0.0 core
+`DEC_DRL_Nek5000`), so they must be initialised.
 
 ## Gotchas
 

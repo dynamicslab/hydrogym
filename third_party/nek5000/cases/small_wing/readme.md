@@ -1,7 +1,8 @@
 # Small wing (NACA4412, Re_c = 75 000, AoA 5 deg, coarse mesh)
 
 Nek5000 case of the small NACA4412 wing with DRL coupling, built against the
-vendored core `../../solver/DEC_DRL_Nek5000` (see its VENDORED_README.md). The
+Nek5000 v16.0.0 core `../../solver/DEC_DRL_Nek5000` (a git submodule, patched
+with `../../patches/DEC_DRL_Nek5000/`, see the README.md there). The
 DRL and statistics sources follow the naca0012_200k case.
 
 ## Files
@@ -21,6 +22,9 @@ The initial fields are part of the HydroGym Hugging Face
 dataset (`NACA4412_3D_Re75000_AOA5`), not of this directory.
 
 ## Build
+
+Initialise the core submodule and apply its patches first (see
+`../../patches/DEC_DRL_Nek5000/README.md`), then
 
     ./compile_script small_wing
 

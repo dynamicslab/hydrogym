@@ -68,6 +68,8 @@ for sub in Nek5000 Toolbox; do
     stage_submodule . "${REF}" "third_party/nek5000/solver/KTH_DRL_Framework/${sub}" \
         "${STAGE_DIR}/nek5000/solver/KTH_DRL_Framework/${sub}"
 done
+stage_submodule . "${REF}" third_party/nek5000/solver/DEC_DRL_Nek5000 \
+    "${STAGE_DIR}/nek5000/solver/DEC_DRL_Nek5000"
 
 cp .devcontainer/base/extra-ca-certs/*.crt "${STAGE_DIR}/hydrogym/.devcontainer/base/extra-ca-certs/" 2>/dev/null || true
 for f in tcf.re2 rs6tcf0.f00004; do

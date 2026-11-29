@@ -5,13 +5,16 @@
 # (at image build time).
 #   NEK_ROOT/solver/KTH_DRL_Framework/Nek5000   (submodule, core solver)
 #   NEK_ROOT/solver/KTH_DRL_Framework/Toolbox   (submodule, KTH DRL toolbox)
-#   NEK_ROOT/solver/DEC_DRL_Nek5000/             (vendored copy, different,
-#                                                 older Nek5000 core - see
-#                                                 its VENDORED_README.md)
+#   NEK_ROOT/solver/DEC_DRL_Nek5000/             (submodule, different, older
+#                                                 Nek5000 core: upstream
+#                                                 v16.0.0)
+#   NEK_ROOT/patches/DEC_DRL_Nek5000/*.patch     (the DRL changes to that
+#                                                 core, one patch per file -
+#                                                 see the README.md there)
 #   NEK_ROOT/cases/<case>/                       (case source, committed)
 #
 # Two build flavors, mirroring the case's own committed compile_script. The
-# two cores above are NOT interchangeable (see DEC_DRL_Nek5000/VENDORED_README.md
+# two cores above are NOT interchangeable (see patches/DEC_DRL_Nek5000/README.md
 # for the structural reasons why) - each flavor must stay pointed at its own:
 #   - "kth":  mini_channel, large_channel - links against the KTH Toolbox
 #             for the frame/mntrlog/rprm/tsrs DRL hooks (nekconfig -build-dep
@@ -20,7 +23,7 @@
 #             NEK_CORE (KTH_DRL_Framework/Nek5000).
 #   - "dec":  naca0012_200k, small_wing - self-contained case source (no
 #             Toolbox dependency), built via the case's own compile_script,
-#             pointed at the vendored DEC_DRL_Nek5000 core via its override
+#             pointed at the patched DEC_DRL_Nek5000 core via its override
 #             arg. Uses NEK_CORE_DEC (DEC_DRL_Nek5000) - a distinctly-named
 #             variable from NEK_CORE on purpose, so the two can never be
 #             silently swapped in a future edit.
@@ -51,16 +54,17 @@ fi
 
 # Only the "dec" flavor (naca0012_200k, small_wing) needs NEK_CORE_DEC - the
 # "kth" flavor (mini_channel, large_channel) never touches it, so a missing
-# vendored copy shouldn't block cases that don't need it.
+# submodule checkout shouldn't block cases that don't need it.
 needs_dec=0
 case ",${CASES}," in
     *,naca0012_200k,*|*,small_wing,*) needs_dec=1 ;;
 esac
 if [[ ${needs_dec} -eq 1 && ! -d "${NEK_CORE_DEC}/core" ]]; then
     echo "WARNING: DEC_DRL_Nek5000 core not found at ${NEK_CORE_DEC}, but CASES=${CASES} requests a case that needs it."
-    echo "This is a vendored copy (not a submodule) - it should already be committed at third_party/nek5000/solver/DEC_DRL_Nek5000/. Check the checkout."
+    echo "Run 'git submodule update --init third_party/nek5000/solver/DEC_DRL_Nek5000' in the hydrogym repo on the host."
     echo "Dropping naca0012_200k/small_wing from this run; mini_channel/large_channel are unaffected."
     CASES="$(echo ",${CASES}," | sed -e 's/,naca0012_200k,/,/g' -e 's/,small_wing,/,/g' -e 's/^,//' -e 's/,$//')"
+    needs_dec=0
 fi
 
 chmod -R +x "${NEK_CORE}/bin" "${NEK_CORE}/core" "${TOOLBOX_SRC}" "${NEK_CORE_DEC}/core" 2>/dev/null || true
@@ -80,6 +84,35 @@ else
     echo "ERROR: could not apply ${DRIVE_PATCH} to ${NEK_CORE} (submodule pin changed?)."
     echo "Without it, mini_channel/large_channel hang at the DRL MPMD handshake."
     exit 1
+fi
+
+# NEK_CORE_DEC is a submodule pinned to plain upstream Nek5000 v16.0.0. The
+# DRL changes the wing cases need in that core (MPMD communicator split,
+# episode restart loop in the solve driver, ...) live as one patch per
+# modified file in patches/DEC_DRL_Nek5000/ and are applied to the checked-out
+# submodule here. Idempotent per patch: skips one whose reverse applies.
+if [[ ${needs_dec} -eq 1 ]]; then
+    DEC_PATCH_DIR="${NEK_ROOT}/patches/DEC_DRL_Nek5000"
+    shopt -s nullglob
+    dec_patches=("${DEC_PATCH_DIR}"/*.patch)
+    shopt -u nullglob
+    if [[ ${#dec_patches[@]} -eq 0 ]]; then
+        echo "ERROR: no patches found in ${DEC_PATCH_DIR}."
+        echo "Without them, the naca0012_200k/small_wing binaries have no DRL coupling."
+        exit 1
+    fi
+    for dec_patch in "${dec_patches[@]}"; do
+        if git -C "${NEK_CORE_DEC}" apply --reverse --check "${dec_patch}" 2>/dev/null; then
+            echo "DEC_DRL_Nek5000: $(basename "${dec_patch}") already applied."
+        # --whitespace=nowarn: the patched Fortran lines keep the trailing
+        # blanks of the original sources.
+        elif git -C "${NEK_CORE_DEC}" apply --whitespace=nowarn "${dec_patch}"; then
+            echo "DEC_DRL_Nek5000: applied $(basename "${dec_patch}")"
+        else
+            echo "ERROR: could not apply ${dec_patch} to ${NEK_CORE_DEC} (submodule pin changed?)."
+            exit 1
+        fi
+    done
 fi
 
 build_kth_case() {

@@ -9,7 +9,8 @@
 # hydrogym/ (a clean `git archive` of the repo plus the extra CA certificates
 # and the channel case files), nekrs/ (third_party/nekrs), maia/
 # (third_party/m-AIA with its Eigen and doctest submodules) and nek5000/
-# (third_party/nek5000 with the KTH Nek5000 and Toolbox submodules).
+# (third_party/nek5000 with the KTH Nek5000, Toolbox and DEC_DRL_Nek5000
+# submodules).
 #
 # One MPI for everything: UCX + Open MPI 5 (gcc/gfortran underneath) built
 # with ROCm support, so NEKRS_GPU_MPI can hand device buffers to MPI. NekRS

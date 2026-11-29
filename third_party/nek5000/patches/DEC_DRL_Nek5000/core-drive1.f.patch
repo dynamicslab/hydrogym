@@ -1,0 +1,69 @@
+diff --git i/core/drive1.f w/core/drive1.f
+index 897d50e..2acc3ed 100644
+--- i/core/drive1.f
++++ w/core/drive1.f
+@@ -29,7 +29,8 @@ c      COMMON /SCRCG/ DUMM10(LX1,LY1,LZ1,LELT,1)
+       real*8 t0, tpp
+ 
+       logical ifemati,ifsync_
+-
++      
++      ! print *, "[NEK] GET SESSION INFO"
+       call get_session_info(intracomm)
+ 
+       etimes = dnekclock()
+@@ -169,9 +170,15 @@ c-----------------------------------------------------------------------
+       include 'TSTEP'
+       include 'INPUT'
+       include 'CTIMER'
+-
++      
+       real*4 papi_mflops
+       integer*8 papi_flops
++      logical drl_check_s
++
++1998  call drl_if_restart(drl_check_s,2)
++      lastep = 0 ! Reset the steper
++      if (NID.eq.0) print *,"[NEK] Back to SOLV,init:",drl_check_s
++      call drl_chkpt_reset() ! Reload the restart file 
+ 
+       call nekgsync()
+ 
+@@ -196,14 +203,30 @@ c-----------------------------------------------------------------------
+       msteps = 1
+ 
+       do kstep=1,nsteps,msteps
+-         call nek__multi_advance(kstep,msteps)
+-         call userchk
+-         call prepost (.false.,'his')
+-         call in_situ_check()
+-         if (lastep .eq. 1) goto 1001
+-      enddo
+- 1001 lastep=1
++        call nek__multi_advance(kstep,msteps)
++        
++        ! YW: Modify here
++        !--------------------------
++        drl_check_s = .FALSE.
++        call userchk
++        call drl_if_restart(drl_check_s,0)
++#ifdef YWDEBUG
++        if (NID.eq.0) print *, "[NEK] IF QUIT",drl_check_s
++#endif
++        call nekgsync()
++        if (drl_check_s) then 
++        if (NID.eq.0) print *, "[NEK] QUIT SOLV LOOP"
++          lastep = 1
++        endif
++        !-------------------------
+ 
++        call prepost (.false.,'his')
++        call in_situ_check()
++        if (lastep .eq. 1) goto 1001
++      enddo
++      call nek_comm_settings(isyc,0)
++ 1001 lastep = 1
++      goto 1998
+ 
+       call nek_comm_settings(isyc,0)
+ 
