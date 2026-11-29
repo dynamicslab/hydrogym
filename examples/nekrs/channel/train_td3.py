@@ -1,6 +1,6 @@
 """
 TD3 on the NekRS channel, one agent per actuator with a shared policy, following
-examples/nek/getting_started/3_pettingzoo/train_sb3_pettingzoo.py and the runner block of
+examples/nek5000/getting_started/3_pettingzoo/train_sb3_pettingzoo.py and the runner block of
 pettingzoo_tcflarge_re207.yml (train every 300 actions, 64 gradient steps, lr 1e-3, tau 0.005, policy delay 2,
 target noise 0.2 / clip 0.5, action noise 0.1, nets qf [16, 16, 64], pi [8]).
 Episodes start from the snapshot library of the YAML (initial_conditions). Launch:

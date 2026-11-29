@@ -11,7 +11,7 @@ level resolution and the env_config-level override in _init_from_hf by
 stubbing out the HF-driven initialization with unittest.mock -- NekEnv
 itself is a plain gym.Env until its interfaces are wired to a solver.
 
-importorskip guards: hydrogym.nek.env pulls mpi4py/pandas/gymnasium.
+importorskip guards: hydrogym.nek5000.env pulls mpi4py/pandas/gymnasium.
 """
 
 from unittest.mock import patch
@@ -23,7 +23,7 @@ pytest.importorskip("omegaconf")
 pytest.importorskip("pandas")
 
 from hydrogym import core_external  # noqa: E402
-from hydrogym.nek.env import NekEnv  # noqa: E402
+from hydrogym.nek5000.env import NekEnv  # noqa: E402
 
 
 @pytest.fixture
@@ -65,7 +65,7 @@ class TestEnvConfigLevelOverride:
         """Run the REAL _init_from_hf, stubbing only its environment
         side-effects (HF download, config resolution, run folder I/O) --
         the env_config-level reward resolution under test stays live."""
-        from hydrogym.nek import env as nek_env_mod
+        from hydrogym.nek5000 import env as nek_env_mod
 
         (tmp_path / "config.yaml").write_text("env: {}\n")
 

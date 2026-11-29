@@ -39,7 +39,7 @@ class NekRSError(RuntimeError):
 
 
 def mpi_split(comm_world: MPI.Comm, nproc: Optional[int] = None) -> MPI.Comm:
-    """Inter-communicator between the controller (world rank 0) and the NekRS ranks (as hydrogym.nek.env)."""
+    """Inter-communicator between the controller (world rank 0) and the NekRS ranks (as hydrogym.nek5000.env)."""
     size = comm_world.Get_size()
     if size < 2:
         raise RuntimeError("Launch with MPMD: mpirun -n 1 python ... : -n N nekrs-mpmd ...")

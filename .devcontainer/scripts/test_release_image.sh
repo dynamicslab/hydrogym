@@ -97,10 +97,10 @@ python /opt/hydrogym/examples/firedrake/getting_started/train_sb3_firedrake.py -
 ls /tmp/sb3_logs
 '
 CMD[nek5000]='
-cd /opt/hydrogym/examples/nek/getting_started/1_nekenv_single
-rm -rf /tmp/nek && python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir /tmp/nek --cache-dir /root/.cache/hydrogym
-cd /tmp/nek
-mpirun --bind-to none --oversubscribe -np 1 python /opt/hydrogym/examples/nek/getting_started/1_nekenv_single/test_nek_direct.py \
+cd /opt/hydrogym/examples/nek5000/getting_started/1_nekenv_single
+rm -rf /tmp/nek5000 && python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir /tmp/nek5000 --cache-dir /root/.cache/hydrogym
+cd /tmp/nek5000
+mpirun --bind-to none --oversubscribe -np 1 python /opt/hydrogym/examples/nek5000/getting_started/1_nekenv_single/test_nek_direct.py \
     --env TCFmini_3D_Re180 --steps 3 --nproc 10 : -np 10 /opt/nek5000/cases/mini_channel/nek5000
 '
 CMD[maia]='

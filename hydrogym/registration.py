@@ -198,7 +198,7 @@ def _maia_make(environment_name: str, defaults: dict):
 
 def _nek_make(environment_name: str):
     def _make(**kwargs):
-        from hydrogym.nek.env import NekEnv
+        from hydrogym.nek5000.env import NekEnv
 
         if "nproc" not in kwargs:
             raise TypeError(

@@ -4,14 +4,14 @@ sidebar_position: 6
 
 # Time-Stepping with `integrate()`
 
-The [`integrate()`](../../api/nek/integrate) function provides a convenient time-stepping loop that drives a HydroGym environment with an arbitrary controller. The controller can be a trained SB3 model, a classical feedback law, or any Python callable that maps `(t, obs, env)` to an action array. This makes `integrate()` the natural tool for evaluating trained policies on longer rollouts and for comparing RL and classical control strategies under identical conditions.
+The [`integrate()`](../../api/nek5000/integrate) function provides a convenient time-stepping loop that drives a HydroGym environment with an arbitrary controller. The controller can be a trained SB3 model, a classical feedback law, or any Python callable that maps `(t, obs, env)` to an action array. This makes `integrate()` the natural tool for evaluating trained policies on longer rollouts and for comparing RL and classical control strategies under identical conditions.
 
-All scripts live in [`examples/nek/getting_started/5_hydrogym_control/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/5_hydrogym_control).
+All scripts live in [`examples/nek5000/getting_started/5_hydrogym_control/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/5_hydrogym_control).
 
 ## Basic usage
 
 ```python
-from hydrogym.nek import NekEnv, integrate
+from hydrogym.nek5000 import NekEnv, integrate
 
 env = NekEnv.from_hf("TCFmini_3D_Re180", nproc=10)
 
@@ -36,9 +36,9 @@ integrate(env, controller=model, num_steps=1000)
 
 | File | Purpose |
 |------|---------|
-| [`test_nek_env_controller.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/5_hydrogym_control/test_nek_env_controller.py) | Runs several classical controllers in sequence and prints the resulting rewards |
-| [`train_sb3_with_integrate.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/5_hydrogym_control/train_sb3_with_integrate.py) | Complete train → save → load → evaluate workflow, including a comparison between the trained policy and a classical baseline |
-| [`run_control_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/5_hydrogym_control/run_control_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
+| [`test_nek_env_controller.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/5_hydrogym_control/test_nek_env_controller.py) | Runs several classical controllers in sequence and prints the resulting rewards |
+| [`train_sb3_with_integrate.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/5_hydrogym_control/train_sb3_with_integrate.py) | Complete train → save → load → evaluate workflow, including a comparison between the trained policy and a classical baseline |
+| [`run_control_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/5_hydrogym_control/run_control_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
 
 ## Running the examples
 
@@ -108,7 +108,7 @@ integrate(env_eval, controller=model, num_steps=1000)
 The `train_sb3_with_integrate.py` script demonstrates the full lifecycle:
 
 ```python
-from hydrogym.nek import NekEnv, integrate
+from hydrogym.nek5000 import NekEnv, integrate
 from stable_baselines3 import PPO
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize

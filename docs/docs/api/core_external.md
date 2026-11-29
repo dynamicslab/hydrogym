@@ -22,8 +22,8 @@ per-solver tag protocol (the actual command/data messages) lives in each
 backend.
 
 Callers:
-- NekEnv (mixin `_split_mpmd_comm`); `hydrogym.nek.env.mpi_split` is
-re-exported from here, so `hydrogym.nek.mpi_split` remains available.
+- NekEnv (mixin `_split_mpmd_comm`); `hydrogym.nek5000.env.mpi_split` is
+re-exported from here, so `hydrogym.nek5000.mpi_split` remains available.
 - `MaiaInterface.init_comm` delegates its communicator setup to
 `split_comm_by_appnum` and assigns the results.
 

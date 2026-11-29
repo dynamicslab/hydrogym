@@ -26,7 +26,7 @@
 // usrwrk holds the actuation (u, v, w: slots 0..2, fieldOffset apart); hgnek::setup(k) appends k slots for the
 // case (hgnek::userSlot(i) = offset of slot 3 + i), e.g. a frozen far-field (see examples/nekrs/wing).
 //
-// Wire protocol (intercommunicator with the controller, created with tag 99 as in hydrogym/nek/env.py).
+// Wire protocol (intercommunicator with the controller, created with tag 99 as in hydrogym/nek5000/env.py).
 // Every request is   command (5 x MPI_CHAR, tag 22), int payload (MPI_INT, tag 23), double payload (tag 24)
 // Every reply is     ints [status, ...] (tag 25), doubles (tag 26), message (MPI_CHAR, tag 27, may be empty)
 // status 0 = ok (a non-empty message is a warning), otherwise the request was rejected and nothing changed.

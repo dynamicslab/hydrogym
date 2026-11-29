@@ -6,7 +6,7 @@ Nek solver side (no Nek binary needed). World rank 0 drives the environment
 methods; the other ranks play the solver exactly the way the Fortran side
 does: plain blocking point-to-point ``Send``/``Recv`` with the same
 (dest/tag) pairs as the production protocol (see ``tag_dict`` in
-``hydrogym.nek.env``). This checks the batched exchange's protocol contract:
+``hydrogym.nek5000.env``). This checks the batched exchange's protocol contract:
 same tags, same message contents, same per-source ordering, same buffer
 layout.
 
@@ -32,7 +32,7 @@ pytest.importorskip("pandas")
 
 from mpi4py import MPI  # noqa: E402
 
-from hydrogym.nek.env import NekEnv, tag_dict  # noqa: E402
+from hydrogym.nek5000.env import NekEnv, tag_dict  # noqa: E402
 
 WORLD = MPI.COMM_WORLD
 WORLD_SIZE = WORLD.Get_size()

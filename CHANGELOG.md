@@ -126,3 +126,8 @@ Notable user-facing changes to HydroGym. Format loosely follows
 
 ### Removed
 - `hydrogym.distributed` (empty package).
+
+### Renamed
+- The Nek5000 backend is `hydrogym.nek5000` (was `hydrogym.nek`), with its examples in `examples/nek5000/` and its API
+  pages under `api/nek5000/`, matching `hydrogym.nekrs`. Imports of `hydrogym.nek` have to be changed; the extra
+  `hydrogym[nek]` and the Gymnasium IDs `hydrogym-nek/<name>-v0` keep their names.

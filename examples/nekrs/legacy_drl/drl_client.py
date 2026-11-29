@@ -1,4 +1,4 @@
-"""Test controller for the NekRS DRL channel: drives the unchanged hydrogym.nek.NekEnv against NekRS.
+"""Test controller for the NekRS DRL channel: drives the unchanged hydrogym.nek5000.NekEnv against NekRS.
 
 Policies (all in HydroGym action units, i.e. before rescale_actions multiplies by ctrl_max_amp = 0.063):
   zero   a = 0                        (must reproduce the uncontrolled flow)
@@ -15,10 +15,10 @@ import time
 import numpy as np
 from omegaconf import OmegaConf
 
-from hydrogym.nek.env import NekEnv
+from hydrogym.nek5000.env import NekEnv
 
 p = argparse.ArgumentParser()
-p.add_argument("--conf", default="../../nek/configs/pettingzoo_tcflarge_re207.yml")
+p.add_argument("--conf", default="../../nek5000/configs/pettingzoo_tcflarge_re207.yml")
 p.add_argument("--nproc", type=int, required=True, help="number of NekRS ranks")
 p.add_argument("--totctrl", type=int, default=5760, help="must equal casedata totctrl in tcf.par")
 p.add_argument("--policy", choices=["zero", "oppo", "random"], default="zero")

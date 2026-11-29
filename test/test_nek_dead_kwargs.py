@@ -7,7 +7,7 @@ WALLTIME=100)`` has no effect) and names them.
 Same stubbing approach as test_nek_reward_aggregation.py: no MPI workers or
 HF download needed; NekEnv is a plain gym.Env until wired to a solver.
 
-pytest.importorskip guards: mpi4py/pandas via hydrogym.nek.env.
+pytest.importorskip guards: mpi4py/pandas via hydrogym.nek5000.env.
 """
 
 import pytest
@@ -16,7 +16,7 @@ pytest.importorskip("mpi4py")
 pytest.importorskip("omegaconf")
 pytest.importorskip("pandas")
 
-from hydrogym.nek.env import NekEnv  # noqa: E402
+from hydrogym.nek5000.env import NekEnv  # noqa: E402
 
 
 @pytest.fixture

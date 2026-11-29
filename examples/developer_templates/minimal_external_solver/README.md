@@ -19,6 +19,6 @@ mpirun -np 1 python controller.py ... : -np N ./your_solver
 
 Read `solver_env.py` top to bottom, then see
 `docs/docs/developers/adding-a-solver.md` (Pattern 2) for the full
-walkthrough. `hydrogym/maia/` and `hydrogym/nek/` are the production
+walkthrough. `hydrogym/maia/` and `hydrogym/nek5000/` are the production
 examples (real wire protocols, `close()` termination contract, workspace
 prep helpers).

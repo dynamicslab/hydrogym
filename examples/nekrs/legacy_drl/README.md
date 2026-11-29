@@ -1,7 +1,7 @@
 # NekRS DRL channel: HydroGym control interface
 
 The HydroGym Nek5000 coupling of TCFlarge_3D_Re207 (Nek5000 case `third_party/nek5000/cases/large_channel/drl/*.f`) ported to NekRS 26.0.
-- `hydrogym/nek/env.py` (`NekEnv`) is used unchanged.
+- `hydrogym/nek5000/env.py` (`NekEnv`) is used unchanged.
 - Every request (INTAL, STATE, CNTRL, EVOLV, RSETS, TERMN) has the same tags, counts, datatypes and timing as the Fortran.
 
 ## Files

@@ -7,7 +7,7 @@ sidebar_position: 1
 The controlled environments report the power their actuators put into the flow, in the units of their drag (or
 objective) coefficient, and can charge that power in the reward. The default `power_weight = 0` leaves the
 reward unchanged, so published configurations and results stay reproducible. Exception: the Nek5000 backend
-(`hydrogym.nek`) reports the power for the wing cases only and only when its configuration has a `power` section
+(`hydrogym.nek5000`) reports the power for the wing cases only and only when its configuration has a `power` section
 (the Hugging Face configurations of both wings have one; see [Environments](#environments)).
 
 The shared definitions live in `hydrogym.power` (`power_forms`, `transpiration_forms`, `PowerConfig`,
@@ -100,18 +100,18 @@ The JAX environments follow the gymnax API: `step` is jit-compiled, so the value
 | m-AIA `DRA2303SurfaceWave`, `ZPGTBLSurfaceWave` | travelling surface wave | power coefficient returned by the solver | scaling of the env's $C_D$ | $C_D$ |
 | m-AIA `DRA2303Jet`, `ZPGTBLJet` | jets of the structured finite-volume solver (bc1008, independent) | jets, per wall face in the solver, wall pressure extrapolated from 2 cells, $p_\mathrm{ref}$ = mean over the jets | scaling of the env's $C_D$ | $C_D$ |
 | NekRS wing and channel | wall transpiration, per GLL node | jets, point-wise; $p_\mathrm{ref}$ = spanwise mean per station | $U_\infty$, chord × span (wing) | $C_D$ |
-| Nek5000 wing cases (`hydrogym.nek`, `NACA0012_3D_Re200000_AOA0`, `NACA4412_3D_Re75000_AOA5`) | wall transpiration, per wall GLL node | jets, point-wise, as NekRS; $p_\mathrm{ref}$ = spanwise mean per station | `power.reference` (default: area of the wing faces) | – |
-| Nek5000 channels (`hydrogym.nek`) | wall transpiration | not available | – | – |
+| Nek5000 wing cases (`hydrogym.nek5000`, `NACA0012_3D_Re200000_AOA0`, `NACA4412_3D_Re75000_AOA5`) | wall transpiration, per wall GLL node | jets, point-wise, as NekRS; $p_\mathrm{ref}$ = spanwise mean per station | `power.reference` (default: area of the wing faces) | – |
+| Nek5000 channels (`hydrogym.nek5000`) | wall transpiration | not available | – | – |
 
 Notes:
 
 * Nek5000 wing cases: the power is computed in the solver (`drl/drl_power.f` of the case) from the imposed wall
-  velocity and the wall pressure at every GLL node of the wing faces, and returned to `hydrogym.nek` on the request
+  velocity and the wall pressure at every GLL node of the wing faces, and returned to `hydrogym.nek5000` on the request
   `POWER`. It is enabled by a `power` section in `environment_config.yaml` (keys of the table above and
   `reference: {velocity, length, span}` or `{velocity, area}`); the section sets `simulation.power_mode` (p096 of the
   `.rea` file: 1 every solver step, 2 end of the action), which the parameter writer of the case puts into the
   `.rea` file. The `.rea` files of both wing environments have p096 = 1, which returns both samplings. The executable must be built from a case that contains `drl/drl_power.f`; an older executable
-  does not answer `POWER`, and `hydrogym.nek` then stops with an error after `power.reply_timeout` (default 600 s). In the PettingZoo wrapper
+  does not answer `POWER`, and `hydrogym.nek5000` then stops with an error after `power.reply_timeout` (default 600 s). In the PettingZoo wrapper
   every agent's `info` holds the totals and its own signed value (`actuation_power_agent`).
 * The Firedrake `Cylinder` jets are a zero-net-mass-flux pair (a positive control blows through the upper jet and
   sucks through the lower one with the same flow rate), so the power is complete and gauge-independent. In

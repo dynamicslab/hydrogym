@@ -32,4 +32,4 @@ bash /workspace/.devcontainer/scripts/ensure_hydrogym.sh /opt/venvs/nek5000 nek
 echo ""
 echo "=== Nek5000 Post-Create Complete ==="
 echo "Case binaries: ${CASES_DIR}/<case>/nek5000"
-echo "Add a case's directory to PATH, or pass --nek-path explicitly, to use it from hydrogym.nek."
+echo "Add a case's directory to PATH, or pass --nek-path explicitly, to use it from hydrogym.nek5000."

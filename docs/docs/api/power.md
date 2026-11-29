@@ -7,7 +7,7 @@ Actuation power: definitions shared by all HydroGym backends.
 
 The controlled environments report the power their actuators put into the flow, in the units of their drag
 coefficient, and can optionally charge that power in the reward. With the default `power_weight = 0` the reward is
-unchanged. The Nek5000 backend (`hydrogym.nek`) reports it for its wing cases only, not for the channels.
+unchanged. The Nek5000 backend (`hydrogym.nek5000`) reports it for its wing cases only, not for the channels.
 
 Power put into the fluid by actuator `i` (one rotating body, one jet, one forcing mode or one wall patch):
 

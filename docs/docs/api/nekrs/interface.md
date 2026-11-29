@@ -31,7 +31,7 @@ A request was rejected by the solver (nothing was changed on the solver side).
 def mpi_split(comm_world: MPI.Comm, nproc: Optional[int] = None) -> MPI.Comm
 ```
 
-Inter-communicator between the controller (world rank 0) and the NekRS ranks (as hydrogym.nek.env).
+Inter-communicator between the controller (world rank 0) and the NekRS ranks (as hydrogym.nek5000.env).
 
 #### connect
 

@@ -10,13 +10,13 @@ This demo shows how to deploy multiple pre-trained control policies simultaneous
 This is an evaluation demo. No training is performed. The controllers and template values are illustrative and should not be used to draw physical conclusions about the wing case.
 :::
 
-All scripts live in [`examples/nek/getting_started/6_zeroshot_wing_demo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/6_zeroshot_wing_demo).
+All scripts live in [`examples/nek5000/getting_started/6_zeroshot_wing_demo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/6_zeroshot_wing_demo).
 
 ## What the demo does
 
-[`zeroshot_demo_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/6_zeroshot_wing_demo/zeroshot_demo_pettingzoo.py):
+[`zeroshot_demo_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/6_zeroshot_wing_demo/zeroshot_demo_pettingzoo.py):
 
-1. Loads a base [`NekEnv`](../../api/nek/env) via `NekEnv.from_hf("NACA4412_3D_Re75000_AOA5", nproc=12)` and wraps it with [`make_pettingzoo_env`](../../api/nek/pettingzoo_env).
+1. Loads a base [`NekEnv`](../../api/nek5000/env) via `NekEnv.from_hf("NACA4412_3D_Re75000_AOA5", nproc=12)` and wraps it with [`make_pettingzoo_env`](../../api/nek5000/pettingzoo_env).
 2. Reads the `POLICY_SPECS` list from the policy template (default: `meta_policy_small_wing_template.py`).
 3. Assigns each policy entry to the actuator agents whose chordwise coordinate falls within `x_range` and whose side matches `"SS"` (suction side, y > 0) or `"PS"` (pressure side, y < 0).
 4. Queries each controller every `drl_step` environment steps; between refreshes the last action is held constant for the assigned actuator group.
@@ -28,8 +28,8 @@ Actuator agents not assigned to any policy entry receive a zero action throughou
 ## PettingZoo rollout interface
 
 ```python
-from hydrogym.nek import NekEnv
-from hydrogym.nek.pettingzoo_env import make_pettingzoo_env
+from hydrogym.nek5000 import NekEnv
+from hydrogym.nek5000.pettingzoo_env import make_pettingzoo_env
 
 base_env = NekEnv.from_hf("NACA4412_3D_Re75000_AOA5", nproc=12)
 env = make_pettingzoo_env(base_env)
@@ -43,9 +43,9 @@ obs_dict, rewards_dict, terminations, truncations, infos = env.step(actions)
 
 | File | Purpose |
 |------|---------|
-| [`zeroshot_demo_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/6_zeroshot_wing_demo/zeroshot_demo_pettingzoo.py) | Multi-policy rollout demo |
-| [`meta_policy_small_wing_template.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/6_zeroshot_wing_demo/meta_policy_small_wing_template.py) | Template defining `ENV_NAME`, `NPROC`, and `POLICY_SPECS` |
-| [`run_pettingzoo_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/6_zeroshot_wing_demo/run_pettingzoo_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
+| [`zeroshot_demo_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/6_zeroshot_wing_demo/zeroshot_demo_pettingzoo.py) | Multi-policy rollout demo |
+| [`meta_policy_small_wing_template.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/6_zeroshot_wing_demo/meta_policy_small_wing_template.py) | Template defining `ENV_NAME`, `NPROC`, and `POLICY_SPECS` |
+| [`run_pettingzoo_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/6_zeroshot_wing_demo/run_pettingzoo_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
 
 ## Running the demo
 

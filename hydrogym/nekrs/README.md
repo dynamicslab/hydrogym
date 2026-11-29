@@ -12,7 +12,7 @@ hydrogym/nekrs/
   interface.py                NekRSInterface: MPI requests (m-AIA names: getProbeData, setControlProperties, ...)
   layout.py                   position blocks (list, file, grid, boundary_nodes, actuator_offset), footprints
   env.py                      NekRSFlowEnv (gymnasium.Env), YAML-driven
-  multiagent.py               one agent per actuator: hydrogym.nek NekParallelEnv / PettingZoo, SB3 VecEnv
+  multiagent.py               one agent per actuator: hydrogym.nek5000 NekParallelEnv / PettingZoo, SB3 VecEnv
   multisim.py                 several simulations of one case feeding a shared policy (MultiSimVecEnv)
   power.py                    actuator power of wall transpiration (hydrogym.power interface)
 examples/nekrs/
@@ -30,7 +30,7 @@ examples/nekrs/
     baselines.py                zero / opposition control from every initial condition of the library
     run.sh                      MPMD launch (host: through podman.sh)
     tests/                      under-resolution, reset and TD3 smoke tests
-  legacy_drl/                 NekRS port of the Nek5000 DRL coupling (unchanged hydrogym.nek.NekEnv)
+  legacy_drl/                 NekRS port of the Nek5000 DRL coupling (unchanged hydrogym.nek5000.NekEnv)
 ```
 
 ## Container
@@ -219,16 +219,16 @@ Low level: `iface.save_snapshot(slot)`, `reset_to_snapshot(slot)`, `reset_from_f
 ```python
 from hydrogym.nekrs.multiagent import make_parallel_env, make_pettingzoo_env, ParallelToVecEnv
 
-par = make_parallel_env(env)  # hydrogym.nek.parallel_env.NekParallelEnv if hydrogym is importable
+par = make_parallel_env(env)  # hydrogym.nek5000.parallel_env.NekParallelEnv if hydrogym is importable
 vec = ParallelToVecEnv(par)  # SB3 VecEnv, one sub-env per agent (as supersuit.pettingzoo_env_to_vec_env_v1)
 ```
 
-`NekRSFlowEnv` exposes what the hydrogym.nek wrappers expect from NekEnv: `actuator_info` (NID = rank,
+`NekRSFlowEnv` exposes what the hydrogym.nek5000 wrappers expect from NekEnv: `actuator_info` (NID = rank,
 GLLID = element, FACEID, ix, iy, iz), `n_actuators`, `obs_per_actuator`, `action_space` and
 `info["reward_per_actuator"]`. Agent names are therefore the same as with Nek5000. `make_pettingzoo_env` needs
 the `pettingzoo` package (in `hydrogym[nekrs]` and the HydroGym images); `ParallelToVecEnv` doesn't need it.
 
-`examples/nekrs/channel/train_td3.py` follows `examples/nek/getting_started/3_pettingzoo/train_sb3_pettingzoo.py`
+`examples/nekrs/channel/train_td3.py` follows `examples/nek5000/getting_started/3_pettingzoo/train_sb3_pettingzoo.py`
 and the runner block of `pettingzoo_tcflarge_re207.yml`. One difference: the action noise is drawn
 independently per agent (`VectorizedActionNoise`). A plain `NormalActionNoise` would broadcast one sample to
 all agents.

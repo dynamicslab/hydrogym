@@ -21,7 +21,7 @@ c     1  sampled after every solver step of an action (power_sampling
 c        mean, time-step weighted) and at its end,
 c     2  at the end of an action only (power_sampling end).
 c The values are sent on the request POWER. They are dimensional;
-c hydrogym.nek divides them by the reference power 0.5 rho U^3 A.
+c hydrogym.nek5000 divides them by the reference power 0.5 rho U^3 A.
 c=======================================================================
 
 c-----------------------------------------------------------------------

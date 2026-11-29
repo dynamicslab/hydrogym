@@ -9,7 +9,7 @@ environment side-effects stubbed out (same pattern as
 test_nek_reward_aggregation.py / test_hf_data_manager_token_revision.py) --
 no MPI workers or HF download needed.
 
-pytest.importorskip guards: mpi4py/pandas via hydrogym.nek.env.
+pytest.importorskip guards: mpi4py/pandas via hydrogym.nek5000.env.
 """
 
 import pytest
@@ -18,13 +18,13 @@ pytest.importorskip("mpi4py")
 pytest.importorskip("omegaconf")
 pytest.importorskip("pandas")
 
-from hydrogym.nek.env import NekEnv  # noqa: E402
+from hydrogym.nek5000.env import NekEnv  # noqa: E402
 
 
 @pytest.fixture
 def real_init_from_hf(monkeypatch, tmp_path):
     from hydrogym import core_external
-    from hydrogym.nek import env as nek_env_mod
+    from hydrogym.nek5000 import env as nek_env_mod
 
     (tmp_path / "config.yaml").write_text("env: {}\n")
     monkeypatch.setattr(nek_env_mod, "HFDataManager", lambda *a, **k: object())

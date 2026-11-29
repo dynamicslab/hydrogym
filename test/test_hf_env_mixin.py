@@ -198,7 +198,7 @@ class TestNekUsesMixin:
     simplified _resolve_configuration_file."""
 
     def test_uses_mixin_for_setup(self):
-        mod = pytest.importorskip("hydrogym.nek.env")
+        mod = pytest.importorskip("hydrogym.nek5000.env")
         assert issubclass(mod.NekEnv, HFEnvConfigMixin)
         assert "_setup_environment_data" not in vars(mod.NekEnv), "still overridden locally"
         assert mod.NekEnv.HF_CACHE_NAMESPACE == "nekgym"
@@ -208,8 +208,8 @@ class TestNekUsesMixin:
         assert "_resolve_configuration_file" in vars(mod.NekEnv)
 
     def test_config_error_is_shared_type(self):
-        mod = pytest.importorskip("hydrogym.nek.env")
-        # `from hydrogym.nek.env import ConfigError` / `hydrogym.nek.ConfigError`
+        mod = pytest.importorskip("hydrogym.nek5000.env")
+        # `from hydrogym.nek5000.env import ConfigError` / `hydrogym.nek5000.ConfigError`
         # resolves to the shared type
         assert mod.ConfigError is ConfigError
 

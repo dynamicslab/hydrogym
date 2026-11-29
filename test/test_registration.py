@@ -226,14 +226,14 @@ def fake_nek(monkeypatch):
     nek = _fake_module()
     env = _fake_module(NekEnv=FakeNekEnv)
     nek.env = env
-    monkeypatch.setitem(sys.modules, "hydrogym.nek", nek)
-    monkeypatch.setitem(sys.modules, "hydrogym.nek.env", env)
+    monkeypatch.setitem(sys.modules, "hydrogym.nek5000", nek)
+    monkeypatch.setitem(sys.modules, "hydrogym.nek5000.env", env)
     # Same hydrogym.__init__ lazy-loader caching risk as fake_maia/
-    # fake_firedrake/fake_jaxfluids above ("nek" is also in the parent's
+    # fake_firedrake/fake_jaxfluids above ("nek5000" is also in the parent's
     # lazy __getattr__ allowlist) -- defensive.
     import hydrogym as _hydrogym_pkg
 
-    monkeypatch.setattr(_hydrogym_pkg, "nek", nek, raising=False)
+    monkeypatch.setattr(_hydrogym_pkg, "nek5000", nek, raising=False)
     return captured
 
 

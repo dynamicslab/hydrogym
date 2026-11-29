@@ -222,7 +222,7 @@ class MySolverEnv(ExternalProcessEnvMixin, gym.Env): ...
   `MPI_SPLIT_LOG_PREFIX` ("[MPI_SPLIT] ").
 - **A documented `close()` contract**: when the episode or process ends
   you *must* send a termination message over the live communicator and
-  tear down your MPI resources — see `hydrogym/nek/env.py` and
+  tear down your MPI resources — see `hydrogym/nek5000/env.py` and
   `hydrogym/maia/env_core.py` for the two existing implementations. A
   backend that exits without telling the solver side deadlocks the MPMD
   job.

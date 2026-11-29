@@ -9,7 +9,7 @@ Config-parsing only: _apply_runtime_overrides is exercised on a bare NekEnv
 (object.__new__) with an OmegaConf tree -- no MPI workers, HF download, or
 solver needed.
 
-pytest.importorskip guards: mpi4py/pandas via hydrogym.nek.env.
+pytest.importorskip guards: mpi4py/pandas via hydrogym.nek5000.env.
 """
 
 import pytest
@@ -20,7 +20,7 @@ pytest.importorskip("pandas")
 
 from omegaconf import OmegaConf  # noqa: E402
 
-from hydrogym.nek.env import ConfigError, NekEnv  # noqa: E402
+from hydrogym.nek5000.env import ConfigError, NekEnv  # noqa: E402
 
 BASE_CONF = {
     "normalization": {"normalize_input": False},

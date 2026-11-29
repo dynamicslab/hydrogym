@@ -8,7 +8,7 @@ process exiting mid-step.
 No Nek solver or live MPI workers are needed: _evolve is exercised
 against a fake intercomm whose Recv returns a scripted CFL value.
 
-importorskip guards: hydrogym.nek.env pulls mpi4py/pandas/gymnasium.
+importorskip guards: hydrogym.nek5000.env pulls mpi4py/pandas/gymnasium.
 """
 
 import inspect
@@ -21,21 +21,21 @@ pytest.importorskip("mpi4py")
 pytest.importorskip("omegaconf")
 pytest.importorskip("pandas")
 
-from hydrogym.nek import NekDivergenceError  # noqa: E402
-from hydrogym.nek.env import NekEnv, tag_dict  # noqa: E402
+from hydrogym.nek5000 import NekDivergenceError  # noqa: E402
+from hydrogym.nek5000.env import NekEnv, tag_dict  # noqa: E402
 
 
 def test_exception_is_catchable_runtime_error():
     assert issubclass(NekDivergenceError, RuntimeError)
     # Also exported at the backend namespace level.
-    import hydrogym.nek as nek_pkg
+    import hydrogym.nek5000 as nek_pkg
 
     assert nek_pkg.NekDivergenceError is NekDivergenceError
 
 
 def test_no_bare_exit_calls():
-    """No bare `exit()` statements anywhere in nek/env.py."""
-    import hydrogym.nek.env as env_mod
+    """No bare `exit()` statements anywhere in nek5000/env.py."""
+    import hydrogym.nek5000.env as env_mod
 
     src = inspect.getsource(env_mod)
     assert re.search(r"^\s*exit\(\)", src, re.M) is None

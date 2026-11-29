@@ -21,7 +21,7 @@ or a GPU. It demonstrates:
     unknown-key warning).
 
 See docs/docs/developers/adding-a-solver.md for the full guide, and
-`hydrogym/maia/mpmd_interface.py` / `hydrogym/nek/env.py` for production
+`hydrogym/maia/mpmd_interface.py` / `hydrogym/nek5000/env.py` for production
 wire protocols.
 """
 
@@ -121,7 +121,7 @@ class StubSolverEnv(ExternalProcessEnvMixin, gym.Env):
     def close(self):
         """REQUIRED lifecycle contract: tell the solver side to terminate
         *before* this process exits, then free the communicator. Skipping
-        this deadlocks the rest of the MPMD job. See nek/env.py and
+        this deadlocks the rest of the MPMD job. See nek5000/env.py and
         maia/env_core.py for the two production implementations."""
         if self.sub_comm is not None:
             # e.g. self._send_command("termination", np.zeros(1))

@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-# Load the module by path: importing the hydrogym.nek package needs MPI and the Nek stack.
+# Load the module by path: importing the hydrogym.nek5000 package needs MPI and the Nek stack.
 _spec = importlib.util.spec_from_file_location(
-    "nek_shared_policy", Path(__file__).resolve().parents[1] / "hydrogym" / "nek" / "shared_policy.py"
+    "nek_shared_policy", Path(__file__).resolve().parents[1] / "hydrogym" / "nek5000" / "shared_policy.py"
 )
 shared_policy = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(shared_policy)

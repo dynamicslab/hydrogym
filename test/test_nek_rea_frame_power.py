@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("mpi4py")  # hydrogym.nek.env (imported by nek_utils) needs mpi4py and pandas
+pytest.importorskip("mpi4py")  # hydrogym.nek5000.env (imported by nek_utils) needs mpi4py and pandas
 pytest.importorskip("omegaconf")
 pytest.importorskip("pandas")
 from omegaconf import OmegaConf  # noqa: E402
 
-from hydrogym.nek.nek_lib.nek_utils import (  # noqa: E402
+from hydrogym.nek5000.nek_lib.nek_utils import (  # noqa: E402
     FRAME_CODES,
     NEK_INIT,
     power_mode,
@@ -81,8 +81,8 @@ def test_write_rea_from_config_before_launch(tmp_path, power, mode):
 
 def test_frame_default_is_the_wall_frame():
     """Without simulation.frame in the environment configuration the .rea gets the wall-tangent frame (p092 = 1)."""
-    from hydrogym.nek.configs import Config
-    from hydrogym.nek.nek_lib.nek_utils import _rea_value
+    from hydrogym.nek5000.configs import Config
+    from hydrogym.nek5000.nek_lib.nek_utils import _rea_value
 
     conf = OmegaConf.merge(OmegaConf.structured(Config()), {"simulation": {"CASENAME": "naca_wing"}})
     assert conf.simulation.frame == "wall"

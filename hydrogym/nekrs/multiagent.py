@@ -1,8 +1,8 @@
 """
-Multi-agent views of NekRSFlowEnv, one agent per actuator, as in hydrogym.nek:
+Multi-agent views of NekRSFlowEnv, one agent per actuator, as in hydrogym.nek5000:
 
-    par = make_parallel_env(env)       # dict API (hydrogym.nek.parallel_env.NekParallelEnv)
-    pz = make_pettingzoo_env(env)      # PettingZoo ParallelEnv (hydrogym.nek.pettingzoo_env)
+    par = make_parallel_env(env)       # dict API (hydrogym.nek5000.parallel_env.NekParallelEnv)
+    pz = make_pettingzoo_env(env)      # PettingZoo ParallelEnv (hydrogym.nek5000.pettingzoo_env)
 
 NekRSFlowEnv provides what these wrappers use from NekEnv: actuator_info (NID, GLLID, FACEID, ix, iy, iz ->
 agent names jet_np..._gid..._iface..._ix..._iy..._iz...), n_actuators, obs_per_actuator (observations are
@@ -18,7 +18,7 @@ import gymnasium as gym
 import numpy as np
 
 try:
-    from hydrogym.nek.parallel_env import NekParallelEnv as _HGParallel
+    from hydrogym.nek5000.parallel_env import NekParallelEnv as _HGParallel
 except Exception:  # hydrogym (or its Nek5000 dependencies) not installed
     _HGParallel = None
 
@@ -29,7 +29,7 @@ except ImportError:
 
 
 class NekRSParallelEnv:
-    """Dict-based multi-agent wrapper, same behaviour as hydrogym.nek.parallel_env.NekParallelEnv."""
+    """Dict-based multi-agent wrapper, same behaviour as hydrogym.nek5000.parallel_env.NekParallelEnv."""
 
     metadata = {"render_modes": []}
 
@@ -94,7 +94,7 @@ class NekRSParallelEnv:
 
 
 class NekRSPettingZooEnv(ParallelEnv):
-    """PettingZoo ParallelEnv on top of the dict wrapper (as hydrogym.nek.pettingzoo_env.NekPettingZooEnv)."""
+    """PettingZoo ParallelEnv on top of the dict wrapper (as hydrogym.nek5000.pettingzoo_env.NekPettingZooEnv)."""
 
     metadata = {"render_modes": [], "name": "nekrs_v1"}
 
@@ -132,7 +132,7 @@ class NekRSPettingZooEnv(ParallelEnv):
 class ParallelToVecEnv:
     """
     Stable-Baselines3 VecEnv with one sub-environment per agent (shared policy), the equivalent of
-    supersuit.pettingzoo_env_to_vec_env_v1 used by examples/nek/getting_started/3_pettingzoo.
+    supersuit.pettingzoo_env_to_vec_env_v1 used by examples/nek5000/getting_started/3_pettingzoo.
     All agents end their episode together; the reset is done here (SB3 auto-reset convention).
     """
 

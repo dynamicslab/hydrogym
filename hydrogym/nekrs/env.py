@@ -200,7 +200,7 @@ class NekRSFlowEnv(gym.Env):
         )
         self.amplitude = amp
         self.actuators = {"xyz": xyz, **extra, **res}
-        # grid identifiers of the actuators, as hydrogym.nek (agent names of NekParallelEnv); zeros for free jets
+        # grid identifiers of the actuators, as hydrogym.nek5000 (agent names of NekParallelEnv); zeros for free jets
         zeros = np.zeros(len(xyz), dtype=int)
         self.actuator_info = {
             "NID": np.asarray(extra.get("rank", zeros), dtype=int),

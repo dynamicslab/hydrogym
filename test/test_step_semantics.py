@@ -102,7 +102,7 @@ class TestMaiaStepSemantics:
 # Nek
 # ---------------------------------------------------------------------------
 
-from hydrogym.nek.env import NekEnv  # noqa: E402
+from hydrogym.nek5000.env import NekEnv  # noqa: E402
 
 
 def _make_nek_env(monkeypatch, flow_time=5.0, nb_interactions=3, tmax=10.0):

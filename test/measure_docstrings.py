@@ -29,11 +29,11 @@ DEFAULT_TARGETS = [
     "hydrogym/jax/solvers/base.py",
     "hydrogym/jax/envs/channel.py",
     "hydrogym/jax/envs/kolmogorov.py",
-    # Additional files. (hydrogym/nek/integrate.py is deliberately omitted.)
+    # Additional files. (hydrogym/nek5000/integrate.py is deliberately omitted.)
     "hydrogym/data_manager.py",
     "hydrogym/hf_env_mixin.py",
     "hydrogym/core_external.py",
-    "hydrogym/nek/env.py",
+    "hydrogym/nek5000/env.py",
     "hydrogym/maia/env_core.py",
     "hydrogym/jaxfluids/env_core.py",
 ]

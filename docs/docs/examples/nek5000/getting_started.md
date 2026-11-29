@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Getting Started with NEK5000
 
-This section covers HydroGym's NEK5000-based environments, from a simple single-agent setup to multi-agent training and zero-shot policy deployment. Each sub-page corresponds to a numbered subdirectory in [`examples/nek/getting_started/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started) and focuses on a distinct interface pattern.
+This section covers HydroGym's NEK5000-based environments, from a simple single-agent setup to multi-agent training and zero-shot policy deployment. Each sub-page corresponds to a numbered subdirectory in [`examples/nek5000/getting_started/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started) and focuses on a distinct interface pattern.
 
 :::note
 NEK5000 environments use MPMD (Multiple Program Multiple Data) execution: a Python controller process and one or more NEK5000 solver processes are launched together via `mpirun`. The colon syntax (`: -np N nek5000`) is specific to this launch pattern and is required for all NEK5000 examples.
@@ -14,12 +14,12 @@ NEK5000 environments use MPMD (Multiple Program Multiple Data) execution: a Pyth
 
 | Sub-page | Directory | Interface | SB3 direct? | Best for |
 |----------|-----------|-----------|-------------|----------|
-| [Single agent](./single_environment) | [`1_nekenv_single/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/1_nekenv_single) | [`NekEnv`](../../api/nek/env) | ✅ Yes | Single actuator, simple baselines |
-| [Parallel multi-agent](./parallel_environments) | [`2_parallel_env/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/2_parallel_env) | [`NekParallelEnv`](../../api/nek/parallel_env) | ⚠️ Needs wrapper | Independent multi-agent |
-| [PettingZoo](./pettingzoo) | [`3_pettingzoo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/3_pettingzoo) | PettingZoo + SuperSuit | ✅ Via SuperSuit | Production multi-agent training |
-| [HuggingFace Hub](./from_hf) | [`4_from_hf/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/4_from_hf) | `NekEnv.from_hf()` | ✅ Any type | Minimal configuration, recommended default |
-| [integrate()](./hydrogym_control) | [`5_hydrogym_control/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/5_hydrogym_control) | [`integrate()`](../../api/nek/integrate) | ✅ Pass model | Classical or RL evaluation |
-| [Zero-shot wing](./zeroshot_wing) | [`6_zeroshot_wing_demo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/6_zeroshot_wing_demo) | PettingZoo + MetaPolicy | ✅ Deployment only | Pre-trained multi-policy deployment |
+| [Single agent](./single_environment) | [`1_nekenv_single/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/1_nekenv_single) | [`NekEnv`](../../api/nek5000/env) | ✅ Yes | Single actuator, simple baselines |
+| [Parallel multi-agent](./parallel_environments) | [`2_parallel_env/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/2_parallel_env) | [`NekParallelEnv`](../../api/nek5000/parallel_env) | ⚠️ Needs wrapper | Independent multi-agent |
+| [PettingZoo](./pettingzoo) | [`3_pettingzoo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/3_pettingzoo) | PettingZoo + SuperSuit | ✅ Via SuperSuit | Production multi-agent training |
+| [HuggingFace Hub](./from_hf) | [`4_from_hf/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/4_from_hf) | `NekEnv.from_hf()` | ✅ Any type | Minimal configuration, recommended default |
+| [integrate()](./hydrogym_control) | [`5_hydrogym_control/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/5_hydrogym_control) | [`integrate()`](../../api/nek5000/integrate) | ✅ Pass model | Classical or RL evaluation |
+| [Zero-shot wing](./zeroshot_wing) | [`6_zeroshot_wing_demo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/6_zeroshot_wing_demo) | PettingZoo + MetaPolicy | ✅ Deployment only | Pre-trained multi-policy deployment |
 
 ## Choosing an interface
 

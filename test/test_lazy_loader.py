@@ -16,14 +16,14 @@ import pytest
 def test_all_lists_all_backend_names():
     import hydrogym
 
-    for backend in ("firedrake", "jax", "jaxfluids", "maia", "nek"):
+    for backend in ("firedrake", "jax", "jaxfluids", "maia", "nek5000"):
         assert backend in hydrogym.__all__
 
 
 @pytest.mark.parametrize("backend", ["jax", "jaxfluids"])
 def test_backend_resolves_via_attribute_access(backend: str):
     # Skip when the backend's own dependencies aren't installed (the lazy
-    # loader cannot import it without them). firedrake/maia/nek are not
+    # loader cannot import it without them). firedrake/maia/nek5000 are not
     # exercised here because they have MPI import side effects.
     pytest.importorskip(backend if backend == "jax" else "jaxfluids_rl" if backend == "jaxfluids" else backend)
 
@@ -39,7 +39,7 @@ def test_backend_resolves_via_attribute_access(backend: str):
 def test_lazy_loader_defers_import_until_attribute_access():
     # The whole point of __getattr__ is that a bare `import hydrogym` must
     # NOT eagerly import any backend (MPI-init safety in MPMD mode for
-    # maia/nek; heavy GPU imports for jax). Verify jax specifically: before
+    # maia/nek5000; heavy GPU imports for jax). Verify jax specifically: before
     # attribute access it must not be loaded.
     import hydrogym  # noqa: F401
 

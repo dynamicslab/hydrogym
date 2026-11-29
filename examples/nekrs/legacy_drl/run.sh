@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MPMD launch of the HydroGym controller (rank 0, unchanged hydrogym.nek.NekEnv) and NekRS (ranks 1..NP, one GPU
+# MPMD launch of the HydroGym controller (rank 0, unchanged hydrogym.nek5000.NekEnv) and NekRS (ranks 1..NP, one GPU
 # each) for the legacy DRL channel coupling in this directory. On the host it re-runs itself in the image through
 # ../podman.sh.
 # Usage: GPU=0 NP=1 RUN=runs/zero ./run.sh --policy zero --steps 20

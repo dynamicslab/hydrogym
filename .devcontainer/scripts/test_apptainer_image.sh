@@ -124,7 +124,7 @@ CMD[prepare]='
 # (copies of files from the read-only image are read-only)
 chmod -R u+w $HG_RUNS/nek_prepare $HG_RUNS/maia_prepare 2>/dev/null || true
 rm -rf $HG_RUNS/nek_prepare $HG_RUNS/maia_prepare
-cd /opt/hydrogym/examples/nek/getting_started/1_nekenv_single
+cd /opt/hydrogym/examples/nek5000/getting_started/1_nekenv_single
 python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir $HG_RUNS/nek_prepare --cache-dir $HOME/.cache/hydrogym
 # (NekEnv and the JAX-Fluids environments read from the default Hugging Face cache)
 python -c "from huggingface_hub import snapshot_download as d; d(\"dynamicslab/HydroGym-environments\", repo_type=\"dataset\", allow_patterns=[\"TCFmini_3D_Re180/*\", \"Nozzle2D_coarse/*\"])"
@@ -170,12 +170,12 @@ rm -rf \$HG_RUNS/nekrs_run
 NP=${NEKRS_NP} RUN=\$HG_RUNS/nekrs_run ./run.sh --policy oppo --steps 3
 "
 CMD[nek5000]='
-cd /opt/hydrogym/examples/nek/getting_started/1_nekenv_single
-chmod -R u+w $HG_RUNS/nek 2>/dev/null || true
-rm -rf $HG_RUNS/nek
-python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir $HG_RUNS/nek --cache-dir $HOME/.cache/hydrogym
-cd $HG_RUNS/nek
-mpirun --bind-to none -np 1 python /opt/hydrogym/examples/nek/getting_started/1_nekenv_single/test_nek_direct.py \
+cd /opt/hydrogym/examples/nek5000/getting_started/1_nekenv_single
+chmod -R u+w $HG_RUNS/nek5000 2>/dev/null || true
+rm -rf $HG_RUNS/nek5000
+python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir $HG_RUNS/nek5000 --cache-dir $HOME/.cache/hydrogym
+cd $HG_RUNS/nek5000
+mpirun --bind-to none -np 1 python /opt/hydrogym/examples/nek5000/getting_started/1_nekenv_single/test_nek_direct.py \
     --env TCFmini_3D_Re180 --steps 3 --nproc 10 : -np 10 /opt/nek5000/cases/mini_channel/nek5000
 '
 CMD[jax]='

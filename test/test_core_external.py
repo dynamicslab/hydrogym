@@ -85,7 +85,7 @@ class TestExternalProcessEnvMixin:
 
 class TestBackendWiring:
     def test_nek_env_uses_mixin(self):
-        mod = pytest.importorskip("hydrogym.nek.env")
+        mod = pytest.importorskip("hydrogym.nek5000.env")
         assert issubclass(mod.NekEnv, ExternalProcessEnvMixin)
         # The split goes through the mixin extension point
         assert "_split_mpmd_comm" not in vars(mod.NekEnv), "NekEnv overrides the mixin split"
@@ -94,9 +94,9 @@ class TestBackendWiring:
         assert "remote_leader" not in src, "split handshake should live only in core_external"
 
     def test_nek_mpi_split_reexport_identity(self):
-        # hydrogym.nek.mpi_split resolves to the shared
+        # hydrogym.nek5000.mpi_split resolves to the shared
         # implementation (public API + monkeypatch idiom).
-        nek_init = pytest.importorskip("hydrogym.nek")
+        nek_init = pytest.importorskip("hydrogym.nek5000")
         assert nek_init.mpi_split is mpi_split
 
     def test_maia_init_comm_delegates(self):

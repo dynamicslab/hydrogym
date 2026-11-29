@@ -16,7 +16,7 @@ def __getattr__(name):
     """Lazy import submodules to avoid MPI conflicts."""
     import importlib
 
-    if name in ("firedrake", "jax", "jaxfluids", "maia", "nek", "nekrs"):
+    if name in ("firedrake", "jax", "jaxfluids", "maia", "nek5000", "nekrs"):
         # Use importlib to import the submodule
         module = importlib.import_module(f".{name}", package=__name__)
         # Cache it in globals to avoid re-importing
@@ -36,6 +36,6 @@ __all__ = [
     "jax",
     "jaxfluids",
     "maia",
-    "nek",
+    "nek5000",
     "nekrs",
 ]

@@ -54,7 +54,7 @@ The exact same shape works for every gymnasium-API backend — only the id
 
 Runnable reference scripts for each: [`examples/firedrake/getting_started/gym_make_demo.py`](examples/firedrake/getting_started/gym_make_demo.py),
 [`examples/maia/getting_started/gym_make_demo.py`](examples/maia/getting_started/gym_make_demo.py),
-[`examples/nek/getting_started/gym_make_demo.py`](examples/nek/getting_started/gym_make_demo.py),
+[`examples/nek5000/getting_started/gym_make_demo.py`](examples/nek5000/getting_started/gym_make_demo.py),
 [`examples/jaxfluids/gym_make_demo.py`](examples/jaxfluids/gym_make_demo.py).
 
 `gym.make()` accepts the same settings as the classes — pass `env_config={...}` (Firedrake,
@@ -85,7 +85,7 @@ solver access, open-loop control, custom flow/solver classes, or anything
   bare flow object for non-RL workflows (steady-state solves, stability
   analysis) — see [`examples/firedrake/advanced/`](examples/firedrake/advanced/).
 - **MAIA**: `hydrogym.maia.from_hf(...)` — see [`examples/maia/getting_started/test_maia_env.py`](examples/maia/getting_started/test_maia_env.py).
-- **NEK5000**: `hydrogym.nek.NekEnv.from_hf(...)` / `NekEnv(env_config=...)` — see [`examples/nek/getting_started/`](examples/nek/getting_started/).
+- **NEK5000**: `hydrogym.nek5000.NekEnv.from_hf(...)` / `NekEnv(env_config=...)` — see [`examples/nek5000/getting_started/`](examples/nek5000/getting_started/).
 - **JAX-Fluids**: `hydrogym.jaxfluids.envs.Nozzle2D(env_config=...)` directly.
 - **JAX**: the functional API is always the entry point (there is no
   higher-level wrapper to bypass) — see [`examples/jax/getting_started/`](examples/jax/getting_started/).
@@ -233,10 +233,10 @@ cd examples/maia/getting_started
 
 ### NEK5000 Examples
 
-See [examples/nek/getting_started/](examples/nek/getting_started/) for interface patterns.
+See [examples/nek5000/getting_started/](examples/nek5000/getting_started/) for interface patterns.
 
 ```bash
-cd examples/nek/getting_started
+cd examples/nek5000/getting_started
 
 # Test single-agent environment
 cd 1_nekenv_single

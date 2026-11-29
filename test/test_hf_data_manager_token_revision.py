@@ -152,7 +152,7 @@ class TestNekEnvConfigThreading:
         pytest.importorskip("mpi4py")
         pytest.importorskip("pandas")
         pytest.importorskip("omegaconf")
-        from hydrogym.nek import env as nek_env_mod
+        from hydrogym.nek5000 import env as nek_env_mod
 
         recorded = {}
 

@@ -21,7 +21,7 @@ pytest.importorskip("pandas")
 from mpi4py import MPI  # noqa: E402
 from omegaconf import OmegaConf  # noqa: E402
 
-from hydrogym.nek.env import NekEnv, tag_dict  # noqa: E402
+from hydrogym.nek5000.env import NekEnv, tag_dict  # noqa: E402
 
 WORLD = MPI.COMM_WORLD
 if WORLD.Get_size() < 2:

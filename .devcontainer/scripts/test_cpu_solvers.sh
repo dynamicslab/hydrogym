@@ -87,7 +87,7 @@ export OMP_NUM_THREADS=1
 # the downloaded packaged env does not carry its own - see header comment,
 # this may legitimately not match TCFmini_3D_Re180 and fail for that reason.
 export PATH="/workspace/third_party/nek5000/cases/mini_channel:${PATH}"
-cd /workspace/examples/nek/getting_started/1_nekenv_single
+cd /workspace/examples/nek5000/getting_started/1_nekenv_single
 rm -rf ci_test_run
 python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir ./ci_test_run --cache-dir "$HOME/.cache/hydrogym"
 cd ci_test_run
@@ -110,7 +110,7 @@ set -e
 source /opt/venvs/nek5000/bin/activate
 export OMP_NUM_THREADS=1
 export PATH="/workspace/third_party/nek5000/cases/small_wing:${PATH}"
-cd /workspace/examples/nek/getting_started/1_nekenv_single
+cd /workspace/examples/nek5000/getting_started/1_nekenv_single
 rm -rf ci_test_wing
 python ../prepare_workspace.py --env NACA4412_3D_Re75000_AOA5 --work-dir ./ci_test_wing --cache-dir "$HOME/.cache/hydrogym" --profile NEK5000_v17
 cd ci_test_wing

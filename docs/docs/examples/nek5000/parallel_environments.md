@@ -4,14 +4,14 @@ sidebar_position: 3
 
 # Parallel Multi-Agent Interface
 
-[`NekParallelEnv`](../../api/nek/parallel_env) wraps a base [`NekEnv`](../../api/nek/env) and exposes a dictionary-based multi-agent API in which each actuator is treated as an independent agent. Every agent receives its own observation array, produces its own scalar action, and can be assigned a per-agent reward signal.
+[`NekParallelEnv`](../../api/nek5000/parallel_env) wraps a base [`NekEnv`](../../api/nek5000/env) and exposes a dictionary-based multi-agent API in which each actuator is treated as an independent agent. Every agent receives its own observation array, produces its own scalar action, and can be assigned a per-agent reward signal.
 
-All scripts live in [`examples/nek/getting_started/2_parallel_env/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/2_parallel_env).
+All scripts live in [`examples/nek5000/getting_started/2_parallel_env/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/2_parallel_env).
 
 ## Creating an environment
 
 ```python
-from hydrogym.nek import NekEnv, NekParallelEnv
+from hydrogym.nek5000 import NekEnv, NekParallelEnv
 
 env_config = {"environment_name": "TCFmini_3D_Re180", "nproc": 10}
 base_env = NekEnv(env_config=env_config)
@@ -31,9 +31,9 @@ Each `'agent_N'` key corresponds to one actuator degree of freedom in the underl
 
 | File | Purpose |
 |------|---------|
-| [`test_nek_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/2_parallel_env/test_nek_parallel.py) | Runs the dict-based multi-agent interface with zero actions, printing per-agent observations and rewards |
-| [`train_sb3_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/2_parallel_env/train_sb3_parallel.py) | Demonstrates a DIY centralised wrapper that concatenates all agents into a single array, enabling direct SB3 training |
-| [`run_parallel_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/2_parallel_env/run_parallel_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
+| [`test_nek_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/2_parallel_env/test_nek_parallel.py) | Runs the dict-based multi-agent interface with zero actions, printing per-agent observations and rewards |
+| [`train_sb3_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/2_parallel_env/train_sb3_parallel.py) | Demonstrates a DIY centralised wrapper that concatenates all agents into a single array, enabling direct SB3 training |
+| [`run_parallel_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/2_parallel_env/run_parallel_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
 
 ## Running the examples
 
@@ -55,7 +55,7 @@ mpirun -np 1 python ../train_sb3_parallel.py \
 
 `NekParallelEnv` is **not** directly compatible with SB3 because SB3 expects a flat NumPy array for observations, not a dictionary. Two approaches are shown in the examples:
 
-**DIY centralised wrapper** (shown in [`train_sb3_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/2_parallel_env/train_sb3_parallel.py)) — manually concatenates all agent observations into one array and splits the policy output back into per-agent actions. This is an educational approach that makes the data flow explicit, at the cost of ~50 lines of wrapper code.
+**DIY centralised wrapper** (shown in [`train_sb3_parallel.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/2_parallel_env/train_sb3_parallel.py)) — manually concatenates all agent observations into one array and splits the policy output back into per-agent actions. This is an educational approach that makes the data flow explicit, at the cost of ~50 lines of wrapper code.
 
 **SuperSuit** (shown in the [PettingZoo](./pettingzoo) page) — the production-ready approach. SuperSuit provides a single `pettingzoo_env_to_vec_env_v1` call that handles observation padding, action-space normalisation, and agent-termination logic, converting the multi-agent environment into an SB3-compatible vectorised environment in a few lines.
 
