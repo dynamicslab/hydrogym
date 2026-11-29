@@ -208,6 +208,16 @@ for case in "${CASE_LIST[@]}"; do
         continue
     fi
 
+    # The case sources (*.usr, *.par) are Git LFS files, like the meshes: a
+    # checkout without git-lfs has only the pointer text, which makenek would
+    # hand to the compiler.
+    lfs_pointers="$(grep -lI '^version https://git-lfs' "${CASE_DIR}"/*.usr "${CASE_DIR}"/*.par 2>/dev/null || true)"
+    if [[ -n "${lfs_pointers}" ]]; then
+        echo "ERROR: Git LFS pointer files instead of the case sources (install git-lfs, run 'git lfs pull' in the hydrogym repo):"
+        echo "${lfs_pointers}"
+        exit 1
+    fi
+
     echo "=== Building Nek5000 case: ${case} ==="
     # Each case builds in its own subshell: build_kth_case exports FC/CC/
     # TOOLBOX_INC etc (needed since Nek5000's generated makefile reads them

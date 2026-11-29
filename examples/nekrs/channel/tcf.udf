@@ -1,31 +1,3 @@
-// Turbulent open channel with the generic HydroGym control interface: everything lives in the header,
-// the case only maps the controller's wall velocity onto the actuated boundaries.
-#include "../../../hydrogym/nekrs/udf/hydrogym_nekrs.hpp"
-
-#ifdef __okl__
-
-void udfDirichlet(bcData *bc)
-{
-  if (isField("fluid velocity")) {
-    bc->uxFluid = bc->usrwrk[bc->idxVol + 0 * bc->fieldOffset];
-    bc->uyFluid = bc->usrwrk[bc->idxVol + 1 * bc->fieldOffset];
-    bc->uzFluid = bc->usrwrk[bc->idxVol + 2 * bc->fieldOffset];
-  }
-}
-
-#endif
-
-void UDF_Setup0(MPI_Comm comm, setupAide &options)
-{
-  hgnek::setup0();
-}
-
-void UDF_Setup()
-{
-  hgnek::setup();
-}
-
-void UDF_ExecuteStep(double time, int tstep)
-{
-  hgnek::executeStep(time, tstep);
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:6d06d5a881f4945564c993af44b2f7ad83921b84bddfe7fe0b0f44733d85fe62
+size 734

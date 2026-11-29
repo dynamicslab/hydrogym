@@ -94,7 +94,7 @@ a backend leave that build unchanged, so all of them can be applied everywhere.
 git clone https://github.com/dynamicslab/hydrogym.git hydrogym && cd hydrogym
 git submodule update --init third_party/nekrs           # v26.0
 git -C third_party/nekrs describe --tags                # -> v26.0
-git lfs install && git lfs pull                         # wing mesh (channel: not needed)
+git lfs install && git lfs pull                         # case files (*.par, *.udf, *.usr) and the wing mesh
 export REPO=$PWD
 ```
 

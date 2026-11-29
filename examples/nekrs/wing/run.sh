@@ -39,6 +39,12 @@ RE2="$REPO/third_party/nek5000/cases/naca0012_200k/naca_wing.re2"
 if head -c 8 "$RE2" | grep -q '^version'; then
   echo "[run.sh] $RE2 is a Git LFS pointer: run 'git lfs pull' in $REPO"; exit 1
 fi
+# the case files (*.par, *.udf, *.usr) are Git LFS files: a checkout without git-lfs has only the pointer text
+for F in "$HERE"/*.par "$HERE"/*.udf "$HERE"/*.usr; do
+  if head -c 8 "$F" | grep -q '^version'; then
+    echo "[run.sh] $F is a Git LFS pointer: run 'git lfs install && git lfs pull' in the HydroGym checkout"; exit 1
+  fi
+done
 # Python of the HydroGym images (/opt/venvs/hydrogym, also reachable as /opt/venvs/nekrs); PY=... for another one
 PY=${PY:-/opt/venvs/nekrs/bin/python}
 mkdir -p "$RUN"

@@ -88,6 +88,7 @@ Notable user-facing changes to HydroGym. Format loosely follows
 - Firedrake cavity examples: `sine-forcing.py` restarts from the checkpoint of `unsteady.py`.
 - JAX PPO example: PureJaxRL licence and attribution.
 - Nek5000 cases: unused source variants, build products and private build paths removed; mesh map files in Git LFS.
+- Nek5000 and NekRS case sources (`*.usr`, `*.par`, `*.udf`) in Git LFS.
 - Policy loader: a pickle that is listed in `policies/MANIFEST.yaml` is unpickled only if its SHA-256 matches.
 - m-AIA released-policy example: solver output is silent by default (`MAIA_ARGS`), the printed launch command matches
   `run_example.sh`, and the README lists the evaluation protocol (roll-out, window, normalisation) of every case.

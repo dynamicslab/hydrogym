@@ -17,6 +17,12 @@ fi
 if [ ! -f tcf.re2 ] || [ ! -f rs6tcf0.f00004 ]; then
   echo "[run.sh] tcf.re2 / rs6tcf0.f00004 missing: run ../fetch_case.py first"; exit 1
 fi
+# the case files (*.par, *.udf, *.usr) are Git LFS files: a checkout without git-lfs has only the pointer text
+for F in "$HERE"/*.par "$HERE"/*.udf "$HERE"/*.usr; do
+  if head -c 8 "$F" | grep -q '^version'; then
+    echo "[run.sh] $F is a Git LFS pointer: run 'git lfs install && git lfs pull' in the HydroGym checkout"; exit 1
+  fi
+done
 mkdir -p "$RUN"
 # Python of the HydroGym images (/opt/venvs/hydrogym, also reachable as /opt/venvs/nekrs); PY=... for another one
 PY=${PY:-/opt/venvs/nekrs/bin/python}

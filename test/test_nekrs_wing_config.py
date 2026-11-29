@@ -110,6 +110,9 @@ def test_wing_yml_is_the_nek5000_deployment(tmp_path):
     assert np.allclose(env._obs_div, ut[:, None])
     assert env._znmf_groups is not None
     env.close()
+    from hydrogym.lfs import check_not_lfs_pointer
+
+    check_not_lfs_pointer(os.path.join(WING, "naca_wing.par"))  # *.par is a Git LFS file
     par = open(os.path.join(WING, "naca_wing.par")).read()
     assert re.search(r"^dt = 4e-5", par, re.M)
     assert re.search(r"^tripModes = 30\b", par, re.M) and re.search(r"^tripInterval = 0\.008\b", par, re.M)

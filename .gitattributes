@@ -2,3 +2,6 @@
 *.re2 filter=lfs diff=lfs merge=lfs -text
 *.ma2 filter=lfs diff=lfs merge=lfs -text
 *.f????? filter=lfs diff=lfs merge=lfs -text
+*.usr filter=lfs diff=lfs merge=lfs -text
+*.par filter=lfs diff=lfs merge=lfs -text
+*.udf filter=lfs diff=lfs merge=lfs -text

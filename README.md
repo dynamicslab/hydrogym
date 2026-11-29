@@ -139,7 +139,7 @@ container images ship them built), so a plain `git clone` is enough for the Pyth
 when you need it, e.g. `git submodule update --init third_party/m-AIA`. Do not use `--recurse-submodules` or
 `--recursive`: m-AIA contains a nested submodule that is not publicly accessible, so the recursive clone fails.
 
-> Git LFS: the Firedrake meshes (`hydrogym/firedrake/envs/*/*.msh`) and the Nek5000 case files (`third_party/nek5000/cases/`) are stored with [Git LFS](https://git-lfs.com). Run `git lfs install` before cloning, or `git lfs pull` in an existing clone; otherwise these files are small pointer files and HydroGym stops with "... is a Git LFS pointer". The wheels on PyPI contain the meshes.
+> Git LFS: the Firedrake meshes (`hydrogym/firedrake/envs/*/*.msh`), the Nek5000 case files (`third_party/nek5000/cases/`) and the Nek5000/NekRS case sources (`*.usr`, `*.par`, `*.udf`, also under `examples/nekrs/`) are stored with [Git LFS](https://git-lfs.com). Run `git lfs install` before cloning, or `git lfs pull` in an existing clone; otherwise these files are small pointer files and HydroGym stops with "... is a Git LFS pointer". The wheels on PyPI contain the meshes.
 
 ## Available Environments
 
