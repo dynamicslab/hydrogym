@@ -1,8 +1,9 @@
 """Detect Git LFS pointer files in place of the meshes and case files of a source checkout.
 
 The Firedrake meshes (``*.msh``) and the Nek5000/NekRS case files (``*.re2``, ``*.ma2``, restart fields, ``*.usr``,
-``*.par``, ``*.udf``) are stored with Git LFS. A clone without ``git lfs`` contains small text pointers instead of the
-files; the solvers then fail with errors that do not name the cause. The wheels on PyPI contain the files themselves.
+``*.par``, ``*.udf``, ``*.box``) are stored with Git LFS. A clone without ``git lfs`` contains small text pointers
+instead of the files; the solvers then fail with errors that do not name the cause. The wheels on PyPI contain the
+files themselves.
 """
 
 from __future__ import annotations

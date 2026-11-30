@@ -88,7 +88,7 @@ Notable user-facing changes to HydroGym. Format loosely follows
 - Firedrake cavity examples: `sine-forcing.py` restarts from the checkpoint of `unsteady.py`.
 - JAX PPO example: PureJaxRL licence and attribution.
 - Nek5000 cases: unused source variants, build products and private build paths removed; mesh map files in Git LFS.
-- Nek5000 and NekRS case sources (`*.usr`, `*.par`, `*.udf`) in Git LFS.
+- Nek5000 and NekRS case sources (`*.usr`, `*.par`, `*.udf`) and genbox inputs (`*.box`) in Git LFS.
 - Pretrained policies: the files of the policies (`policies/<case>/<variant>/seed<k>/`) in Git LFS; `load_policy.py` names
   a Git LFS pointer file as the cause.
 - Policy loader: a pickle that is listed in `policies/MANIFEST.yaml` is unpickled only if its SHA-256 matches.

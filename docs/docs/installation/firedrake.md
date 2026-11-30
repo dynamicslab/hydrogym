@@ -113,7 +113,7 @@ pip install hydrogym[firedrake]
 This installs `gmsh` (for mesh generation) and `psutil` alongside the core HydroGym package. The getting-started test (`test_firedrake_env.py`) also writes ParaView output, which needs VTK: `pip install vtk` (or install Firedrake with `firedrake[check,vtk]`).
 
 :::note
-Git LFS: the Firedrake meshes (`hydrogym/firedrake/envs/*/*.msh`), the Nek5000 case files (`third_party/nek5000/cases/`), the Nek5000/NekRS case sources (`*.usr`, `*.par`, `*.udf`, also under `examples/nekrs/`) and the files of the pretrained policies (`policies/<case>/<variant>/seed<k>/`) are stored with [Git LFS](https://git-lfs.com). Run `git lfs install` before cloning, or `git lfs pull` in an existing clone; otherwise these files are small pointer files and HydroGym stops with "... is a Git LFS pointer". `pip install hydrogym[firedrake]` from PyPI includes the meshes; this applies to installs from a clone (`pip install -e .`).
+Git LFS: the Firedrake meshes (`hydrogym/firedrake/envs/*/*.msh`), the Nek5000 case files (`third_party/nek5000/cases/`), the Nek5000/NekRS case sources (`*.usr`, `*.par`, `*.udf`, also under `examples/nekrs/`; `*.box`) and the files of the pretrained policies (`policies/<case>/<variant>/seed<k>/`) are stored with [Git LFS](https://git-lfs.com). Run `git lfs install` before cloning, or `git lfs pull` in an existing clone; otherwise these files are small pointer files and HydroGym stops with "... is a Git LFS pointer". `pip install hydrogym[firedrake]` from PyPI includes the meshes; this applies to installs from a clone (`pip install -e .`).
 :::
 
 ### Persistent environment variables
