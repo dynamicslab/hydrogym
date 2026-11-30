@@ -92,5 +92,6 @@ jobs:
             -e PYTHONPATH=/workspace -e OMP_NUM_THREADS=2 \
             "${IMAGE}" \
             bash -c 'source /opt/venvs/firedrake/bin/activate &&
+              python -m pip install --quiet --no-cache-dir "pytest>=9.0.3,<10" &&
               python -m pytest test -p no:cacheprovider -ra --durations=10 \
                 --ignore-glob="test/test_*_grad.py"'
