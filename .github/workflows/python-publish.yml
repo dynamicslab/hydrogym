@@ -5,7 +5,7 @@ on:
     types: [published]
 
 env:
-  UV_VERSION: "0.12.5"
+  UV_VERSION: "0.13.10"
 
 jobs:
   build:
