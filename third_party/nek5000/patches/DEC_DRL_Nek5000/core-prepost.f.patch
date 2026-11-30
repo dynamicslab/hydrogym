@@ -1,0 +1,28 @@
+diff --git i/core/prepost.f w/core/prepost.f
+index c6bdb58..73b4f7a 100644
+--- i/core/prepost.f
++++ w/core/prepost.f
+@@ -1646,8 +1646,23 @@ c-----------------------------------------------------------------------
+       integer nopen(99,2)
+       save    nopen
+       data    nopen  / 198*0 /
++      logical nopen_init
++      save    nopen_init
++      data    nopen_init / .false. /
+ 
+       call blank(fname,132)      !  zero out for byte_open()
++      
++      ! Reset file counters only once per run. DRL can set ISTEP=0
++      ! mid-run, so guard against resetting counters every time that happens.
++      !-----------------
++      if (ISTEP.eq.0 .and. .not.nopen_init) then 
++        do iyw=1,99
++          nopen(iyw,1)=0
++          nopen(iyw,2)=0
++        enddo 
++        nopen_init = .true.
++      endif
++      !----------------
+ 
+       iprefix        = i_find_prefix(prefix,99)
+       if (ifreguo) then

@@ -25,6 +25,7 @@ JAX-Fluids is not published on PyPI and must be installed from source:
 ```bash
 git clone https://github.com/tumaer/JAXFLUIDS.git
 cd JAXFLUIDS
+git checkout 819edcd2f496e1719d1f7db751d06b9fd9a1f3cc   # the version of the HydroGym images
 pip install .
 ```
 
@@ -35,7 +36,7 @@ pip install -e .
 ```
 
 :::note[Apple Silicon (M-series Macs)]
-`jaxlib` wheel availability for macOS changes frequently. If the `pip install "jax[cpu]"` step fails or produces an incompatible `jaxlib`, consult the [JAX GitHub discussion thread for M-series Macs](https://github.com/google/jax/discussions/14866) for the latest workarounds.
+`jaxlib` wheel availability for macOS changes frequently. If the `pip install "jax[cpu]"` step fails or produces an incompatible `jaxlib`, consult the [JAX GitHub discussion thread for M-series Macs](https://github.com/jax-ml/jax/discussions/14866) for the latest workarounds.
 :::
 
 ## Installing the HydroGym Python package

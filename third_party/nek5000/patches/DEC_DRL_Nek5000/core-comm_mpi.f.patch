@@ -1,0 +1,32 @@
+diff --git i/core/comm_mpi.f w/core/comm_mpi.f
+index 773e11e..e744ace 100644
+--- i/core/comm_mpi.f
++++ w/core/comm_mpi.f
+@@ -23,15 +23,22 @@ c      endif
+ 
+       if(nid.eq.nio) call printHeader
+ 
++
++      ! Modified for the DRL coupling (Y. Wang): MPI_TAG_UB is queried on
++      ! the session communicator, and the upstream check that MPI_TAG_UB
++      ! is at least 10000+lp (below) is disabled for the coupled runs.
++      call mpi_attr_get(intracomm,MPI_TAG_UB,nval,flag,ierr)
++
++      ! The follows are the original implementation
+       ! check upper tag size limit
+-      call mpi_attr_get(MPI_COMM_WORLD,MPI_TAG_UB,nval,flag,ierr)
++      ! call mpi_attr_get(MPI_COMM_WORLD,MPI_TAG_UB,nval,flag,ierr)
+ c     to avoid problems with MPI_TAG_UB on Cray we change
+ c     tags from global (eg) to local (e) element number
+ c      if (nval.lt.(10000+max(lp,lelg))) then
+-      if (nval.lt.(10000+lp)) then
+-         if(nid.eq.0) write(6,*) 'ABORT: MPI_TAG_UB too small!'
+-         call exitt
+-      endif
++      ! if (nval.lt.(10000+lp)) then
++      !    if(nid.eq.0) write(6,*) 'ABORT: MPI_TAG_UB too small!'
++      !    call exitt
++      ! endif
+ 
+       IF (NP.GT.LP) THEN
+          WRITE(6,*) 

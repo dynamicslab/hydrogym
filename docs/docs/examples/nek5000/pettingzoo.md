@@ -6,13 +6,13 @@ sidebar_position: 4
 
 The [PettingZoo](https://pettingzoo.farama.org/) wrapper provides a standardised multi-agent API and, through [SuperSuit](https://github.com/Farama-Foundation/SuperSuit), a production-ready path to Stable-Baselines3 training on multi-agent NEK5000 environments.
 
-All scripts live in [`examples/nek/getting_started/3_pettingzoo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek/getting_started/3_pettingzoo).
+All scripts live in [`examples/nek5000/getting_started/3_pettingzoo/`](https://github.com/dynamicslab/hydrogym/tree/main/examples/nek5000/getting_started/3_pettingzoo).
 
 ## Creating an environment
 
 ```python
-from hydrogym.nek import NekEnv
-from hydrogym.nek.pettingzoo_env import make_pettingzoo_env
+from hydrogym.nek5000 import NekEnv
+from hydrogym.nek5000.pettingzoo_env import make_pettingzoo_env
 
 env_config = {"environment_name": "TCFmini_3D_Re180", "nproc": 10}
 base_env = NekEnv(env_config=env_config)
@@ -24,24 +24,26 @@ actions = {agent: policy(obs) for agent, obs in observations.items()}
 observations, rewards, terminated, truncated, infos = env.step(actions)
 ```
 
-[`make_pettingzoo_env`](../../api/nek/pettingzoo_env) wraps any `NekEnv` instance and returns a PettingZoo [Parallel API](https://pettingzoo.farama.org/api/parallel/) environment.
+[`make_pettingzoo_env`](../../api/nek5000/pettingzoo_env) wraps any `NekEnv` instance and returns a PettingZoo [Parallel API](https://pettingzoo.farama.org/api/parallel/) environment.
 
 ## Example scripts
 
 | File | Purpose |
 |------|---------|
-| [`test_nek_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/3_pettingzoo/test_nek_pettingzoo.py) | Runs the PettingZoo interface with random actions and verifies the observation/action shapes |
-| [`train_sb3_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/3_pettingzoo/train_sb3_pettingzoo.py) | Production SB3 training via SuperSuit |
-| [`run_pettingzoo_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek/getting_started/3_pettingzoo/run_pettingzoo_docker.sh) | Docker/MPI launcher |
+| [`test_nek_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/3_pettingzoo/test_nek_pettingzoo.py) | Runs the PettingZoo interface with zero actions and verifies the observation/action shapes |
+| [`train_sb3_pettingzoo.py`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/3_pettingzoo/train_sb3_pettingzoo.py) | Production SB3 training via SuperSuit |
+| [`run_pettingzoo_docker.sh`](https://github.com/dynamicslab/hydrogym/blob/main/examples/nek5000/getting_started/3_pettingzoo/run_pettingzoo_docker.sh) | MPMD launch script (runs as is in the HydroGym images, from a copy of `/opt/hydrogym/examples` for a non-root user) |
 
 ## Running the examples
 
 ```bash
 # Test
-mpirun -np 1 python test_nek_pettingzoo.py --steps 100 : -np 10 nek5000
+# from a prepared workspace: the Nek5000 case files must be in the working directory
+python ../prepare_workspace.py --env TCFmini_3D_Re180 --work-dir ./ws && cd ws
+mpirun -np 1 python ../test_nek_pettingzoo.py --steps 100 : -np 10 nek5000
 
 # Train with SuperSuit + SB3
-mpirun -np 1 python train_sb3_pettingzoo.py \
+mpirun -np 1 python ../train_sb3_pettingzoo.py \
     --env TCFmini_3D_Re180 \
     --nproc 10 \
     --algo TD3 \
@@ -56,7 +58,6 @@ For reproducible training runs, use a YAML configuration file to lock all simula
 ```bash
 # 1. Prepare a workspace
 python ../prepare_workspace.py \
-  --local-dir ../../../packaged_envs \
   --env TCFmini_3D_Re180 \
   --work-dir ./train_run
 
@@ -65,21 +66,21 @@ cd train_run
 mpirun -np 1 python ../train_sb3_pettingzoo.py \
   --env TCFmini_3D_Re180 \
   --nproc 10 \
-  --config-file ../configs/pettingzoo_tcfmini_re180.yml \
+  --config-file ../../../configs/pettingzoo_tcfmini_re180.yml \
   --algo TD3 \
   --total-timesteps 5000000 \
   : -np 10 nek5000
 
-# 3. Evaluate
+# 3. Roll out with the PettingZoo API (zero control; test_nek_pettingzoo.py does not load the trained model)
 mpirun -np 1 python ../test_nek_pettingzoo.py \
   --env TCFmini_3D_Re180 \
   --nproc 10 \
-  --config-file ../configs/pettingzoo_tcfmini_re180.yml \
+  --config-file ../../../configs/pettingzoo_tcfmini_re180.yml \
   --steps 2500 \
   : -np 10 nek5000
 ```
 
-The YAML config lives at `examples/nek/configs/pettingzoo_tcfmini_re180.yml`. Run training from the workspace directory (`train_run/`) so that the `compile_path: "."` in the config resolves to the prepared case files. Make sure `--nproc` matches `simulation.nproc` in the config.
+The YAML config lives at `examples/nek5000/configs/pettingzoo_tcfmini_re180.yml`. Run training from the workspace directory (`train_run/`) so that the `compile_path: "."` in the config resolves to the prepared case files. Make sure `--nproc` matches `simulation.nproc` in the config.
 
 ## SB3 integration with SuperSuit
 

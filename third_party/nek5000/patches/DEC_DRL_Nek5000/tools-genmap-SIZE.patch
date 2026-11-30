@@ -1,0 +1,11 @@
+diff --git i/tools/genmap/SIZE w/tools/genmap/SIZE
+index bcf0055..5c6a880 100644
+--- i/tools/genmap/SIZE
++++ w/tools/genmap/SIZE
+@@ -1,5 +1,5 @@
+        ! max number of elements
+-       parameter(lelm=500 000) 
++       parameter(lelm=1 000 000) 
+ c       parameter(lelm=3 000 000)
+ 
+        common/percsn/wdsize,wdsizi
