@@ -13,6 +13,8 @@
 #                 /opt/venvs/firedrake: the hydrogym[firedrake] dependencies,
 #                 Stable-Baselines3, TensorBoard and torch (CPU); the packages
 #                 it shares with the lock at their uv.lock versions.
+#                 pytest at its uv.lock version in both venvs: the test suite
+#                 (.github/workflows/test.yml) runs in both of them.
 #   MODE=project  HydroGym itself (editable, from HYDROGYM_SRC) into both venvs,
 #                 without dependencies.
 #
@@ -50,6 +52,12 @@ if [[ "${MODE}" == "deps" ]]; then
     jax_version="$(sed -n "s/^jax==\([^ ;]*\) ; python_full_version >= '3.12'.*/\1/p" "${work}/all.txt" | head -1)"
     [[ -n "${jax_version}" ]] || jax_version="$(sed -n 's/^jax==\([^ ;]*\)$/\1/p' "${work}/all.txt" | head -1)"
     : "${torch_version:?torch not in uv.lock}" "${jax_version:?jax not in uv.lock}"
+    # pytest is in the dev group, which the exports above leave out (--no-dev);
+    # /opt/venvs/hydrogym only gets it as a dependency of another package, the
+    # Firedrake venv not at all.
+    pytest_version="$( (cd "${HYDROGYM_SRC}" && uv export --frozen --no-hashes --no-emit-project --only-group dev) |
+        sed -n 's/^pytest==\([^ ;]*\).*/\1/p' | head -1)"
+    : "${pytest_version:?pytest not in the dev group of uv.lock}"
     echo "torch ${torch_version} (CPU), ${JAX_SPEC}==${jax_version}"
 
     uv venv "${VENV}" --python "${PYTHON}" --seed
@@ -59,6 +67,8 @@ if [[ "${MODE}" == "deps" ]]; then
     VIRTUAL_ENV="${VENV}" MPICC="${MPI_CC}" uv pip install --no-cache --no-binary mpi4py -r "${work}/requirements.txt"
     VIRTUAL_ENV="${VENV}" uv pip install --no-cache -c "${work}/requirements.txt" "${JAX_SPEC}==${jax_version}" \
         "jaxfluids @ git+https://github.com/tumaer/JAXFLUIDS.git@${JAXFLUIDS_REF}"
+    VIRTUAL_ENV="${VENV}" uv pip install --no-cache -c "${work}/requirements.txt" pytest=="${pytest_version}"
+    "${VENV}/bin/python" -m pytest --version
     ln -sfn "$(basename "${VENV}")" "$(dirname "${VENV}")/nekrs"
     "${VENV}/bin/python" -c "import mpi4py, jax, jaxfluids, torch; \
 print('jax', jax.__version__, 'torch', torch.__version__, '- mpi4py built with', mpi4py.get_config())"
@@ -109,7 +119,9 @@ PY
         if [[ -s "${work}/fd_align.txt" ]]; then
             VIRTUAL_ENV="${FIREDRAKE_VENV}" uv pip install --no-cache -c "${work}/fd_lock_cons.txt" -r "${work}/fd_align.txt"
         fi
+        VIRTUAL_ENV="${FIREDRAKE_VENV}" uv pip install --no-cache -c "${work}/fd_lock_cons.txt" pytest=="${pytest_version}"
         VIRTUAL_ENV="${FIREDRAKE_VENV}" uv pip check
+        "${FIREDRAKE_VENV}/bin/python" -m pytest --version
         OMP_NUM_THREADS=1 "${FIREDRAKE_VENV}/bin/python" -c "import firedrake, stable_baselines3, tensorboard, torch; \
 print('firedrake venv: stable-baselines3', stable_baselines3.__version__, 'torch', torch.__version__)"
     fi

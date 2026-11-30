@@ -70,6 +70,9 @@ print("hydrogym", m.version("hydrogym"), "| jax", jax.__version__, jax.devices()
 print("mpi4py:", MPI.Get_library_version().splitlines()[0])
 EOF
 [ ! -x /opt/venvs/firedrake/bin/python ] || /opt/venvs/firedrake/bin/python -c "import firedrake, hydrogym, importlib.metadata as m; print(\"firedrake\", m.version(\"firedrake\"), \"hydrogym\", m.version(\"hydrogym\"))"
+# pytest in both Python environments: the test suite of the repository runs in the image
+python -m pytest --version
+[ ! -x /opt/venvs/firedrake/bin/python ] || /opt/venvs/firedrake/bin/python -m pytest --version
 if [ -x /opt/maia/libexec/gpu_cc ]; then echo "maia builds: $(maia --list-builds | tr "\n" " ")"; fi
 nekrs --help > /dev/null 2>&1 || true
 ls /opt/nekrs/bin/nekrs /opt/nekrs/bin/nekrs-mpmd /opt/nek5000/cases/*/nek5000
