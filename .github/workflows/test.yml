@@ -12,7 +12,6 @@ name: Test
 #   `.devcontainer/scripts/test_release_image.sh` and `test_apptainer_image.sh`.
 
 on:
-  push:
   pull_request:
   workflow_dispatch:
 
