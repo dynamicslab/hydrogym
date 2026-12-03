@@ -10,9 +10,17 @@ name: Test
 #   pointers otherwise.
 # - Tests that need a real solver binary (m-AIA, Nek5000, NekRS) are not part of pytest; the image smoke tests are
 #   `.devcontainer/scripts/test_release_image.sh` and `test_apptainer_image.sh`.
+# - Pull requests that only touch the documentation site (`docs/`) do not run this workflow: none of its jobs reads
+#   the docs, except `test/test_registration.py`, which checks the environment catalogue
+#   `docs/docs/environments.md`, so that one file is re-included. Later `paths` patterns override earlier ones,
+#   which is why the exclusion and the re-inclusion use `paths` rather than `paths-ignore` (as in python-ci.yml).
 
 on:
   pull_request:
+    paths:
+      - "**"
+      - "!docs/**"
+      - "docs/docs/environments.md"
   workflow_dispatch:
 
 permissions:
