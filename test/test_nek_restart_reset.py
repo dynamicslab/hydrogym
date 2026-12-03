@@ -1,0 +1,38 @@
+"""Unit test: NekEnv.reset does not replace the restart files at the first episode of a v19 channel case.
+
+Nek5000 (KTH Toolbox multi-step checkpoint) reads the restart files of the run folder one per time step during its
+first steps, the last one after the first reset; files copied by that reset would mix two initial fields.
+No Nek solver or MPI workers are needed.
+"""
+
+import pytest
+
+pytest.importorskip("mpi4py")
+pytest.importorskip("omegaconf")
+pytest.importorskip("pandas")
+
+from omegaconf import OmegaConf  # noqa: E402
+
+from hydrogym.nek5000.env import NekEnv  # noqa: E402
+
+
+def _env(version, episode):
+    env = NekEnv.__new__(NekEnv)
+    env.conf = OmegaConf.create({"simulation": {"solver_version": version}})
+    env.restart_index = episode
+    return env
+
+
+@pytest.mark.parametrize(
+    "version,episode,copy",
+    [("v19", 1, False), ("v19", 2, True), ("v19", 5, True), ("v17", 1, True), ("v17", 3, True)],
+)
+def test_copy_restart_at_reset(version, episode, copy):
+    assert _env(version, episode)._copy_restart_at_reset() is copy
+
+
+def test_legacy_configuration_without_simulation_section():
+    env = NekEnv.__new__(NekEnv)
+    env.conf = OmegaConf.create({"runner": {}})
+    env.restart_index = 1
+    assert env._copy_restart_at_reset() is True

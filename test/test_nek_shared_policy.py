@@ -55,7 +55,7 @@ def test_no_periodic_wrap():
 class FakeNekEnv:
     """Minimal stand-in for NekEnv: obs = (x, z) per actuator, reward = action actually applied there."""
 
-    def __init__(self, episode_length=3):
+    def __init__(self, episode_length=3, power=False):
         import gymnasium as gym
 
         x, y, z = tcf_wall(nex=2, nez=2, lx1=4)
@@ -67,6 +67,7 @@ class FakeNekEnv:
         self.t = 0
         self.resets = 0
         self.last_action = None
+        self.power = power
 
     def _obs(self):
         return np.stack([self.actuator_info["x"], self.actuator_info["z"] + self.t], 1).ravel()
@@ -81,7 +82,17 @@ class FakeNekEnv:
         self.last_action = action.copy()
         self.t += 1
         trunc = self.t >= self.episode_length
-        return self._obs(), float(action.mean()), False, trunc, {"reward_per_actuator": action.astype(float)}
+        info = {"reward_per_actuator": action.astype(float)}
+        if self.power:  # as NekEnv with a power section: signed power per actuator (GLL-node copy) and the totals
+            per = 1e-3 * (1.0 + np.arange(self.n_actuators))
+            info.update(
+                actuation_power=float(per.sum()),
+                actuation_power_positive=float(per.sum()),
+                actuation_power_abs=float(2 * per.sum()),
+                actuation_power_per_actuator=per,
+                power_sampling="mean",
+            )
+        return self._obs(), float(action.mean()), False, trunc, info
 
     def close(self):
         pass
@@ -125,3 +136,23 @@ def test_td3_learns_a_few_steps():
     )
     model.learn(total_timesteps=12 * venv.num_envs)
     assert model.replay_buffer.size() > 0
+
+
+def test_vec_env_power_info():
+    """The totals of hydrogym.power reach every agent; an agent's own power is the sum over its node copies."""
+    pytest.importorskip("stable_baselines3")
+    nek = FakeNekEnv(power=True)
+    venv = make_shared_policy_vec_env(nek)
+    venv.reset()
+    _, _, _, infos = venv.step(np.zeros((venv.num_envs, 1)))
+    per = 1e-3 * (1.0 + np.arange(nek.n_actuators))
+    own = np.array([i["actuation_power_agent"] for i in infos])
+    np.testing.assert_allclose(own.sum(), per.sum(), rtol=1e-12)
+    np.testing.assert_allclose(own, np.bincount(venv.actuator_agent, weights=per), rtol=1e-12)
+    assert all(i["actuation_power"] == per.sum() and i["power_sampling"] == "mean" for i in infos)
+    assert infos[0]["actuation_power_abs"] == 2 * per.sum()
+    # without power in the base info nothing is added
+    venv = make_shared_policy_vec_env(FakeNekEnv())
+    venv.reset()
+    _, _, _, infos = venv.step(np.zeros((venv.num_envs, 1)))
+    assert all("actuation_power" not in i for i in infos)

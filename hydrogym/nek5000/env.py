@@ -26,7 +26,7 @@ from hydrogym.power import POWER_COSTS, PowerConfig, power_info
 
 from .configs import Config
 from .nek_lib.lglnodes import lglnodes
-from .nek_lib.nek_utils import POWER_MODES, rea_mismatches, remove_sch
+from .nek_lib.nek_utils import POWER_MODES, V19_POWER_PARAM, read_par_power_mode, rea_mismatches, remove_sch
 from .nek_lib.reward_logger import RewardLogger
 
 
@@ -698,7 +698,8 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
 
         print("------------ FINISH INITIALIZATION -------------", flush=True)
 
-    # Solver codes of the power modes (PARAM(96) of the v17 wing case, see drl/drl_power.f)
+    # Solver codes of the power modes (PARAM(96) of the v17 wing cases, userParam09 of the v19 channel cases; see
+    # drl/drl_power.f of the cases)
     POWER_MODES = POWER_MODES
 
     def _setup_power(self):
@@ -715,7 +716,11 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
 
         The solver computes the power of the imposed wall velocity at every node of the actuated wall
         (drl/drl_power.f) and returns it on the request POWER. ``simulation.power_mode`` is set from this section
-        (0 off, 1 mean, 2 end); the case's parameter writer maps it to p096 of the .rea file.
+        (0 off, 1 mean, 2 end); the case's parameter writer maps it to p096 of the .rea file (v17 wings) or to
+        userParam09 of the .par file (v19 channels: TCFlarge_3D_Re207, TCFmini_3D_Re180; write it before the launch
+        with examples/nek5000/getting_started/prepare_workspace.py --config). Channel: p_ref is the mean wall pressure
+        of each wall (the ZNMF group), and the default reference 0.5 rho U^3 A with U = 1 (U_b) and A = actuated
+        wall area gives the power in C_D units (drag power = C_f).
         """
         spec = self.conf.get("power", None) if hasattr(self.conf, "get") else None
         spec = {} if spec is None else dict(OmegaConf.to_container(spec, resolve=True))
@@ -750,7 +755,10 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
         prepare_workspace.py writes the configuration into the .rea before the launch.
         """
         sim = self.conf.get("simulation", None) if hasattr(self.conf, "get") else None
-        if sim is None or not self._is_v17_config(sim):
+        if sim is None:
+            return
+        if not self._is_v17_config(sim):
+            self._check_par(sim)
             return
         path = os.path.join(self.run_folder, f"{sim.CASENAME}.rea")
         if not os.path.exists(path):
@@ -765,6 +773,40 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
                 "--config).",
                 stacklevel=2,
             )
+
+    def _check_par(self, sim):
+        """
+        v19 cases: the power mode reaches the solver only through userParam09 of the .par file in the run folder
+        (Nek5000 reads it at start-up). Warn if it differs from the power section; without the entry the solver
+        answers POWER with the end-of-action value only.
+        """
+        if not self.power_enabled:
+            return
+        path = os.path.join(self.run_folder, f"{sim.CASENAME}.par")
+        if not os.path.exists(path):
+            return
+        have = read_par_power_mode(path)
+        want = int(sim.get("power_mode", 0) or 0)
+        if have is None or int(round(have)) != want:
+            warnings.warn(
+                f"{path}: {V19_POWER_PARAM} is {'missing' if have is None else f'{have:g}'}, the power section asks "
+                f"for {want} ({self.power_sampling}); Nek5000 has read the file at start-up. Write the configuration "
+                "into the .par before launching (examples/nek5000/getting_started/prepare_workspace.py --config).",
+                stacklevel=2,
+            )
+
+    def _copy_restart_at_reset(self) -> bool:
+        """
+        Whether reset copies restart files (random_init) into the run folder. Not at the first reset of a v19 channel
+        case: its Nek5000 reads the restart files of the run folder one per time step during its first steps
+        (multi-step checkpoint of the KTH Toolbox), the last one after the first reset, so files copied then would
+        mix two initial fields. The first episode starts from the field prepared in the run folder before the launch
+        (prepare_workspace.py --restart-index).
+        """
+        sim = self.conf.get("simulation", None) if hasattr(self.conf, "get") else None
+        if sim is None or self._is_v17_config(sim):
+            return True
+        return self.restart_index > 1
 
     @staticmethod
     def _is_v17_config(sim) -> bool:
@@ -848,8 +890,8 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
         if sampling == "mean" and "mean" not in pw:
             if not self._power_warned:
                 warnings.warn(
-                    "power_sampling mean, but the solver returned no per-step samples (p096 of the .rea file is "
-                    "not 1); using the end of the action",
+                    "power_sampling mean, but the solver returned no per-step samples (p096 of the .rea file, "
+                    "userParam09 of the .par file, is not 1); using the end of the action",
                     stacklevel=2,
                 )
                 self._power_warned = True
@@ -972,7 +1014,10 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
         remove_sch(self.run_folder)
 
         # Handle restart files
-        self._restart_handle()
+        if self._copy_restart_at_reset():
+            self._restart_handle()
+        else:
+            print("[RSTART] first episode: Nek5000 reads the restart files prepared in the run folder", flush=True)
 
         # Start simulation
         self._start_simulation()

@@ -239,7 +239,9 @@ class DRA2303Base(MaiaFlowEnv):
             Tuple of ``(reward, info_dict)``.  ``info_dict`` contains
             ``'forces'``, ``'C_D'``, and ``'C_P'``.
         """
-        forces = self.maiaInterface.getForce(self.bcId[0])  # [F_x, F_y, F_z, C_P, area]
+        # [F_x, F_y, F_z, C_P, area] per wall window, summed over the windows in lbBndCndIdx: the DRA2303 grid has
+        # two wall windows, the blunt trailing-edge face and the airfoil surface
+        forces = np.sum([np.asarray(self.maiaInterface.getForce(b), dtype=float) for b in self.bcId], axis=0)
         # Not divided by the area (forces[4]), see above.
         C_D = float(forces[0])
         C_P = float(forces[3])
@@ -484,25 +486,28 @@ class DRA2303SurfaceWave(DRA2303Base):
         Returns:
             Tuple of ``(observation, reward, terminated, truncated, info)``.
         """
-        # convert_action maps [0, 1] → physical; no MAX_CONTROL scaling
-        self.maiaInterface.runTimeSteps(self.num_substeps_per_iteration)
-
-        # Apply the same control parameters to both wave zones
         physical_action = self.convert_action(action=action)
+        # m-AIA waits in its request loop at the start of a segment (see MaiaFlowEnv.step): set the wave, run the
+        # N-substep segment with it, then sample at the start of the next segment, so observation and reward belong
+        # to this action
         self.maiaInterface.setControlProperties(physical_action)
+        self.maiaInterface.continueRun()
+        self.maiaInterface.runTimeSteps(self.num_substeps_per_iteration)
 
         self.probeData = self.maiaInterface.getProbeData(self.probe_locations)
         self.probeData = rearrange(self.probeData, "(n p) -> n p", n=self.noProbes)
 
         self.obs = self._collect_observations()
-        reward, _ = self.get_reward()
+        reward, obj_dict = self.get_reward()
+        # C_D and the wave power C_P in info; the reward already contains -omega * C_P (get_reward), so the power is
+        # not charged a second time (_charge_power)
+        info = self._power_info(physical_action, obj_dict)
         self.obs = (self.obs - self.obs_loc) / self.obs_scale
 
         self.iter += 1
         done = self.check_complete()
-        self.maiaInterface.continueRun()
 
-        return self.obs, reward, bool(done), bool(done), {}
+        return self.obs, reward, False, bool(done), info
 
     def reset(self, seed: Optional[int] = None, options: Optional[Dict] = None) -> Tuple[np.ndarray, Dict]:
         """
@@ -524,12 +529,15 @@ class DRA2303SurfaceWave(DRA2303Base):
         print("Resetting environment", flush=True)
         self._seed_reset(seed)
 
-        self.maiaInterface.runTimeSteps(1)
+        # as MaiaFlowEnv.reset: leave the request loop (after a step), open an N-substep segment, reinitialise, and
+        # stay in the request loop; the first step() sets its action before any substep runs
+        if getattr(self, "_in_request_loop", False):
+            self.maiaInterface.continueRun()
+        self.maiaInterface.runTimeSteps(self.num_substeps_per_iteration)
         self.maiaInterface.reinit()
 
         # Pass physical init values directly — init_action is in physical
         # units, not the [0, 1] normalized space used by the agent.
-        # Same parameters for both wave zones.
         self.maiaInterface.setControlProperties(list(self.init_action))
         logger.debug("reset init action: %s", self.init_action)
 
@@ -540,9 +548,9 @@ class DRA2303SurfaceWave(DRA2303Base):
         self.obs = (self.obs - self.obs_loc) / self.obs_scale
 
         self.iter = 0
-        self.maiaInterface.continueRun()
+        self._in_request_loop = True
 
-        return self.obs, {}
+        return self.obs, self._power_info(None, None)
 
     def _collect_observations(self) -> np.ndarray:
         """

@@ -4,8 +4,9 @@ sidebar_position: 1
 
 # Getting Started
 
-The JAX-Fluids backend provides the nozzle environments `Nozzle2D` and `Nozzle3D`: compressible flow through a nozzle
-with shock-vector control by secondary injection. The installation is described on the
+The JAX-Fluids backend provides the nozzle environments `Nozzle2D` and `Nozzle3D` (compressible flow through a nozzle
+with shock-vector control by secondary injection), the turbulent channel [`TCFJaxFluids_3D_Re180`](channel) and the
+two-dimensional [Kolmogorov flow](kolmogorov) `Kolmogorov2D`. The installation is described on the
 [JAX-Fluids installation page](../../installation/jaxfluids). The example scripts are in
 [`examples/jaxfluids`](https://github.com/dynamicslab/hydrogym/tree/main/examples/jaxfluids).
 

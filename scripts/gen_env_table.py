@@ -81,7 +81,7 @@ def classify(folder: str, sentinels: set[str]) -> str:
             return SENTINELS[s]
     if folder.endswith("_FD"):
         return "firedrake"
-    if folder.startswith("Nozzle"):
+    if folder.startswith("Nozzle") or folder in ("TCFJaxFluids_3D_Re180", "KolmogorovJaxFluids_2D"):
         return "jaxfluids"
     if folder in ("Kolmogorov_2D", "Channel_3D_Retau180"):
         return "jax"

@@ -111,6 +111,7 @@ c=============================================
                   call nekgsync()
             case ('RSETS')
                   call drl_if_restart(drl_check_d,1) ! 1==> .TRUE.
+                  call drl_power_reset
                   call nekgsync()
                   if (NID.eq.0) print *, "[NEK] RESTART Time Evolution!"
                   exit mpi_loop
@@ -120,6 +121,8 @@ c=============================================
             case ('INTAL')
                   call nekgsync()
                   call drl_info_out
+            case ('POWER')
+                  call drl_power_out
           end select
           
           !----------------------------------------------------
@@ -140,6 +143,7 @@ c=============================================
         ! call drl_action
         
         call drl_reward(i_evolv)
+        call drl_power_sample(i_evolv)
         
         ! call moving_smooth_action(i_evolv,drl_step)
 

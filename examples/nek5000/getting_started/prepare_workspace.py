@@ -48,8 +48,9 @@ def prepare_nek_workspace(
         force_download: Force re-download from HF
         profile: "NEK5000_v17" (.rea case) or "NEK5000_v19" (.par case); default: taken from the
             environment's sentinel file (.NEK5000_v17), otherwise NEK5000_v19
-        config_file: configuration written into the .rea file of a v17 case (default: the environment's
-            environment_config.yaml); pass the same file to NekEnv (configuration_file)
+        config_file: configuration written into the .rea file of a v17 case, or whose power mode is written into
+            userParam09 of the .par file of a v19 case (default: the environment's environment_config.yaml); pass
+            the same file to NekEnv (configuration_file)
 
     Returns:
         Tuple of (work_dir, par_file_path, cache_dir, env_path)
@@ -191,6 +192,21 @@ def prepare_nek_workspace(
         )
         print(f"✓ Wrote {cfg_path.name} into {rea} ({shown})")
 
+    # v19 channel cases: the actuation power mode (power section of the configuration) goes into userParam09 of the
+    # .par (drl/drl_power.f); Nek5000 reads the .par once at start-up. Only with a configuration that has a power
+    # section, so that the packaged .par stays a link otherwise.
+    if profile == "NEK5000_v19":
+        from omegaconf import OmegaConf
+
+        from hydrogym.nek5000.nek_lib.nek_utils import V19_POWER_PARAM, read_par_power_mode, write_par_from_config
+
+        cfg_path = Path(config_file) if config_file else Path(environment_path) / "environment_config.yaml"
+        conf = OmegaConf.load(cfg_path) if cfg_path.exists() else None
+        if conf is not None and conf.get("power", None) is not None and conf.get("simulation", None) is not None:
+            par = write_par_from_config(conf, work_dir_resolved)
+            mode = read_par_power_mode(par)
+            print(f"✓ Wrote the power mode of {cfg_path.name} into {par} ({V19_POWER_PARAM} {mode:g})")
+
     # Print the case_name
     print("\n" + "=" * 70)
     print("Workspace Ready!")
@@ -254,7 +270,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--config",
         default=None,
-        help="v17: configuration written into the .rea before the launch (default: environment_config.yaml of the env)",
+        help="configuration written into the case before the launch: v17 into the .rea, v19 its power mode into "
+        "userParam09 of the .par (default: environment_config.yaml of the env)",
     )
 
     args = parser.parse_args()
