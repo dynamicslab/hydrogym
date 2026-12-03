@@ -801,7 +801,8 @@ class NekEnv(HFEnvConfigMixin, ExternalProcessEnvMixin, gym.Env):
         case: its Nek5000 reads the restart files of the run folder one per time step during its first steps
         (multi-step checkpoint of the KTH Toolbox), the last one after the first reset, so files copied then would
         mix two initial fields. The first episode starts from the field prepared in the run folder before the launch
-        (prepare_workspace.py --restart-index).
+        (prepare_workspace.py --restart-index). At later resets the copied set is read by the solver on the request
+        RSETS (drl/drl_main.f of the channel cases), so every episode starts from its restart field.
         """
         sim = self.conf.get("simulation", None) if hasattr(self.conf, "get") else None
         if sim is None or self._is_v17_config(sim):

@@ -25,6 +25,7 @@ c=============================================
         integer parent_comm,ierr,my_nid
         integer MASTER,ierror
         logical drl_check_d
+        logical rs_done
 c=============================================
 c       Function
 c=============================================
@@ -51,6 +52,12 @@ c=============================================
         call drl_init
         
         else ! We will let Nek run 1 step without control 
+        !----------------------
+        ! RELOAD OF THE RESTART SET AFTER RSETS: one snapshot per step;
+        ! requests are served again once the whole set is read
+        !----------------------
+        call drl_restart_reload(1,rs_done)
+        if (.not.rs_done) goto 1999
         !----------------------
         ! INIFITY  MPI LOOP 
         !----------------------
@@ -112,6 +119,8 @@ c=============================================
             case ('RSETS')
                   call drl_if_restart(drl_check_d,1) ! 1==> .TRUE.
                   call drl_power_reset
+                  call rzero(actions,LX1*LY1*LZ1*LELT)
+                  call drl_restart_reload(0,rs_done)
                   call nekgsync()
                   if (NID.eq.0) print *, "[NEK] RESTART Time Evolution!"
                   exit mpi_loop
@@ -157,6 +166,61 @@ c=============================================
 c----------------------------------------------
 
 
+c----------------------------------------------
+      subroutine drl_restart_reload(ireq,ldone)
+c=============================================
+c Start of an episode from the restart files of the run folder.
+c At start-up the checkpoint module of the KTH Toolbox reads the
+c restart set (READCHKPT = yes), one snapshot per time step, the last
+c one after the first request RSETS. At every later RSETS the set is
+c read again in the same way, so that each episode starts from the
+c restart field (time, velocity, pressure and the time-step history);
+c the environment copies the field of the next episode into the run
+c folder before it sends RSETS.
+c   ireq = 0: request RSETS: start the reload with snapshot 1, unless
+c             the start-up read is still running or READCHKPT = no
+c   ireq = 1: every later call: read the next snapshot of a reload
+c   ldone   : .true. when no reload is in progress
+c=============================================
+      implicit none
+      include 'SIZE'
+      include 'TSTEP'
+      include 'INPUT'
+      include 'PARALLEL'
+      include 'FRAMELP'
+      include 'CHKPTD'
+      include 'CHKPTMSD'
+      integer ireq, fnum, isnap
+      logical ldone, ifreguol
+      character*132 fname(chkptms_fmax)
+      save isnap
+      data isnap /0/
+c=============================================
+      if (ireq.eq.0) then
+         isnap = 0
+         if (chpt_ifrst.and.ISTEP.ge.(chkptms_nsnap-1)) isnap = 1
+      elseif (isnap.gt.0) then
+         isnap = isnap + 1
+      endif
+
+      if (isnap.gt.0) then
+         ifreguol = IFREGUO
+         IFREGUO = .false.
+         call io_init
+         call chkptms_set_name(fname, fnum, chpt_set_i, isnap)
+         call chkptms_restart_read(fname, fnum)
+         IFREGUO = ifreguol
+         IF_FULL_PRES = .false.
+         if (NID.eq.0) write(6,*) "[NEK] RESTART SNAPSHOT",isnap,
+     $        " TIME",TIME
+         if (isnap.ge.chkptms_nsnap) isnap = 0
+      endif
+
+      ldone = isnap.eq.0
+
+      return
+      end
+c----------------------------------------------
 c----------------------------------------------
         subroutine stop_simulation 
 c=============================================
