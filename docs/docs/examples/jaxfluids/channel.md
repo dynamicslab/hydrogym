@@ -25,8 +25,9 @@ import gymnasium as gym
 import hydrogym.registration
 
 env = gym.make("hydrogym-jaxfluids/TCFJaxFluids_3D_Re180-v0")
-env = gym.make("hydrogym-jaxfluids/TCFJaxFluids_3D_Re180-v0",
-               env_config={"initial_field_index": "random"})  # a developed field of the library at every reset
+env = gym.make(
+    "hydrogym-jaxfluids/TCFJaxFluids_3D_Re180-v0", env_config={"initial_field_index": "random"}
+)  # a developed field of the library at every reset
 obs, info = env.reset(seed=0)
 obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
 ```
