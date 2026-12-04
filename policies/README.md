@@ -106,6 +106,10 @@ see its README).
 - **Gust airfoil:** the controller file (`deploy_3d_at1.5`) holds `max_control`, the lattice steps per action and the
   probe coordinates. `NACA0012Gust_3D_Re1000_AOA20` defaults to `max_control` = 1.5 U (0.1732 lattice), the bound of the
   `*_jet1.5U` policy. Gust field: `fig2c` (the `transverse` gust of `NACA0012Gust`).
+- **Kolmogorov:** the preset `KolmogorovFlow.extreme_events_re40()` as it is (`config: {}`). The preset sets
+  `legacy_dissipation`, so the reward and `info["mean_dissipation"]` use the dissipation estimate of HydroGym <= 1.0.2
+  (finite differences, shear term counted twice) with which the policies were trained and evaluated; the dissipation
+  values of the policies are in these units.
 
 ## Probes
 

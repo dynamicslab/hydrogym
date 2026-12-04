@@ -21,6 +21,10 @@ env = KolmogorovFlow.extreme_events_re40()  # preset KOLMOGOROV_EXTREME_EVENTS_R
 - observation: the window mean of the velocity magnitude on 8 × 8 points (64 values);
 - reward −(5 · window-mean dissipation + 2 · Σ a_i²); the reset is deterministic (one unactuated window from a
   fixed initial condition);
+- dissipation: the estimate of HydroGym <= 1.0.2, 2ν⟨u_x² + v_y² + (u_y + v_x)²⟩ from finite differences
+  (`legacy_dissipation`), with which the released policies were trained; it counts the shear term twice and differs
+  from the exact ν⟨ω²⟩ that `KolmogorovFlow` uses by default. The dissipation values here and of the released policies
+  are in these units;
 - float32: `jax_enable_x64` stays off. Importing `hydrogym.jax.envs.channel` switches x64 on for the whole process,
   so do not import it in the same process.
 

@@ -10,6 +10,8 @@ HydroGym JAX solver, and plot them in the style of the figures of Lagemann et al
 
 - Environment: `hydrogym.jax.envs.kolmogorov.KolmogorovFlow.extreme_events_re40()` (Re 40, 64 x 64 grid, four
   forcing modes a_i sin(k_i y), k = 4..7, actions in [-0.4, 0.15], 4 time units per action, 100 actions per episode).
+  The preset sets `legacy_dissipation`: the dissipation (reward and printed values) is the estimate of HydroGym <= 1.0.2
+  with which the policies were trained, not the exact ν⟨ω²⟩ that `KolmogorovFlow` uses by default.
 - Start: the deterministic reset state of the preset, the same for all roll-outs.
 - Policy: deterministic, `mid + half * tanh(mean)` of the actor of `examples/jax/kolmogorov_gppo/ppo.py`, loaded from
   `params.msgpack` with `evaluate.load_params`; the numpy forward pass of `policies/load_policy.py` is checked

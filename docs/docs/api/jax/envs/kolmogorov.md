@@ -35,7 +35,7 @@ Read the flow-configuration options and set up the control field.
   `Re` (Reynolds number, default 200), `grid_size` ((ny, nx)
   tuple, default (64, 64)), `domain_x`/`domain_y` (extent
   tuples, default (0, 2π)), `obs_size` (observation grid side,
-  default 8), and the three legacy switches below. Remaining keys
+  default 8), and the four legacy switches below. Remaining keys
   are forwarded to `PDEBase`.
   
 - `legacy_control_scaling` _default False_ - apply the control
@@ -56,7 +56,17 @@ Read the flow-configuration options and set up the control field.
   configuration (Re 200 on 64 x 64) is unstable: the aliasing
   error of the first energy burst grows until the state is NaN.
   
-  Set all three to True to reproduce HydroGym &lt;= 1.0 bit for bit.
+- `legacy_dissipation` _default False_ - evaluate the energy
+  dissipation rate (`info["mean_dissipation"]` and the reward
+  of `reward_objective=1`) with the estimate of HydroGym &lt;= 1.0.2,
+  `2ν<u_x² + v_y² + (u_y + v_x)²>` from finite differences,
+  instead of the exact `2ν<S_ij S_ij> = ν<ω²>` (see
+  `compute_energy_dissipation`). The estimate counts the shear
+  term twice and underestimates the small-scale gradients.
+  
+  Set all four to True to reproduce HydroGym &lt;= 1.0 bit for bit
+  (`legacy_dissipation` alone: the dissipation of HydroGym
+  &lt;= 1.0.2).
 
 #### load\_mesh
 
@@ -370,7 +380,8 @@ Gymnax parameters for the Kolmogorov-flow environment.
 - `reward_alpha` - Weight of the objective term in the reward.
 - `reward_objective` - Objective of the reward: `0` = trajectory-mean
   turbulent kinetic energy (default, the released reward), `1` =
-  trajectory-mean energy dissipation rate.
+  trajectory-mean energy dissipation rate (exact unless the flow's
+  `legacy_dissipation` is set).
 - `action_penalty_weight` - Weight of the action penalty (default 1).
 - `action_penalty_power` - `1` = L1 penalty `sum |a_i|` (default),
   `2` = squared L2 penalty `sum a_i**2`.
@@ -424,7 +435,10 @@ on a grid that included the periodic end point and did not dealias the
 advection term; the `flow_config` switches `legacy_control_scaling`,
 `legacy_grid_endpoint` and `legacy_dealiasing` (see
 `FlowConfig`) reproduce that behaviour. The power is always that of
-the force actually applied.
+the force actually applied. The energy dissipation rate is the exact
+`2ν<S_ij S_ij> = ν<ω²>` from the vorticity spectrum; HydroGym &lt;= 1.0.2
+estimated it with finite differences and a double-counted shear term,
+which `legacy_dissipation` reproduces.
 
 #### \_\_init\_\_
 

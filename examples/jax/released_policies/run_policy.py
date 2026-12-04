@@ -10,7 +10,8 @@ against time, of the uncontrolled flow and of each policy from the same start st
 
 Roll-outs: the preset ``KolmogorovFlow.extreme_events_re40()`` (Re 40, 64 x 64, 4 time units per action, actions in
 [-0.4, 0.15]), the environment of the released policies; the uncontrolled flow and each policy from the
-deterministic reset state of the preset. The policy network and its loading are those of
+deterministic reset state of the preset. The preset sets ``legacy_dissipation``: the dissipation is the estimate of
+HydroGym <= 1.0.2 with which the policies were trained. The policy network and its loading are those of
 ``examples/jax/kolmogorov_gppo`` (``ppo.ActorCritic``, ``evaluate.load_params`` on ``params.msgpack``); the
 deterministic action is ``mid + half * tanh(mean)``, as in ``evaluate.py``. The numpy forward pass of
 ``policies/load_policy.py`` is evaluated alongside as a check. A summary per policy is printed.
