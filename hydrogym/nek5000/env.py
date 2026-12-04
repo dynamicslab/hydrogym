@@ -26,7 +26,7 @@ from hydrogym.power import POWER_COSTS, PowerConfig, power_info
 
 from .configs import Config
 from .nek_lib.lglnodes import lglnodes
-from .nek_lib.nek_utils import POWER_MODES, V19_POWER_PARAM, read_par_power_mode, rea_mismatches, remove_sch
+from .nek_lib.nek_utils import POWER_MODES, V19_POWER_PARAM, rea_mismatches, read_par_power_mode, remove_sch
 from .nek_lib.reward_logger import RewardLogger
 
 

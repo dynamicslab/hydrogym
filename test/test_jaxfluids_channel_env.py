@@ -309,9 +309,9 @@ def test_cfr_refused_without_configurable_gains(monkeypatch):
 
 
 def test_tcflarge_refuses_cfr():
-    from hydrogym.jaxfluids.envs.channel_tcflarge import ChannelFlowJXFTCFlargeEnv
-
     import warnings
+
+    from hydrogym.jaxfluids.envs.channel_tcflarge import ChannelFlowJXFTCFlargeEnv
 
     with pytest.raises(ValueError, match="constant-pressure-gradient"), warnings.catch_warnings():
         warnings.simplefilter("ignore")  # the experimental-variant warning

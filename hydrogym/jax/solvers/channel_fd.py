@@ -4,7 +4,7 @@ The incompressible Navier-Stokes equations in a plane channel (periodic in the s
 direction, no-slip walls at ``z = 0`` and ``z = Lz``) are advanced with second-order central differences on a
 cell-centred grid, an explicit Runge-Kutta scheme and a projection (pressure Poisson) step after every Runge-Kutta
 stage. The discretisation follows the three-dimensional channel code of Vuorinen and Keskinen,
-"DNSLab: A gateway to turbulent flow simulation in Matlab", Comput. Phys. Commun. 203 (2016) 278-289 (module
+"DNSLab: A gateway to turbulent flow simulation in Matlab", Computer Physics Communications 203 (2016) 278-289 (module
 ``Channel3dLab``), re-implemented here with matrix-free stencils in JAX; the operators reproduce the sparse matrices
 of that code to round-off.
 
