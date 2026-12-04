@@ -233,6 +233,7 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
         self.Re = self._get_property(self.runtime_property_file_data, "Re")
         self.zLength = self._get_property(self.runtime_property_file_data, "zLength") if self.nDim == 3 else self.dX
         self._check_cell_size_against_grid()
+        self._restore_workspace_restart()
 
         # Initialize MPI communication
         self.comm_world = MPI.COMM_WORLD
@@ -683,6 +684,61 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
             raise ConfigError(
                 f"power_weight > 0 but {type(self).__name__} has no actuation-power model for this configuration"
             )
+
+    @staticmethod
+    def _property_value(props: Dict, key: str, default=None):
+        """Value of a solver property that may be given plainly (``key``) or per solver (``key.default``, ``key.0``)."""
+        val = props.get(key, default)
+        if isinstance(val, dict):
+            val = val.get("default", val.get("0", default))
+        return val
+
+    def _restore_workspace_restart(self) -> None:
+        """Point the workspace restart file back at the restart of the environment data (m-AIA lattice Boltzmann).
+
+        m-AIA writes a restart when a run ends unless ``restartInterval`` is -1. With
+        ``useNonSpecifiedRestartFile`` that file replaces ``<outputDir>/restart_.Netcdf`` of the run directory (the
+        link to the environment's developed state is renamed to ``restart_.Netcdf_bkp``), so a run directory that is
+        used again would start every episode from the end state of the previous run: ``reset()`` reloads the restart
+        file from disk. If the restart file in the current working directory is not the environment's, it is moved
+        aside (``restart_.Netcdf.previous_run``) and replaced by a link to the environment's restart before the first
+        ``reset()``. Nothing is done outside a prepared run directory (no restart file there) or for property files
+        that name another restart file.
+        """
+        if self.SOLVER_TYPE != "MAIA_LB":
+            return
+        props = self.runtime_property_file_data
+        if not self._property_value(props, "useNonSpecifiedRestartFile", False):
+            return
+        source = os.path.join(self.env_data_path, "restart_.Netcdf")
+        if not os.path.isfile(source):
+            return
+        out_dir = self._property_value(props, "outputDir", "out_lb/")
+        restart_dir = self._property_value(props, "restartDir", out_dir)
+        target = os.path.join(os.getcwd(), str(restart_dir), "restart_.Netcdf")
+        if not os.path.lexists(target) or os.path.realpath(target) == os.path.realpath(source):
+            return
+        import warnings
+
+        aside = target + ".previous_run"
+        try:
+            if os.path.islink(target):
+                os.unlink(target)
+            else:
+                os.replace(target, aside)
+            os.symlink(os.path.realpath(source), target)
+        except OSError as err:  # e.g. another controller rank relinked it first
+            if os.path.realpath(target) != os.path.realpath(source):
+                raise ConfigError(f"could not link {target} to the environment's restart {source}: {err}") from err
+            return
+        warnings.warn(
+            f"{target} was not the restart of {self.environment_name} (e.g. the end state that m-AIA wrote when the "
+            f"previous run in this directory ended); it now links to the environment's restart again"
+            + (f" (the old file is kept as {aside})" if os.path.exists(aside) else "")
+            + ". Every reset() starts from the environment's restart.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
 
     def _check_cell_size_against_grid(self) -> None:
         """Stop with a clear error if the property file's dX does not match the grid file (if the grid is present)."""
