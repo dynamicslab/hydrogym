@@ -91,7 +91,10 @@ def load(path):
 
 def step_record(e, p, state, action):
     obs, nxt, reward, done, info = e.step_env(jax.random.PRNGKey(0), state, action, p)
-    eps = jax.vmap(lambda w: compute_energy_dissipation(w, e.kx, e.ky, e.flow.nu, e.n))(nxt.trajectory)
+    legacy = e.flow.legacy_dissipation  # True in the preset: the objective the released policies were trained on
+    eps = jax.vmap(lambda w: compute_energy_dissipation(w, e.kx, e.ky, e.flow.nu, e.n, m=e.m, legacy=legacy))(
+        nxt.trajectory
+    )
     tke = jax.vmap(lambda w: compute_tke(w, e.kx, e.ky, e.n))(nxt.trajectory)
     rec = {
         "reward": reward,

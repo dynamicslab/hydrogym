@@ -6,6 +6,14 @@ Notable user-facing changes to HydroGym. Format loosely follows
 ## Unreleased
 
 ### Environments
+- JAX `KolmogorovFlow`: the energy dissipation rate (`info["mean_dissipation"]`, the reward of `reward_objective=1`
+  and `compute_energy_dissipation`) is now the exact mean `2ν<S_ij S_ij> = ν<ω²>`, evaluated from the vorticity
+  spectrum. Up to 1.0.2 it was estimated as `2ν<u_x² + v_y² + (u_y + v_x)²>` with second-order finite differences, which
+  counts the shear term twice and underestimates the small-scale gradients (about 2 times the exact value for a
+  large-scale shear flow). The new `flow_config` switch `legacy_dissipation` (and `compute_energy_dissipation(...,
+  legacy=True)`) keeps the old estimate bit for bit. The extreme-event preset `extreme_events_re40()` sets it, so the
+  released `kolmogorov_re40` PPO / GPPO policies and the `kolmogorov_gppo` examples keep their rewards and dissipation
+  values.
 - New JAX-Fluids turbulent channel `TCFJaxFluids_3D_Re180` (`hydrogym.jaxfluids.envs.channel.ChannelFlowJXFEnv`,
   `hydrogym-jaxfluids/TCFJaxFluids_3D_Re180-v0`): compressible channel at Re_tau = 180 and bulk Mach number 0.4,
   72^3 cells, 6 x 4 wall jets on each wall (48 actions), streamwise-velocity observations at y+ = 15 and a

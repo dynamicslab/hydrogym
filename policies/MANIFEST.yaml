@@ -340,6 +340,8 @@ policies:
     sha256: e246f0b2881811258fc31db74b840d38024c5d5757f493eeea743f470c7a6546
     size_bytes: 1384788
     tracked_in_git: true
+# kolmogorov_re40: the preset sets legacy_dissipation (the dissipation estimate of HydroGym <= 1.0.2, the training
+# reward); see README.md, Settings.
 - id: kolmogorov_re40/ppo/seed30
   group: kolmogorov
   hydrogym_env:
