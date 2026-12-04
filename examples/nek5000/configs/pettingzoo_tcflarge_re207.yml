@@ -102,3 +102,14 @@ simulation:
   # During training we do not need write running statistics and time-series data
   IOSTEP: 300000000
   SMPSTEP: 1000
+
+# Actuation power (hydrogym.power info keys: actuation_power, _positive, _abs, _per_actuator, power_sampling).
+# Solver side: drl/drl_power.f of the case, mode in userParam09 of the .par (prepare_workspace.py --config writes it).
+# Per wall GLL node pi = v_n (p - p_ref) + v_n |u_w|^2 / 2 with the imposed wall velocity (incl. the dssum edge
+# amplification of znmf_avg) and p_ref the mean wall pressure of the wall (ZNMF group). Default reference
+# 0.5 rho U_b^3 A_wall (U_b = 1): C_D units, the drag power of the uncontrolled channel is C_f = 2 u_tau^2.
+power:
+  power_sampling: mean     # every solver step of an action, dt-weighted (end: after its last step)
+  power_cost: abs          # form charged in the reward if power_weight > 0
+  power_weight: 0.0        # 0: reward unchanged
+  reference: {velocity: 1.0}   # U_b; area: the actuated wall area returned by the solver

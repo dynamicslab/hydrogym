@@ -14,6 +14,19 @@ Notable user-facing changes to HydroGym. Format loosely follows
   legacy=True)`) keeps the old estimate bit for bit. The extreme-event preset `extreme_events_re40()` sets it, so the
   released `kolmogorov_re40` PPO / GPPO policies and the `kolmogorov_gppo` examples keep their rewards and dissipation
   values.
+- New JAX-Fluids turbulent channel `TCFJaxFluids_3D_Re180` (`hydrogym.jaxfluids.envs.channel.ChannelFlowJXFEnv`,
+  `hydrogym-jaxfluids/TCFJaxFluids_3D_Re180-v0`): compressible channel at Re_tau = 180 and bulk Mach number 0.4,
+  72^3 cells, 6 x 4 wall jets on each wall (48 actions), streamwise-velocity observations at y+ = 15 and a
+  skin-friction reward `1 - <C_f>/C_f,ref` from the x-momentum balance; constant pressure gradient by default,
+  constant flow rate (`driving="cfr"`) as an option; actuation power in `info`; a library of developed initial
+  fields on the Hugging Face hub. A per-cell actuation variant (`actuation="tcflarge"`) is available as an
+  experimental option without a gym id.
+- New JAX-Fluids Kolmogorov flow `Kolmogorov2D` (`hydrogym.jaxfluids.envs.kolmogorov`,
+  `hydrogym-jaxfluids/Kolmogorov2D-v0`, also `hydrogym-jaxfluids/KolmogorovJaxFluids_2D-v0`): the finite-volume
+  counterpart of the JAX `KolmogorovFlow` with the same action, observation and reward, differentiable roll-outs with
+  respect to the actions, actuation power in `info`, and developed initial states (`KolmogorovJaxFluids_2D` data).
+- Both environments use the validated configuration with the HydroGym patch set for JAX-Fluids (parameterized
+  forcing, affine RK3 stages, configurable mass-flow PID gains); JAX-Fluids remains an optional dependency.
 
 ## 1.0.2
 
