@@ -122,7 +122,16 @@ _MAIA_ENV_NAMES = (
     "SquareCylinder_3D_Re1000",
     "SquareCylinder_3D_Re200",
     "SquareCylinder_3D_Re3900",
+    "StenoticPipe_2D_Re100",
+    "StenoticPipe_3D_Re100",
 )
+
+
+def _linspace(a: float, b: float, n: int) -> list:
+    """``numpy.linspace`` without numpy (registration imports no solver dependencies)."""
+    return [a + (b - a) * i / (n - 1) for i in range(n)]
+
+
 _MAIA_DEFAULTS = {
     "Cylinder_2D_Re200": {
         "probe_locations": [
@@ -132,6 +141,22 @@ _MAIA_DEFAULTS = {
             for coord in (x, y)
         ],
         "obs_normalization_strategy": "U_inf",
+    },
+    # the original probe grid of the stenotic pipe (hydrogym.maia.envs.stenotic_pipe.default_probe_locations): 5 x 5
+    # (x 5) points on x in [-7, 1], y (z) in [-1, 1], y outermost
+    "StenoticPipe_2D_Re100": {
+        "probe_locations": [
+            coord for y in _linspace(-1.0, 1.0, 5) for x in _linspace(-7.0, 1.0, 5) for coord in (x, y)
+        ],
+    },
+    "StenoticPipe_3D_Re100": {
+        "probe_locations": [
+            coord
+            for y in _linspace(-1.0, 1.0, 5)
+            for x in _linspace(-7.0, 1.0, 5)
+            for z in _linspace(-1.0, 1.0, 5)
+            for coord in (x, y, z)
+        ],
     },
 }
 _MAIA_ENVS = {name: _MAIA_DEFAULTS.get(name, {}) for name in _MAIA_ENV_NAMES}  # ns: hydrogym-maia

@@ -97,6 +97,7 @@ The JAX environments follow the gymnax API: `step` is jit-compiled, so the value
 | m-AIA `SquareCylinder` (2D, 3D), `Cube` | 2 / 4 slot jets on flat faces (independent) | jets, the fluid cells next to the faces | $U$, $D$ (× span) | $C_D$ |
 | m-AIA `NACA0012`, `NACA0012Gust` (2D, 3D) | 3 jets (independent) | jets, link-level model of the moving-wall bounce-back incl. its interpolation terms (case geometry file; 3D: mid-span section extruded) | $U$, $c$ (× span) | $C_D$ |
 | m-AIA `Sphere` | 10 ring jets (independent) | jets, link-level model on the analytic sphere, wall pressure from 2–5 cells | $U$, $\pi D^2/4$ | $C_D$ |
+| m-AIA `StenoticPipe` (2D, 3D) | inlet temperature | heat added to the inflow, $\rho c_p\, \Delta T_\mathrm{in}\, Q$ ($Q$ the volume flux through the inlet section, from probe values of $u$); exactly 0 for a zero action | $\rho c_p T_w U A$ ($T_w$ wall temperature, $A$ inlet area: $D$ per unit depth / $\pi D^2/4$) | – |
 | m-AIA `DRA2303SurfaceWave`, `ZPGTBLSurfaceWave` | travelling surface wave | power coefficient returned by the solver | scaling of the env's $C_D$ | $C_D$ |
 | m-AIA `DRA2303Jet`, `ZPGTBLJet` | jets of the structured finite-volume solver (bc1008, independent) | jets, per wall face in the solver, wall pressure extrapolated from 2 cells, $p_\mathrm{ref}$ = mean over the jets | scaling of the env's $C_D$ | $C_D$ |
 | NekRS wing and channel | wall transpiration, per GLL node | jets, point-wise; $p_\mathrm{ref}$ = spanwise mean per station | $U_\infty$, chord × span (wing) | $C_D$ |

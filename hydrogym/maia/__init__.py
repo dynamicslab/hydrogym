@@ -56,6 +56,7 @@ _MPI_ATTRS = frozenset(
         "NACA0012",
         "NACA0012Gust",
         "SquareCylinder",
+        "StenoticPipe",
         "Cube",
         "Sphere",
         "ZPGTBLBase",
@@ -96,6 +97,7 @@ def _load_mpi_deps() -> None:
     from .envs.pinball import JetPinball, Pinball
     from .envs.sphere import Sphere
     from .envs.square_cylinder import SquareCylinder
+    from .envs.stenotic_pipe import StenoticPipe
     from .envs.turbulent_boundary_layer import ZPGTBLBase, ZPGTBLJet, ZPGTBLSurfaceWave
     from .mpmd_interface import MaiaInterface
 
@@ -115,6 +117,7 @@ def _load_mpi_deps() -> None:
         ("NACA0012", NACA0012),
         ("NACA0012Gust", NACA0012Gust),
         ("SquareCylinder", SquareCylinder),
+        ("StenoticPipe", StenoticPipe),
         ("Cube", Cube),
         ("Sphere", Sphere),
         ("ZPGTBLBase", ZPGTBLBase),
@@ -160,6 +163,7 @@ __all__ = [
     "NACA0012",
     "NACA0012Gust",
     "SquareCylinder",
+    "StenoticPipe",
     "Cube",
     "Sphere",
     "ZPGTBLBase",

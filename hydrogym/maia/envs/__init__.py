@@ -16,6 +16,7 @@ from .naca0012 import NACA0012, NACA0012Gust
 from .pinball import JetPinball, Pinball
 from .sphere import Sphere
 from .square_cylinder import SquareCylinder
+from .stenotic_pipe import StenoticPipe
 from .turbulent_boundary_layer import ZPGTBLBase, ZPGTBLJet, ZPGTBLSurfaceWave
 
 __all__ = [
@@ -28,6 +29,7 @@ __all__ = [
     "NACA0012",
     "NACA0012Gust",
     "SquareCylinder",
+    "StenoticPipe",
     "Cube",
     "Sphere",
     "ZPGTBLBase",

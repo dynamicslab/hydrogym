@@ -455,35 +455,8 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
         loc = rearrange(loc, "(n p) -> n p", n=self.noProbes)
         scale = rearrange(scale, "(n p) -> n p", n=self.noProbes)
 
-        self.obs_loc, self.obs_scale = [], []
-
-        if "u" in self.observation_type:
-            self.obs_loc.append(loc[:, 0])
-            self.obs_scale.append(scale[:, 0])
-        if "v" in self.observation_type:
-            self.obs_loc.append(loc[:, 1])
-            self.obs_scale.append(scale[:, 1])
-
-        if self.nDim == 2:
-            if "rho" in self.observation_type:
-                self.obs_loc.append(loc[:, 2])
-                self.obs_scale.append(scale[:, 2])
-            if "p" in self.observation_type:
-                self.obs_loc.append(loc[:, 3])
-                self.obs_scale.append(scale[:, 3])
-        elif self.nDim == 3:
-            if "w" in self.observation_type:
-                self.obs_loc.append(loc[:, 2])
-                self.obs_scale.append(scale[:, 2])
-            if "rho" in self.observation_type:
-                self.obs_loc.append(loc[:, 3])
-                self.obs_scale.append(scale[:, 3])
-            if "p" in self.observation_type:
-                self.obs_loc.append(loc[:, 4])
-                self.obs_scale.append(scale[:, 4])
-
-        self.obs_loc = np.concatenate(self.obs_loc)
-        self.obs_scale = np.concatenate(self.obs_scale)
+        self.obs_loc = np.concatenate(self._probe_columns(loc))
+        self.obs_scale = np.concatenate(self._probe_columns(scale))
 
     @classmethod
     def create_from_hf_env(
@@ -565,26 +538,7 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
         self.probeData = self._read_probes()
         self.probeData = rearrange(self.probeData, "(n p) -> n p", n=self.noProbes)
 
-        self.obs = []
-        if "u" in self.observation_type:
-            self.obs.append(self.probeData[:, 0])
-        if "v" in self.observation_type:
-            self.obs.append(self.probeData[:, 1])
-
-        if self.nDim == 2:
-            if "rho" in self.observation_type:
-                self.obs.append(self.probeData[:, 2])
-            if "p" in self.observation_type:
-                self.obs.append(self.probeData[:, 3])
-        elif self.nDim == 3:
-            if "w" in self.observation_type:
-                self.obs.append(self.probeData[:, 2])
-            if "rho" in self.observation_type:
-                self.obs.append(self.probeData[:, 3])
-            if "p" in self.observation_type:
-                self.obs.append(self.probeData[:, 4])
-        else:
-            print(f"WARNING: nDim = {self.nDim} > 3. Something must be wrong!")
+        self.obs = self._probe_columns(self.probeData)
 
         if "forces" in self.observation_type:
             forces = []
@@ -644,26 +598,7 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
         self._power_probe_data = None  # the power is sampled in step() only
         self.probeData = rearrange(self.probeData, "(n p) -> n p", n=self.noProbes)
 
-        self.obs = []
-        if "u" in self.observation_type:
-            self.obs.append(self.probeData[:, 0])
-        if "v" in self.observation_type:
-            self.obs.append(self.probeData[:, 1])
-
-        if self.nDim == 2:
-            if "rho" in self.observation_type:
-                self.obs.append(self.probeData[:, 2])
-            if "p" in self.observation_type:
-                self.obs.append(self.probeData[:, 3])
-        elif self.nDim == 3:
-            if "w" in self.observation_type:
-                self.obs.append(self.probeData[:, 2])
-            if "rho" in self.observation_type:
-                self.obs.append(self.probeData[:, 3])
-            if "p" in self.observation_type:
-                self.obs.append(self.probeData[:, 4])
-        else:
-            print(f"WARNING: nDim = {self.nDim} > 3. Something must be wrong!")
+        self.obs = self._probe_columns(self.probeData)
 
         if "forces" in self.observation_type:
             forces = []
@@ -1036,12 +971,25 @@ class MaiaFlowEnv(HFEnvConfigMixin, gym.Env):
 
         Sets noProbeVars (number of variables per probe) and noProbes (total probes).
         """
-        if self.nDim == 2:
-            self.noProbeVars = 4  # u, v, rho, p
-        elif self.nDim == 3:
-            self.noProbeVars = 5  # u, v, w, rho, p
-
+        self.noProbeVars = len(self.probe_variables())
         self.noProbes = len(self.probe_locations) // self.nDim
+
+    # Order in which the probe variables enter the observation (independent of the order in observation_type).
+    OBSERVATION_ORDER: Tuple[str, ...] = ("u", "v", "w", "rho", "p")
+
+    def probe_variables(self) -> Tuple[str, ...]:
+        """Names of the values m-AIA returns per probe point, in order.
+
+        m-AIA returns ``m_noVariables + 1`` values per point (``LbSolver::callMPMDRoutines``): u, v, rho, p (2D) and
+        u, v, w, rho, p (3D) for the isothermal solvers. Environments of other solver variants (e.g. thermal)
+        override this.
+        """
+        return ("u", "v", "rho", "p") if self.nDim == 2 else ("u", "v", "w", "rho", "p")
+
+    def _probe_columns(self, values: np.ndarray) -> List[np.ndarray]:
+        """Observed columns of ``values`` (one row per probe, one column per probe variable), in observation order."""
+        names = self.probe_variables()
+        return [values[:, names.index(n)] for n in self.OBSERVATION_ORDER if n in self.observation_type and n in names]
 
     def _probe_power_points(self) -> Optional[np.ndarray]:
         """Flat coordinates of the probe-based power model (rotation / slot jets / wall jets), else None."""

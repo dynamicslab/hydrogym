@@ -364,6 +364,18 @@ Configure probe dimensions based on simulation dimensionality.
 
 Sets noProbeVars (number of variables per probe) and noProbes (total probes).
 
+#### probe\_variables
+
+```python
+def probe_variables() -> Tuple[str, ...]
+```
+
+Names of the values m-AIA returns per probe point, in order.
+
+m-AIA returns `m_noVariables + 1` values per point (`LbSolver::callMPMDRoutines`): u, v, rho, p (2D) and
+u, v, w, rho, p (3D) for the isothermal solvers. Environments of other solver variants (e.g. thermal)
+override this.
+
 #### register\_environment
 
 ```python
