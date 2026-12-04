@@ -68,7 +68,8 @@ def _rea_value(nek, attr):
     return val
 
 
-# Power modes of the v17 wing cases (p096, drl/drl_power.f): every solver step of an action (mean) or its end
+# Power modes (p096 of the v17 wing cases, userParam09 of the v19 channel cases; drl/drl_power.f): every solver step
+# of an action (mean) or its end
 POWER_MODES = {"off": 0, "mean": 1, "end": 2}
 
 
@@ -85,6 +86,79 @@ def power_mode(conf):
     if not spec.get("enabled", bool(spec)):
         return POWER_MODES["off"]
     return POWER_MODES[PowerConfig.from_config(spec).resolve_sampling("mean")]
+
+
+# v19 (.par) channel cases (large_channel, mini_channel): userParam of the actuation power mode, read by
+# drl/drl_power.f (UPARAM(9); UPARAM(8) is gllUnique of drl_init.f). Same codes as p096 of the wing.
+V19_POWER_PARAM = "userParam09"
+
+
+def _par_key_value(line):
+    """(key, value) of a ``key = value`` line of a .par file (inline ``#`` comment removed), else None."""
+    body = line.split("#", 1)[0]
+    if "=" not in body:
+        return None
+    key, val = body.split("=", 1)
+    return key.strip(), val.strip()
+
+
+def read_par_power_mode(path):
+    """Power mode (userParam09) of a v19 .par file, or None if the file has no such entry."""
+    with open(path) as f:
+        for line in f:
+            kv = _par_key_value(line)
+            if kv is not None and kv[0].lower() == V19_POWER_PARAM.lower():
+                try:
+                    return float(kv[1])
+                except ValueError:
+                    return None
+    return None
+
+
+def write_par_power_mode(path, mode):
+    """
+    Set userParam09 (actuation power mode) in the [GENERAL] section of a v19 .par file; insert it after the last
+    userParam entry of that section (or at its end) if missing. A symbolic link (to the read-only cache) is replaced
+    by a copy first. Nek5000 reads the .par once at start-up, so this must happen before the launch.
+    """
+    _own_copy(path)
+    with open(path) as f:
+        lines = f.readlines()
+    entry = f"{V19_POWER_PARAM} = {int(mode)} \n"
+    out, done, section, insert_at = [], False, None, None
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if section == "GENERAL" and not done and insert_at is None:
+                insert_at = len(out)
+            section = stripped[1:-1].strip().upper()
+        kv = _par_key_value(line)
+        if kv is not None and section == "GENERAL":
+            if kv[0].lower() == V19_POWER_PARAM.lower():
+                out.append(entry)
+                done = True
+                continue
+            if kv[0].lower().startswith("userparam"):
+                insert_at = len(out) + 1
+        out.append(line)
+    if not done:
+        if insert_at is None:
+            insert_at = len(out)
+        out.insert(insert_at, entry)
+    with open(path, "w") as f:
+        f.writelines(out)
+    return path
+
+
+def write_par_from_config(conf, folder):
+    """
+    v19 workspace: write simulation.power_mode (from the power section of the configuration) into the .par of the
+    case as userParam09 before Nek5000 is launched. Returns the path of the .par file.
+    """
+    sim = conf.simulation
+    sim["power_mode"] = power_mode(conf)
+    path = os.path.join(folder, f"{sim.CASENAME}.par")
+    return write_par_power_mode(path, sim["power_mode"])
 
 
 def read_rea_params(path):
@@ -313,6 +387,8 @@ class NEK_INIT:
             fpar.write("userParam%02d = %s \n" % (userp, self.nek.amp_bdf))  # Amplitude for Body-Force
             userp += 1
             fpar.write("userParam%02d = %s \n" % (userp, self.nek.ret_bdf))  # Scale for Body-Force
+            # userParam08 (gllUnique of drl_init.f) is left at its default 0, as in the released cases
+            fpar.write("%s = %d \n" % (V19_POWER_PARAM, int(getattr(self.nek, "power_mode", 0) or 0)))  # power
             fpar.write("#---------------------\n")
             fpar.write("\n")
 
@@ -349,8 +425,8 @@ class NEK_INIT:
             fpar.write("WALLTIME = %s\n" % self.nek.WALLTIME)
             fpar.write("\n")
 
-            # _CHECKPOINT
-            fpar.write("[_CHKPOINT]\n")
+            # Checkpoint module of the KTH Toolbox (section _CHKPT); READCHKPT = yes: start from the restart files
+            fpar.write("[_CHKPT]\n")
             fpar.write("READCHKPT = %s\n" % self.nek.READCHKPT)
             fpar.write("CHKPFNUMBER = %d\n" % self.nek.CHKPFNUMBER)
             fpar.write("CHKPINTERVAL = %d\n" % self.nek.CHKPINTERVAL)

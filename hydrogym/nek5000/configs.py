@@ -112,7 +112,7 @@ class Simulation:
     # Scale for Body-Force, it depends on the uncontrolled channel,
     # but the drl sensing plane depends on the body-force channel
     ret_bdf: float = 207.0
-    # ---- v17 wing case: observation frame (p092) and actuation power (p096) ----
+    # ---- v17 wing case: observation frame (p092); actuation power (p096 wings, userParam09 v19 channels) ----
     frame: str = "wall"  # wall (wall-tangent frame) | hg_fortran (u_t = u n_y + v n_x)
     power_mode: int = 0  # 0 off, 1 every solver step, 2 end of action; set by NekEnv from the power section
     # --------------------------------
@@ -167,7 +167,7 @@ class Simulation:
     LOGLEVEL: int = 1  # Logging threshold for toolboxes
     WALLTIME: str = "23:45"  # Simulation wall time
 
-    # [_CHKPOINT]             # Runtime parameter section for checkpoint module
+    # [_CHKPT]                # Runtime parameter section for checkpoint module (KTH_Toolbox chkpt)
     READCHKPT: str = "yes"  # Restart from checkpoint
     CHKPFNUMBER: int = 1  # Restart file number
     CHKPINTERVAL: int = 5000  # Checkpoint saving frequency (number of time steps)

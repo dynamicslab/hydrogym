@@ -123,6 +123,21 @@ def make_shared_policy_vec_env(nek_env, deduplicate: bool = True, periodic: Iter
             agent_obs = self._agent_obs(obs)
             dones = np.full(n_agents, done, dtype=bool)
             infos = [{} for _ in range(n_agents)]
+            if "actuation_power" in step_info:
+                # totals of hydrogym.power for every agent, and the agent's own signed power: the sum over the
+                # GLL-node copies it stands for (the copies share the power of their node, see drl/drl_power.f)
+                common = {k: v for k, v in step_info.items() if k.startswith("actuation_power") and np.ndim(v) == 0}
+                common["power_sampling"] = step_info.get("power_sampling")
+                per = step_info.get("actuation_power_per_actuator")
+                own = None
+                if per is not None:
+                    own = np.bincount(
+                        inverse, weights=np.asarray(per, dtype=np.float64).reshape(n_act), minlength=n_agents
+                    )
+                for k in range(n_agents):
+                    infos[k].update(common)
+                    if own is not None:
+                        infos[k]["actuation_power_agent"] = float(own[k])
             if done:
                 for k in range(n_agents):
                     infos[k]["terminal_observation"] = agent_obs[k]

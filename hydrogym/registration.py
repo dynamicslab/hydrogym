@@ -158,6 +158,13 @@ _JAXFLUIDS_ENVS = {
     "Nozzle2D_fine": ("Nozzle2D", "Nozzle2D_fine"),
     "Nozzle3D_coarse": ("Nozzle3D", "Nozzle3D_coarse"),
     "Nozzle3D_fine": ("Nozzle3D", "Nozzle3D_fine"),
+    "TCFJaxFluids_3D_Re180": ("ChannelFlowJXFEnv", "TCFJaxFluids_3D_Re180"),
+}  # ns: hydrogym-jaxfluids
+
+# JAX-Fluids environments built in code (Hugging Face data optional): gym ID suffix -> env class name.
+_JAXFLUIDS_CODE_ENVS = {
+    "Kolmogorov2D": "Kolmogorov2D",
+    "KolmogorovJaxFluids_2D": "Kolmogorov2D",  # the name of its Hugging Face data (developed initial states)
 }  # ns: hydrogym-jaxfluids
 
 
@@ -222,6 +229,16 @@ def _jaxfluids_make(env_class_name: str, default_environment_name: str):
     return _make
 
 
+def _jaxfluids_code_make(env_class_name: str):
+    def _make(env_config: dict = None, **kwargs):
+        from hydrogym.jaxfluids import envs as jxf_envs
+
+        env_cls = getattr(jxf_envs, env_class_name)
+        return env_cls(env_config={**(env_config or {}), **kwargs})
+
+    return _make
+
+
 def register_all() -> None:
     """Register every built-in environment ID. Idempotent; called on module
     import. New IDs should follow the same lazy-factory pattern."""
@@ -243,6 +260,9 @@ def register_all() -> None:
             id=f"hydrogym-jaxfluids/{env_name}-v0",
             entry_point=_jaxfluids_make(env_class_name, default_environment_name),
         )
+
+    for env_name, env_class_name in _JAXFLUIDS_CODE_ENVS.items():
+        gym.register(id=f"hydrogym-jaxfluids/{env_name}-v0", entry_point=_jaxfluids_code_make(env_class_name))
 
     _REGISTERED = True
 
