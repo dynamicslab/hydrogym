@@ -149,22 +149,66 @@ def compute_real_velocity_point(uhat, vhat, x_idx, y_idx):
     return velocity_mag
 
 
-def compute_energy_dissipation(omega_hat, kx, ky, nu, n):
+def mean_product_rfft(a_hat, b_hat, m=None):
     """
-    Computes the energy dissipation of the system given the fft vorticity field.
-    The instantaneous energy dissipation rate can be estimated by:
-        Ɛ(x,t) = 2v<(S_ij S_ij)> [2]
-    where S_ij denotes the fluctuation strain-rate tensor and v denotes the kinematic viscosity [1,2].
-    [1] Pope, 2000
+    Domain mean ``<a b>`` of two real 2D fields from their ``rfftn`` coefficients (Parseval).
+
+    The ``rfftn`` layout stores only the half-plane ``k_y >= 0``; every column except ``k_y = 0`` (and, for an even
+    grid, the Nyquist column ``k_y = m / 2``) stands for itself and its complex conjugate, so it carries the weight 2.
+
+    Args:
+        a_hat, b_hat: ``rfftn`` coefficients, shape ``(n, m // 2 + 1)``.
+        m: length of the real-space axis that was transformed with ``rfft``
+            (default ``2 * (a_hat.shape[1] - 1)``, i.e. an even grid).
+
+    Returns:
+        The domain mean ``<a b>`` (real scalar).
+    """
+    n, mh = a_hat.shape[0], a_hat.shape[1]
+    m = 2 * (mh - 1) if m is None else int(m)
+    w = jnp.full((m // 2 + 1,), 2.0)
+    w = w.at[0].set(1.0)
+    if m % 2 == 0:
+        w = w.at[-1].set(1.0)
+    return jnp.sum(w[None, :] * jnp.real(jnp.conj(a_hat) * b_hat)) / (n * m) ** 2
+
+
+def compute_energy_dissipation(omega_hat, kx, ky, nu, n, *, m=None, legacy=False):
+    """
+    Computes the mean energy dissipation rate of the system given the fft vorticity field.
+
+    The mean dissipation rate is ``ε = 2ν<S_ij S_ij>`` with the strain-rate tensor
+    ``S_ij = (∂u_i/∂x_j + ∂u_j/∂x_i) / 2`` [1, 2], in 2D
+    ``ε = 2ν<u_x² + v_y² + ½(u_y + v_x)²>``. For an incompressible flow on a periodic domain the domain mean satisfies
+    ``2ν<S_ij S_ij> = ν<|∇u|²> = ν<ω²>`` [1], so ε is evaluated exactly from the vorticity spectrum (Parseval), with the
+    mean mode of ``ω`` (which carries no velocity gradient) excluded.
+
+    With ``legacy=True`` the estimate of HydroGym <= 1.0.2 is returned instead:
+    ``2ν<u_x² + v_y² + (u_y + v_x)²>`` with second-order finite differences (``jnp.gradient``, one-sided at the array
+    edges, not periodic) of the velocity, normalised for the domain [0, 2π]². It counts the shear term twice and
+    underestimates the gradients of the small scales: on a 64 x 64 grid it gives 1.99 times the exact value for
+    ``u = sin y``, 1.89 times for ``u = sin 4y`` and 0.997 times for the cellular flow ``ψ = sin x sin y``. Kept to
+    reproduce results obtained with it (``legacy_dissipation`` of ``KolmogorovFlow``).
+
+    [1] S. B. Pope, Turbulent Flows, Cambridge University Press (2000)
     [2] Buaria et. al, eq 1.1 in doi: 10.1098/rsta.2021.0088
 
     Args:
-        omega_hat: fft vorticity
+        omega_hat: fft vorticity (``rfftn`` layout, shape ``(n, m // 2 + 1)``)
         kx: wavenumber x
         ky: wavenumber y
         nu: kinematic viscosity
         n: grid length (not used)
+        m: length of the real-space axis that was transformed with ``rfft``
+            (default ``2 * (omega_hat.shape[1] - 1)``, i.e. an even grid; not used with ``legacy=True``)
+        legacy: use the finite-difference estimate of HydroGym <= 1.0.2 (see above)
+
+    Returns:
+        The domain-mean energy dissipation rate (scalar).
     """
+    if not legacy:
+        w_hat = omega_hat.at[0, 0].set(0.0)
+        return nu * mean_product_rfft(w_hat, w_hat, m)
 
     uhat, vhat = compute_velocity_fft(omega_hat, kx, ky)
     ureal = jnp.fft.irfftn(uhat)
@@ -173,7 +217,7 @@ def compute_energy_dissipation(omega_hat, kx, ky, nu, n):
     dv_dx = jnp.gradient(vreal, axis=0)
     du_dx = jnp.gradient(ureal, axis=0)
     dv_dy = jnp.gradient(vreal, axis=1)
-    avg_epsilon = 2 * nu * ((du_dx) ** 2 + (dv_dy) ** 2 + 0.5 * (du_dy + dv_dx) ** 2)
+    avg_epsilon = 2 * nu * ((du_dx) ** 2 + (dv_dy) ** 2 + (du_dy + dv_dx) ** 2)
     epsilon = jnp.sum(avg_epsilon) / (4 * jnp.pi**2)
 
     return epsilon

@@ -19,6 +19,7 @@ from hydrogym.jax.utils.utils import (
     compute_tke,
     compute_velocity_fft,
     dealiasing,
+    mean_product_rfft,
 )
 from hydrogym.power import PowerConfig, power_forms
 
@@ -54,7 +55,7 @@ class FlowConfig(PDEBase):
                 ``Re`` (Reynolds number, default 200), ``grid_size`` ((ny, nx)
                 tuple, default (64, 64)), ``domain_x``/``domain_y`` (extent
                 tuples, default (0, 2π)), ``obs_size`` (observation grid side,
-                default 8), and the three legacy switches below. Remaining keys
+                default 8), and the four legacy switches below. Remaining keys
                 are forwarded to ``PDEBase``.
 
                 ``legacy_control_scaling`` (default False): apply the control
@@ -75,7 +76,17 @@ class FlowConfig(PDEBase):
                 configuration (Re 200 on 64 x 64) is unstable: the aliasing
                 error of the first energy burst grows until the state is NaN.
 
-                Set all three to True to reproduce HydroGym <= 1.0 bit for bit.
+                ``legacy_dissipation`` (default False): evaluate the energy
+                dissipation rate (``info["mean_dissipation"]`` and the reward
+                of ``reward_objective=1``) with the estimate of HydroGym <= 1.0.2,
+                ``2ν<u_x² + v_y² + (u_y + v_x)²>`` from finite differences,
+                instead of the exact ``2ν<S_ij S_ij> = ν<ω²>`` (see
+                ``compute_energy_dissipation``). The estimate counts the shear
+                term twice and underestimates the small-scale gradients.
+
+                Set all four to True to reproduce HydroGym <= 1.0 bit for bit
+                (``legacy_dissipation`` alone: the dissipation of HydroGym
+                <= 1.0.2).
         """
         # Keys are popped (not just read) so PDEBase's unknown-key warning
         # only fires on genuinely unknown options.
@@ -88,6 +99,7 @@ class FlowConfig(PDEBase):
         self.legacy_control_scaling = bool(config.pop("legacy_control_scaling", False))
         self.legacy_grid_endpoint = bool(config.pop("legacy_grid_endpoint", False))
         self.legacy_dealiasing = bool(config.pop("legacy_dealiasing", False))
+        self.legacy_dissipation = bool(config.pop("legacy_dissipation", False))
         self.control_function = (
             jnp.zeros_like(self.load_mesh("default")[0]),
             jnp.zeros_like(self.load_mesh("default")[1]),
@@ -449,7 +461,8 @@ class KolmogorovFlowParams(EnvParams):
         reward_alpha: Weight of the objective term in the reward.
         reward_objective: Objective of the reward: ``0`` = trajectory-mean
             turbulent kinetic energy (default, the released reward), ``1`` =
-            trajectory-mean energy dissipation rate.
+            trajectory-mean energy dissipation rate (exact unless the flow's
+            ``legacy_dissipation`` is set).
         action_penalty_weight: Weight of the action penalty (default 1).
         action_penalty_power: ``1`` = L1 penalty ``sum |a_i|`` (default),
             ``2`` = squared L2 penalty ``sum a_i**2``.
@@ -483,10 +496,11 @@ class KolmogorovFlowParams(EnvParams):
 
 
 # Extreme-event set-up: Re 40, forcing wavenumber 4, 64 x 64 grid, actions of 4 time units bounded to [-0.4, 0.15],
-# episodes of 100 actions (400 time units), reward -(5 * mean dissipation + 2 * sum a_i**2). It uses the HydroGym <= 1.0
-# grid and advection options: the real-space grid includes the periodic end point (``legacy_grid_endpoint``), the
-# advection term is not dealiased (``legacy_dealiasing``), and the control force carries its 2*pi*i factor (current
-# default).
+# episodes of 100 actions (400 time units), reward -(5 * mean dissipation + 2 * sum a_i**2). It uses the grid and
+# advection of HydroGym <= 1.0 (the real-space grid includes the periodic end point, ``legacy_grid_endpoint``; the
+# advection term is not dealiased, ``legacy_dealiasing``) and the dissipation estimate of HydroGym <= 1.0.2 (finite
+# differences, shear term counted twice, ``legacy_dissipation``), with which the released ``kolmogorov_re40`` PPO /
+# GPPO policies were trained and evaluated. The control force carries its 2*pi*i factor (current default).
 KOLMOGOROV_EXTREME_EVENTS_RE40 = {
     "flow_config": {
         "Re": 40,
@@ -494,6 +508,7 @@ KOLMOGOROV_EXTREME_EVENTS_RE40 = {
         "grid_size": (64, 64),
         "legacy_grid_endpoint": True,
         "legacy_dealiasing": True,
+        "legacy_dissipation": True,
     },
     "env_config": {
         "params": {
@@ -554,7 +569,10 @@ class KolmogorovFlow(JAXFlowEnvBase):
     advection term; the ``flow_config`` switches ``legacy_control_scaling``,
     ``legacy_grid_endpoint`` and ``legacy_dealiasing`` (see
     ``FlowConfig``) reproduce that behaviour. The power is always that of
-    the force actually applied.
+    the force actually applied. The energy dissipation rate is the exact
+    ``2ν<S_ij S_ij> = ν<ω²>`` from the vorticity spectrum; HydroGym <= 1.0.2
+    estimated it with finite differences and a double-counted shear term,
+    which ``legacy_dissipation`` reproduces.
     """
 
     def __init__(
@@ -737,12 +755,7 @@ class KolmogorovFlow(JAXFlowEnvBase):
 
     def _mean_product(self, a_hat: jnp.ndarray, b_hat: jnp.ndarray) -> jnp.ndarray:
         """Domain mean ``<a b>`` of two real fields from their ``rfftn`` coefficients (Parseval)."""
-        m = self.m
-        w = jnp.full((m // 2 + 1,), 2.0)
-        w = w.at[0].set(1.0)
-        if m % 2 == 0:
-            w = w.at[-1].set(1.0)
-        return jnp.sum(w[None, :] * jnp.real(jnp.conj(a_hat) * b_hat)) / (self.n * m) ** 2
+        return mean_product_rfft(a_hat, b_hat, self.m)
 
     def _unit_mode_sources(self, params: KolmogorovFlowParams) -> jnp.ndarray:
         """Vorticity source of each control mode at unit amplitude, as the solver applies it, shape (4, n, m//2+1)."""
@@ -863,12 +876,17 @@ class KolmogorovFlow(JAXFlowEnvBase):
 
         return jnp.mean(jax.vmap(one)(trajectory))
 
+    def _dissipation(self, omega_hat: jnp.ndarray) -> jnp.ndarray:
+        """Mean energy dissipation rate of one spectral vorticity state (``legacy_dissipation``: HydroGym <= 1.0.2)."""
+        legacy = getattr(self.flow, "legacy_dissipation", False)
+        return compute_energy_dissipation(omega_hat, self.kx, self.ky, self.flow.nu, self.n, m=self.m, legacy=legacy)
+
     def _avg_dissipation(self, trajectory: jnp.ndarray) -> jnp.ndarray:
         """Average the energy dissipation rate over a trajectory of spectral vorticity states."""
 
         def one(omega_hat):
             """Energy dissipation rate of one spectral vorticity state."""
-            return compute_energy_dissipation(omega_hat, self.kx, self.ky, self.flow.nu, self.n)
+            return self._dissipation(omega_hat)
 
         return jnp.mean(jax.vmap(one)(trajectory))
 
