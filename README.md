@@ -11,13 +11,13 @@
 
 # HydroGym: Reinforcement Learning for Fluid Dynamics
 
-**96 environments | 7 solver backends | 2D & 3D | Ready for RL training**
+**111 environments | 7 solver backends | 2D & 3D | Ready for RL training**
 
 HydroGym is a comprehensive platform for applying reinforcement learning to fluid dynamics and flow control. With environments ranging from canonical benchmarks to turbulent flows, HydroGym provides a standardized Gymnasium-compatible interface for training RL agents on challenging CFD problems.
 
 ## Key Features
 
-- **Diverse Environments**: 96 pre-configured environments across 7 CFD solvers
+- **Diverse Environments**: 111 pre-configured environments across 7 CFD solvers
 - **Standard RL Interface**: Gymnasium-compatible API works with Stable-Baselines3, RLlib, and other RL libraries
 - **Compute Efficient**: Highly optimized GPU & CPU backends for efficient RL deployment ranging from local workstations to exascale HPC systems
 - **Scalable**: MPI-parallelized solvers for large-scale HPC deployment (MPMD co-launch of RL and solver processes)
@@ -143,7 +143,7 @@ when you need it, e.g. `git submodule update --init third_party/m-AIA`. Do not u
 
 ## Available Environments
 
-HydroGym provides **96 environments** across 7 solver backends. An environment is one folder of the
+HydroGym provides **111 environments** across 7 solver backends. An environment is one folder of the
 [Hugging Face dataset](https://huggingface.co/datasets/dynamicslab/HydroGym-environments) that holds data (flow,
 Reynolds number, dimension, mesh or grid variant); three more (m-AIA finite volume) are coming soon. The two NekRS cases are
 GPU implementations of NEK5000 cases and are set up from `examples/nekrs`. The full list is generated from the dataset

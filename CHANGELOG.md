@@ -19,6 +19,18 @@ Notable user-facing changes to HydroGym. Format loosely follows
   respect to the actions, actuation power in `info`, and developed initial states (`KolmogorovJaxFluids_2D` data).
 - Both environments use the validated configuration with the HydroGym patch set for JAX-Fluids (parameterized
   forcing, affine RK3 stages, configurable mass-flow PID gains); JAX-Fluids remains an optional dependency.
+- New m-AIA stenotic pipe `StenoticPipe_2D_Re100` and `StenoticPipe_3D_Re100`
+  (`hydrogym.maia.envs.stenotic_pipe.StenoticPipe`, `hydrogym-maia/StenoticPipe_{2D,3D}_Re100-v0`): pulsatile
+  flow at Re 100 through a stenosed plane channel (2D) and an axisymmetric stenosed pipe (3D) on the thermal lattice
+  Boltzmann solver; the action sets the inlet temperature, the reward holds the temperature downstream of the
+  stenosis at a set point, the heat added by the actuation is reported as actuation power. Developed restarts on
+  the Hugging Face hub. Case set up by Mario Rüttgers.
+- The environment catalogue lists 111 environments (dataset revision `0a1266f8`).
+
+### Solver interfaces
+- m-AIA: a run directory that is used again now starts every reset from the environment's restart. Before, a
+  package with `restartInterval` > 0 could leave the end state of the previous run in the run directory, and the
+  next run started from it; the old file is kept as `restart_.Netcdf.previous_run` and a warning is printed.
 
 ## 1.0.2
 

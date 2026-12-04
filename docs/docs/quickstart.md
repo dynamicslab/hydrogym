@@ -64,7 +64,7 @@ You can then connect your local ParaView client (the same version as the server)
 
 ## Run environments
 
-HydroGym provides **96 environments** across 7 solver backends. An environment is one folder of the
+HydroGym provides **111 environments** across 7 solver backends. An environment is one folder of the
 [Hugging Face dataset](https://huggingface.co/datasets/dynamicslab/HydroGym-environments) that holds data (flow,
 Reynolds number, dimension, mesh or grid variant); three more (m-AIA finite volume) are coming soon. The full list is
 in the [environment catalogue](./environments).
