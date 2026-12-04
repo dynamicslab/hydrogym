@@ -53,4 +53,8 @@ Uncontrolled flow from the restart of `StenoticPipe_2D_Re100` (two pulsation per
 ## m-AIA version
 
 Boundary condition 1081 (pulsatile inflow with the inlet temperature as the control) is part of the m-AIA version
-pinned by HydroGym 1.0.2 (`third_party/m-AIA`) and of the HydroGym 1.0.2 images; no newer m-AIA is needed.
+pinned by HydroGym 1.0.2 (`third_party/m-AIA`) and of the HydroGym 1.0.2 images. In that version the thermal solver
+does not refresh the flow variables of the halo cells when it reloads the restart, so with more than one m-AIA rank
+the observation returned by `reset()` can be stale at probes next to a domain boundary (the steps and rewards are not
+affected). Serial runs are exact, and so are m-AIA versions that exchange the halo variables after loading the
+restart.
