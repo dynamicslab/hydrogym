@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -65,7 +65,7 @@ version = "4.14.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz", hash = "sha256:cfa139f3ed1a23ee8f88a145ddb5ac7605b8bbfd8592baacd7ce3d8bb4313c7f", size = 260176, upload-time = "2026-07-12T20:29:07.082Z" }
 wheels = [
@@ -221,8 +221,8 @@ resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "soupsieve", marker = "python_full_version >= '3.11.5' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.11.5' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "soupsieve" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz", hash = "sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7", size = 632571, upload-time = "2026-06-07T16:44:20.453Z" }
 wheels = [
@@ -297,7 +297,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -487,12 +487,12 @@ version = "0.1.92"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "toolz" },
     { name = "typing-extensions" },
 ]
@@ -506,7 +506,7 @@ name = "click"
 version = "8.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/76/d4/81420972a676e8ffea40450d8c8c92943e7218a78fe9b64359836cc9876b/click-8.4.2.tar.gz", hash = "sha256:9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6", size = 338000, upload-time = "2026-06-24T17:45:15.148Z" }
 wheels = [
@@ -563,8 +563,8 @@ name = "contourpy"
 version = "1.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880", size = 13466174, upload-time = "2025-07-26T12:03:12.549Z" }
 wheels = [
@@ -647,10 +647,10 @@ version = "0.10.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/13/f8/f93a41af0fe5fc8534908fb3c2b3e87059cc68bea7533c056f180356274c/control-0.10.2.tar.gz", hash = "sha256:d0cf63f6cfb68a4c8e827c26c3744d129e9777fedc9a5d86ca4740548f23a98b", size = 12407506, upload-time = "2025-07-05T21:24:38.337Z" }
 wheels = [
@@ -662,24 +662,19 @@ name = "cuda-bindings"
 version = "13.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "cuda-pathfinder" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/6b/457ca12dad3ee9bfcc9a545cfd6b64b359ba49de40f776f6e028e678f262/cuda_bindings-13.3.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c5879712accf6e14bb01aa5e67440eb84998b8d104b509cc7a6dc0b8f656a474", size = 6053539, upload-time = "2026-05-29T23:11:43.19Z" },
     { url = "https://files.pythonhosted.org/packages/95/7a/c5e3c34a409b148f5c0f5a4ea374158f95d488862c1dffedf9aa5c639df9/cuda_bindings-13.3.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:04436a9364059c84b8f9636f359eccda1cf814341f5b670c71d80d2f79dbc708", size = 6674166, upload-time = "2026-05-29T23:11:45.478Z" },
-    { url = "https://files.pythonhosted.org/packages/93/f7/0e35987a21914f84068061dcf4b61466ccbce1c62ddc9727596d5ed0c26f/cuda_bindings-13.3.1-cp311-cp311-win_amd64.whl", hash = "sha256:507b0e19e7f934c5e30f30f0244ad70a75812619a7d3a0d742543caae1bd50f1", size = 5664286, upload-time = "2026-05-29T23:11:47.719Z" },
     { url = "https://files.pythonhosted.org/packages/ce/67/5e7dba1ba576dd73da5dee894ca076ca5e959450dfff66d6d510a255d1f7/cuda_bindings-13.3.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c7855c4868aabc0cfae28abbe83d56734bdfbd08f08fc234ac1912a12858bf49", size = 6025351, upload-time = "2026-05-29T23:11:49.685Z" },
     { url = "https://files.pythonhosted.org/packages/39/2a/6d2e9047d1fb243dbaa364b01e0297534b9ed7fd27dba1c9f361519cf69b/cuda_bindings-13.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e32d08f71ebcdf00f0f41eab2eb37e8da94c8ed411cc9f7f7a019ce6b34abe3a", size = 6657965, upload-time = "2026-05-29T23:11:52.227Z" },
-    { url = "https://files.pythonhosted.org/packages/7c/95/872a0392122f1fb43fcb06869790ef3171f37beee9f7db8f441739113570/cuda_bindings-13.3.1-cp312-cp312-win_amd64.whl", hash = "sha256:b134dd8c5c66ae4c4ad814f7aee88fd215353c077010cbc47e3b55ed35ec9eff", size = 5875099, upload-time = "2026-05-29T23:11:54.635Z" },
     { url = "https://files.pythonhosted.org/packages/cc/6e/2394f8163360f8391f8f1b7e72d300a82724edb81a7b7084c799fbd4c91f/cuda_bindings-13.3.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9efb21c1ee64981e184b9e0ba5eb3179e5ba3d4b51665a6cb52b8ef3d01a7cbf", size = 5920504, upload-time = "2026-05-29T23:11:56.883Z" },
     { url = "https://files.pythonhosted.org/packages/34/c2/ef9b6a63f7dc432712a462c816662e662e00d38caa9b861c8c2588195d03/cuda_bindings-13.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2732904099e0a4d4db774a5fc6d91ee95fae065b4d2ecabb4968c5fe2406c9d7", size = 6476660, upload-time = "2026-05-29T23:11:59.188Z" },
-    { url = "https://files.pythonhosted.org/packages/0c/2f/6a0dd496550c6fafbf6aeb1bf40242eeabb2fd138a43892aabb4be8224c2/cuda_bindings-13.3.1-cp313-cp313-win_amd64.whl", hash = "sha256:18c8c167c8907b8f02531ca810534315c458dabef31f7965095619bf647b9202", size = 5830027, upload-time = "2026-05-29T23:12:01.205Z" },
     { url = "https://files.pythonhosted.org/packages/b1/81/bff68ce829999c1e4209c761bbf903b1c06ec570416ddb25020864ad5907/cuda_bindings-13.3.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1ab2f74ed65bfef4163ba07a8db16f1085e0729291db12a2423aff84ee8278b8", size = 6013639, upload-time = "2026-05-29T23:12:03.509Z" },
     { url = "https://files.pythonhosted.org/packages/d4/e0/c8a1f0c8f9ffdea4f5fe6dbab89b326cef4d85caf489dad39e209da89416/cuda_bindings-13.3.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:efd4c814d311ec08c981f6dded1dbe7d4b371067ee4f6c14cccec4bde9590f80", size = 6534419, upload-time = "2026-05-29T23:12:05.633Z" },
-    { url = "https://files.pythonhosted.org/packages/48/45/2734be44dbc80ac082ec23a86b41c8294992dcb90033645ed1bc50aafe4c/cuda_bindings-13.3.1-cp314-cp314-win_amd64.whl", hash = "sha256:8de12ef60bf40756852cb62bbb40460609269f6ece522903d1cc93d73a3ececb", size = 5961055, upload-time = "2026-05-29T23:12:07.971Z" },
     { url = "https://files.pythonhosted.org/packages/52/b8/83b1f563925b290f2d11a01a77a84013ba56052fe3653a5bef3ccfbb43d6/cuda_bindings-13.3.1-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c3c772dfff49681541d59630c90f858e173ac926b9c593a2b7123f2a1043cc76", size = 5809771, upload-time = "2026-05-29T23:12:10.422Z" },
     { url = "https://files.pythonhosted.org/packages/12/20/e79b4bfe98f075195afb6343d41c498f9dbd2d161d7021d4d28bceb83581/cuda_bindings-13.3.1-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:36febb7c1079d68a981dbbd8d5a67235b399802b82075c9388624719607e52b9", size = 6358584, upload-time = "2026-05-29T23:12:12.767Z" },
-    { url = "https://files.pythonhosted.org/packages/27/2a/b59bcac016ab9985d6b48a5d05b0d698461a159ca03ee11c4abd54da2ac4/cuda_bindings-13.3.1-cp314-cp314t-win_amd64.whl", hash = "sha256:61120b5e4f4a63f67efd7e7396914cb9ef871bb1f0021e990fb70277be240a4d", size = 6740329, upload-time = "2026-05-29T23:12:15.153Z" },
 ]
 
 [[package]]
@@ -700,43 +695,43 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cublas", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cuda-nvrtc", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cuda-runtime", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cufft", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cufile", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cuda-cupti", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 curand = [
-    { name = "nvidia-curand", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-curand", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-cusolver", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-cusparse", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cublas", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cusolver", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cusparse", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cusparse", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cuda-nvrtc", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'linux' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-nvtx", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 
 [[package]]
@@ -950,10 +945,10 @@ name = "dmsuite"
 version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0a/41/451cd2c829e06cf2ea1b41159ed1bfcd8c3e1ffedb7e6f25d8855acd620f/dmsuite-0.3.0.tar.gz", hash = "sha256:22a2ec1e418d80fcf6c999b440cc8c328e8caf646c5360cf1b1629a0dc02ddfb", size = 31530, upload-time = "2023-03-01T23:47:00.705Z" }
 wheels = [
@@ -1088,11 +1083,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.2.4"
+version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz", hash = "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d", size = 652444, upload-time = "2026-10-19T01:57:51.001Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl", hash = "sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e", size = 162475, upload-time = "2026-10-19T01:57:49.419Z" },
+    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
 ]
 
 [[package]]
@@ -1122,16 +1117,16 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "msgpack", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "optax", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "orbax-checkpoint", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "pyyaml", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "rich", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "tensorstore", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "treescope", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "typing-extensions", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "msgpack" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "optax" },
+    { name = "orbax-checkpoint" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "tensorstore" },
+    { name = "treescope" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d3/b3/d2effc3a26f61135a90c7b282473b8c7963d124856ce860743a12c99a0da/flax-0.12.8.tar.gz", hash = "sha256:1bb438775b967a3f1f42b9c3d4ddf1d2883cd6406589f9cecdc244634036bdc4", size = 15710344, upload-time = "2026-07-20T18:29:40.647Z" }
 wheels = [
@@ -1154,16 +1149,16 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "msgpack", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "optax", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "orbax-checkpoint", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "pyyaml", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "rich", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "tensorstore", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "treescope", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "msgpack" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "optax" },
+    { name = "orbax-checkpoint" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "tensorstore" },
+    { name = "treescope" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/78/67/58e872c2e9f99ce777df991f285b44748f83817b60eb6fcc5b78033a9509/flax-0.12.9.tar.gz", hash = "sha256:2870e491c32ad3360a40838b1b33cf1a8ae7f18a118681a767b08ad648ffc567", size = 15714212, upload-time = "2026-08-18T21:44:28.778Z" }
 wheels = [
@@ -1360,8 +1355,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cloudpickle" },
     { name = "farama-notifications" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fb/3a/6713c8a92c259fd7619dc93ff19e6e435463f20d3d7b180b14ce99074c10/gymnasium-1.4.0.tar.gz", hash = "sha256:9754f630a32abfdbb76386abe1bc1e706c982db2d62dfa119c9952eb2de7697d", size = 350436, upload-time = "2026-10-05T11:02:16.217Z" }
@@ -1374,11 +1369,11 @@ name = "gymnax"
 version = "0.0.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "gymnasium" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "matplotlib" },
     { name = "seaborn" },
 ]
@@ -1401,8 +1396,8 @@ name = "h5py"
 version = "3.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/db/33/acd0ce6863b6c0d7735007df01815403f5589a21ff8c2e1ee2587a38f548/h5py-3.16.0.tar.gz", hash = "sha256:a0dbaad796840ccaa67a4c144a0d0c8080073c34c76d5a6941d6818678ef2738", size = 446526, upload-time = "2026-03-06T13:49:08.07Z" }
 wheels = [
@@ -1490,8 +1485,8 @@ name = "httpcore2"
 version = "2.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/30/ff/b53af1b49bb2cb5fa97c92215614b173ca5c1a99ded80e2d52f15a94fa6d/httpcore2-2.14.0.tar.gz", hash = "sha256:4f57a1a8249fe6af589d935cfd456f1d13bbdcb0f0fc72af9142368fc94811d7", size = 69096, upload-time = "2026-10-18T16:29:21.898Z" }
 wheels = [
@@ -1518,12 +1513,12 @@ name = "httpx2"
 version = "2.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "httpcore2", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "httpx2-jsfetch", marker = "(python_full_version >= '3.12' and sys_platform == 'emscripten') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform != 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
+    { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
     { name = "idna" },
-    { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e8/67/58353f1848b4ba568e1ec22ea1e0d8e039f0bca5fde7e2d1f07739fd83e7/httpx2-2.14.0.tar.gz", hash = "sha256:47ad61a3c40282cd8d0dc96311531f00f5bfc71a066c6fe3b36d8f63fb9e4f6e", size = 102036, upload-time = "2026-10-18T16:29:22.627Z" }
 wheels = [
@@ -1547,7 +1542,7 @@ dependencies = [
     { name = "click" },
     { name = "filelock" },
     { name = "fsspec" },
-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
     { name = "httpx2" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -1577,28 +1572,28 @@ dependencies = [
     { name = "dmsuite" },
     { name = "gymnasium" },
     { name = "huggingface-hub" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 
 [package.optional-dependencies]
 all = [
     { name = "chex" },
     { name = "einops" },
-    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "gitpython" },
     { name = "gmsh" },
     { name = "gymnax" },
     { name = "h5py" },
     { name = "imageio" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "matplotlib" },
     { name = "mpi4py" },
     { name = "navix", marker = "python_full_version >= '3.12'" },
@@ -1624,14 +1619,14 @@ firedrake = [
 ]
 jax = [
     { name = "chex" },
-    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "gymnax" },
     { name = "imageio" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra != 'extra-8-hydrogym-all' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra != 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "matplotlib" },
     { name = "navix", marker = "python_full_version >= '3.12'" },
     { name = "omegaconf" },
@@ -1639,14 +1634,14 @@ jax = [
     { name = "tree-math" },
 ]
 jaxfluids = [
-    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "flax", version = "0.12.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "flax", version = "0.12.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "gitpython" },
     { name = "h5py" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "matplotlib" },
     { name = "omegaconf" },
     { name = "optax" },
@@ -1831,8 +1826,8 @@ name = "imageio"
 version = "2.38.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "pillow" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f1/be/027f866037034c8ccc1791a3df6d630d2e454233f7ba09fbff76ce5aed81/imageio-2.38.2.tar.gz", hash = "sha256:62e338ea5c19a5547521b3b590a8a9ed1177e5d6c3fd1df076029053eacc73ca", size = 404125, upload-time = "2026-11-16T08:43:45.488Z" }
@@ -1854,7 +1849,7 @@ name = "ipykernel"
 version = "7.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "appnope", marker = "sys_platform == 'darwin' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "appnope", marker = "sys_platform == 'darwin'" },
     { name = "comm" },
     { name = "debugpy" },
     { name = "ipython" },
@@ -1878,17 +1873,17 @@ name = "ipython"
 version = "9.16.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "ipython-pygments-lexers" },
     { name = "jedi" },
     { name = "matplotlib-inline" },
-    { name = "pexpect", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "pexpect", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
     { name = "prompt-toolkit" },
-    { name = "psutil", marker = "(sys_platform != 'cygwin' and sys_platform != 'emscripten') or (sys_platform == 'cygwin' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'cygwin' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "psutil", marker = "sys_platform != 'cygwin' and sys_platform != 'emscripten'" },
     { name = "pygments" },
     { name = "stack-data" },
     { name = "traitlets" },
-    { name = "typing-extensions", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/06/96/b150fe7e25a5a29ae9ac1374e71488639605d39a1ea4abb74c9ce33af235/ipython-9.16.1.tar.gz", hash = "sha256:5a3d1f9a47ff216d6cf9cf863124f6a2c1a198d1354c546a4d24a370a283b64c", size = 4515302, upload-time = "2026-08-03T08:36:15.571Z" }
 wheels = [
@@ -1982,11 +1977,11 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "ml-dtypes", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "opt-einsum", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "ml-dtypes" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "opt-einsum" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d2/73/eb91d98fcadfa2cbcfdd4e417ab116e47eb20882acc5ee678e47c35d6b57/jax-0.10.2.tar.gz", hash = "sha256:bf77428a8c2e6904c4f46d5ab12aa5cfc6cad2179f07f7e4c0fc75ac86ef0639", size = 2775110, upload-time = "2026-06-17T23:44:57.818Z" }
 wheels = [
@@ -2009,11 +2004,11 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "ml-dtypes", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "opt-einsum", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "ml-dtypes" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "opt-einsum" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/90/aa/c3b6ac3863a490661e255d2356802b54d57b533460fa221d30743d81a6c1/jax-0.11.1.tar.gz", hash = "sha256:43e0d45b1dac002eca04c2de73298395225dd0d4651e3f573a540eaa18abfd80", size = 2864119, upload-time = "2026-08-17T20:31:29.938Z" }
 wheels = [
@@ -2033,9 +2028,9 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "ml-dtypes", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "ml-dtypes" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" } },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/2c/7038fc73154307389631b5b2dbe5ac529e1918eecc19a27e6644ad114bbf/jaxlib-0.10.2-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:5a98873fc867623b81f2bee15d554b8edd6588a183d01fa50d21b1e3db96ff2b", size = 61429039, upload-time = "2026-06-17T23:43:44.858Z" },
@@ -2078,9 +2073,9 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "ml-dtypes", marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "ml-dtypes" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" } },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6a/b4/9a7caf8704536e694ab8b4286eb4afa2224f3f75283f370d2246343e7bbc/jaxlib-0.11.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:384f633331c012491ccd65c38d47cd80d4131f5b3852694766bffa9385ddc9f3", size = 63173264, upload-time = "2026-08-17T20:30:07.721Z" },
@@ -2270,10 +2265,10 @@ dependencies = [
     { name = "jupyter-server-terminals" },
     { name = "nbconvert" },
     { name = "nbformat" },
-    { name = "overrides", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "overrides", marker = "python_full_version < '3.12'" },
     { name = "packaging" },
     { name = "prometheus-client" },
-    { name = "pywinpty", marker = "os_name == 'nt' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "pywinpty", marker = "os_name == 'nt'" },
     { name = "pyzmq" },
     { name = "send2trash" },
     { name = "terminado" },
@@ -2291,7 +2286,7 @@ name = "jupyter-server-terminals"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pywinpty", marker = "os_name == 'nt' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "pywinpty", marker = "os_name == 'nt'" },
     { name = "terminado" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f4/a7/bcd0a9b0cbba88986fe944aaaf91bfda603e5a50bda8ed15123f381a3b2f/jupyter_server_terminals-0.5.4.tar.gz", hash = "sha256:bbda128ed41d0be9020349f9f1f2a4ab9952a73ed5f5ac9f1419794761fb87f5", size = 31770, upload-time = "2026-01-14T16:53:20.213Z" }
@@ -2317,7 +2312,7 @@ dependencies = [
     { name = "packaging" },
     { name = "tornado" },
     { name = "traitlets" },
-    { name = "typing-extensions", marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/8d/995cc142f6083346b35e7d3eadc5a6717ee89ce64ea53577010ac493bc3c/jupyterlab-4.6.4.tar.gz", hash = "sha256:404f49b081819378524886c9db66dba57a5565981eff885830df1baba3a17df5", size = 28335647, upload-time = "2026-09-21T15:25:18.779Z" }
 wheels = [
@@ -2579,8 +2574,8 @@ dependencies = [
     { name = "cycler" },
     { name = "fonttools" },
     { name = "kiwisolver" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "packaging" },
     { name = "pillow" },
     { name = "pyparsing" },
@@ -2684,8 +2679,8 @@ name = "ml-dtypes"
 version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/12/72/307d7c4bd0600601c7133fba5cb78af7db968152951c1cd473abb1cda782/ml_dtypes-0.6.0.tar.gz", hash = "sha256:5e60251d32ced5598972e4d5e06a2f044341f9291402551a3f6f0ec44f9299b0", size = 3032327, upload-time = "2026-08-13T14:14:40.215Z" }
 wheels = [
@@ -2900,8 +2895,8 @@ name = "nbconvert"
 version = "7.17.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "beautifulsoup4", version = "4.6.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "beautifulsoup4", version = "4.6.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
+    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
     { name = "bleach", extra = ["css"] },
     { name = "defusedxml" },
     { name = "jinja2" },
@@ -3177,12 +3172,11 @@ name = "nvidia-cublas"
 version = "13.1.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cuda-nvrtc" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a7/a1/0bd24ee8c8d03adac032fd2909426a00c88f8c57961b1277ded97f91119f/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:b7a210458267ac818974c53038fbec2e969d5c99f305ab15c72522fa9f001dd5", size = 542848918, upload-time = "2026-04-08T18:46:22.985Z" },
     { url = "https://files.pythonhosted.org/packages/3b/cd/154ca20c38269e05eff77c1464e6c1da89f50a6390b565e9d82e06bc11e1/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:37936a16db8fe4ac1f065c2139360608a543a09275cb1a1af612e08cfa065436", size = 423138758, upload-time = "2026-04-08T18:46:58.655Z" },
-    { url = "https://files.pythonhosted.org/packages/45/9e/2f562daf80eb8f7a685fb7bea4fda71f6048e4f359d6fdd1b6e70206cb2f/nvidia_cublas-13.1.1.3-py3-none-win_amd64.whl", hash = "sha256:b6cdce694e47ff6aadf0a69df1cab6628d696f5ff56e8d16af50309d855fa20f", size = 404358158, upload-time = "2026-04-08T18:47:26.987Z" },
 ]
 
 [[package]]
@@ -3192,7 +3186,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2a/2a/80353b103fc20ce05ef51e928daed4b6015db4aaa9162ed0997090fe2250/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_aarch64.whl", hash = "sha256:796bd679890ee55fb14a94629b698b6db54bcfd833d391d5e94017dd9d7d3151", size = 10310827, upload-time = "2025-09-04T08:26:42.012Z" },
     { url = "https://files.pythonhosted.org/packages/33/6d/737d164b4837a9bbd202f5ae3078975f0525a55730fe871d8ed4e3b952b0/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl", hash = "sha256:4eb01c08e859bf924d222250d2e8f8b8ff6d3db4721288cf35d14252a4d933c8", size = 10715597, upload-time = "2025-09-04T08:26:51.312Z" },
-    { url = "https://files.pythonhosted.org/packages/ad/df/b74b10025c1205695c5676373f2edd3e87a7202cc62ead0dfbc373b0f6ea/nvidia_cuda_cupti-13.0.85-py3-none-win_amd64.whl", hash = "sha256:683f58d301548deeefcb8f6fac1b8d907691b9d8b18eccab417f51e362102f00", size = 7736776, upload-time = "2025-09-04T08:38:08.38Z" },
 ]
 
 [[package]]
@@ -3202,7 +3195,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c3/68/483a78f5e8f31b08fb1bb671559968c0ca3a065ac7acabfc7cee55214fd6/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:ad9b6d2ead2435f11cbb6868809d2adeeee302e9bb94bcf0539c7a40d80e8575", size = 90215200, upload-time = "2025-09-04T08:28:44.204Z" },
     { url = "https://files.pythonhosted.org/packages/b7/dc/6bb80850e0b7edd6588d560758f17e0550893a1feaf436807d64d2da040f/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d27f20a0ca67a4bb34268a5e951033496c5b74870b868bacd046b1b8e0c3267b", size = 43015449, upload-time = "2025-09-04T08:28:20.239Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/af/345fedb9f4c76c84ab4fa445b36bd4048a4d9db60e6bc76b4f913ff4b852/nvidia_cuda_nvrtc-13.0.88-py3-none-win_amd64.whl", hash = "sha256:6bcd4e7f8e205cbe644f5a98f2f799bef9556fefc89dd786e79a16312ce49872", size = 76807835, upload-time = "2025-09-04T08:39:15.274Z" },
 ]
 
 [[package]]
@@ -3212,7 +3204,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/87/4f/17d7b9b8e285199c58ce28e31b5c5bbaa4d8271af06a89b6405258245de2/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ef9bcbe90493a2b9d810e43d249adb3d02e98dd30200d86607d8d02687c43f55", size = 2261060, upload-time = "2025-10-09T08:55:15.78Z" },
     { url = "https://files.pythonhosted.org/packages/2e/24/d1558f3b68b1d26e706813b1d10aa1d785e4698c425af8db8edc3dced472/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:7f82250d7782aa23b6cfe765ecc7db554bd3c2870c43f3d1821f1d18aebf0548", size = 2243632, upload-time = "2025-10-09T08:55:36.117Z" },
-    { url = "https://files.pythonhosted.org/packages/b7/94/6b867483bec07da24ffa32736c79fabb94ef3a7af4d787a9d4a974868576/nvidia_cuda_runtime-13.0.96-py3-none-win_amd64.whl", hash = "sha256:f79298c8a098cec150a597c8eba58ecdab96e3bdc4b9bc4f9983635031740492", size = 2927037, upload-time = "2025-10-09T09:04:23.782Z" },
 ]
 
 [[package]]
@@ -3220,12 +3211,11 @@ name = "nvidia-cudnn-cu13"
 version = "9.20.0.48"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cublas" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/c5/83384d846b2fd17c44bd499b36c75a45ed4f095fbbb2252294e89cea5c5c/nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:e31454ae00094b0c55319d9d15b6fa2fc50a9e1c0f5c8c80fb75258234e731e1", size = 444574296, upload-time = "2026-03-09T19:28:27.751Z" },
     { url = "https://files.pythonhosted.org/packages/6e/5e/edb9c0ae051602c3ccaffe424256463636d639e27d7f302dde9975ef9e7a/nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:0c45dd8eeb50b603f07995b1b300c62ffe6a1980482b82b3bcf94a4ca9d49304", size = 366173588, upload-time = "2026-03-09T19:29:34.474Z" },
-    { url = "https://files.pythonhosted.org/packages/78/39/21507455b1bca8b5702a9e9fc6ce73735f216f558dac2c9ede58e4d456b8/nvidia_cudnn_cu13-9.20.0.48-py3-none-win_amd64.whl", hash = "sha256:af8139732b99c0118be65ea5aac97f0d46018f8c552889e49d2fb0c6261a4a24", size = 350712614, upload-time = "2026-03-09T19:31:11.398Z" },
 ]
 
 [[package]]
@@ -3233,12 +3223,11 @@ name = "nvidia-cufft"
 version = "12.0.0.61"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8b/ae/f417a75c0259e85c1d2f83ca4e960289a5f814ed0cea74d18c353d3e989d/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2708c852ef8cd89d1d2068bdbece0aa188813a0c934db3779b9b1faa8442e5f5", size = 214053554, upload-time = "2025-09-04T08:31:38.196Z" },
     { url = "https://files.pythonhosted.org/packages/a8/2f/7b57e29836ea8714f81e9898409196f47d772d5ddedddf1592eadb8ab743/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:6c44f692dce8fd5ffd3e3df134b6cdb9c2f72d99cf40b62c32dde45eea9ddad3", size = 214085489, upload-time = "2025-09-04T08:31:56.044Z" },
-    { url = "https://files.pythonhosted.org/packages/85/b2/f8af21a2ed1beed337a6a02c5a28aeb85441f4d578ec3d529543c775ea4b/nvidia_cufft-12.0.0.61-py3-none-win_amd64.whl", hash = "sha256:2abce5b39d2f5ae12730fb7e5db6696533e36c26e2d3e8fd1750bdd2853364eb", size = 213342123, upload-time = "2025-09-04T08:40:51.145Z" },
 ]
 
 [[package]]
@@ -3257,7 +3246,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1e/72/7c2ae24fb6b63a32e6ae5d241cc65263ea18d08802aaae087d9f013335a2/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:133df5a7509c3e292aaa2b477afd0194f06ce4ea24d714d616ff36439cee349a", size = 61962106, upload-time = "2025-08-04T10:21:41.128Z" },
     { url = "https://files.pythonhosted.org/packages/a5/9f/be0a41ca4a4917abf5cb9ae0daff1a6060cc5de950aec0396de9f3b52bc5/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc", size = 59544258, upload-time = "2025-08-04T10:22:03.992Z" },
-    { url = "https://files.pythonhosted.org/packages/99/27/72103153b1ffc00e09fdc40ac970235343dcd1ea8bd762e84d2d73219ffa/nvidia_curand-10.4.0.35-py3-none-win_amd64.whl", hash = "sha256:65b1710aa6961d326b411e314b374290904c5ddf41dc3f766ebc3f1d7d4ca69f", size = 55242481, upload-time = "2025-08-04T10:30:41.831Z" },
 ]
 
 [[package]]
@@ -3265,14 +3253,13 @@ name = "nvidia-cusolver"
 version = "12.0.4.66"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-cusparse", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cublas" },
+    { name = "nvidia-cusparse" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/c3/b30c9e935fc01e3da443ec0116ed1b2a009bb867f5324d3f2d7e533e776b/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:02c2457eaa9e39de20f880f4bd8820e6a1cfb9f9a34f820eb12a155aa5bc92d2", size = 223467760, upload-time = "2025-09-04T08:33:04.222Z" },
     { url = "https://files.pythonhosted.org/packages/5f/67/cba3777620cdacb99102da4042883709c41c709f4b6323c10781a9c3aa34/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:0a759da5dea5c0ea10fd307de75cdeb59e7ea4fcb8add0924859b944babf1112", size = 200941980, upload-time = "2025-09-04T08:33:22.767Z" },
-    { url = "https://files.pythonhosted.org/packages/99/ef/332a0101260ca78a1daef046bf0b06199e8ed4dac1d2aa698289c358169c/nvidia_cusolver-12.0.4.66-py3-none-win_amd64.whl", hash = "sha256:16515bd33a8e76bb54d024cfa068fa68d30e80fc34b9e1090813ea9362e0cb65", size = 193551444, upload-time = "2025-09-04T08:41:46.813Z" },
 ]
 
 [[package]]
@@ -3280,12 +3267,11 @@ name = "nvidia-cusparse"
 version = "12.6.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-nvjitlink" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f8/94/5c26f33738ae35276672f12615a64bd008ed5be6d1ebcb23579285d960a9/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:80bcc4662f23f1054ee334a15c72b8940402975e0eab63178fc7e670aa59472c", size = 162155568, upload-time = "2025-09-04T08:33:42.864Z" },
     { url = "https://files.pythonhosted.org/packages/fa/18/623c77619c31d62efd55302939756966f3ecc8d724a14dab2b75f1508850/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2b3c89c88d01ee0e477cb7f82ef60a11a4bcd57b6b87c33f789350b59759360b", size = 145942937, upload-time = "2025-09-04T08:33:58.029Z" },
-    { url = "https://files.pythonhosted.org/packages/02/b0/b043d6f3480f102f885cf87fc3ffd3edcb5e23b855025a50e2ef4d059185/nvidia_cusparse-12.6.3.3-py3-none-win_amd64.whl", hash = "sha256:cbcf42feb737bd7ec15b4c0a63e62351886bd3f975027b8815d7f720a2b5ea79", size = 143783033, upload-time = "2025-09-04T08:42:12.391Z" },
 ]
 
 [[package]]
@@ -3295,7 +3281,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/46/e1/cdc1797eadf82d3a9a575a19b33fdc871a97edbec42c00b5b5e914f4aff4/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:4dca476c50bf4780d46cd0bfbd82e2bc10a08e4fef7950917ce8d7578d22a23f", size = 221051344, upload-time = "2025-09-05T18:49:51.289Z" },
     { url = "https://files.pythonhosted.org/packages/34/7d/2661f2fb3ac4302f3a246f5fc030213ac60c1fe0bce84f9783dbd831dbb7/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:786ce87568c303fadb5afcc7102d454cd3040d75f6f8626f5db460d1871f4dd0", size = 170148586, upload-time = "2025-09-05T18:50:50.248Z" },
-    { url = "https://files.pythonhosted.org/packages/31/83/f3647ce26916c94a6ca4ff1810623e2c405cff2dea6e78d29516b2514df9/nvidia_cusparselt_cu13-0.8.1-py3-none-win_amd64.whl", hash = "sha256:dccbd362f91a7b9024d1f55ee9f548ac065027ff15d8c8b0db889ab3a8f31215", size = 156885108, upload-time = "2025-09-05T18:51:35.958Z" },
 ]
 
 [[package]]
@@ -3314,7 +3299,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f0/ee/580ca6f29dcab0221db8706badca1bbbb084f1975c4d4e83329c3a7e31f0/nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:26a6de7fb4c8fdaa7703d3dad720d6d427ddfea5c48a528fd97c11733ad830e5", size = 40742423, upload-time = "2026-05-26T16:54:51.613Z" },
     { url = "https://files.pythonhosted.org/packages/69/30/45414e35ff2eee7db3da037e5707037ccf9d2b5218ffbdb055ea4d5aa98a/nvidia_nvjitlink-13.3.33-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ce48b37dfeb3cb1eae4cf85adacb47d7a6539ea2272870c9a3628ce275c2037e", size = 39168635, upload-time = "2026-05-26T16:54:13.906Z" },
-    { url = "https://files.pythonhosted.org/packages/67/f2/ec9c05a108095828dfc58840978c627b3c313fdf2a567c6de9ffbbb46901/nvidia_nvjitlink-13.3.33-py3-none-win_amd64.whl", hash = "sha256:4297ee49639b4f2e07255a1d69b3acc7ab2d011bb892b403e91ac98368962e3b", size = 37766359, upload-time = "2026-05-26T17:11:28.96Z" },
 ]
 
 [[package]]
@@ -3333,7 +3317,6 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c2/f3/d86c845465a2723ad7e1e5c36dcd75ddb82898b3f53be47ebd429fb2fa5d/nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:4936d1d6780fbe68db454f5e72a42ff64d1fd6397df9f363ae786930fd5c1cd4", size = 148047, upload-time = "2025-09-04T08:29:01.761Z" },
     { url = "https://files.pythonhosted.org/packages/a8/64/3708a90d1ebe202ffdeb7185f878a3c84d15c2b2c31858da2ce0583e2def/nvidia_nvtx-13.0.85-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:cb7780edb6b14107373c835bf8b72e7a178bac7367e23da7acb108f973f157a6", size = 148878, upload-time = "2025-09-04T08:28:53.627Z" },
-    { url = "https://files.pythonhosted.org/packages/d2/50/0e2220f8620a177de994211186ffc5bfa9f2ce1e1282797f8f90096f9f88/nvidia_nvtx-13.0.85-py3-none-win_amd64.whl", hash = "sha256:d66ea44254dd3c6eacc300047af6e1288d2269dd072b417e0adffbf479e18519", size = 137066, upload-time = "2025-09-04T08:39:25.649Z" },
 ]
 
 [[package]]
@@ -3408,7 +3391,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "googleapis-common-protos", marker = "python_full_version >= '3.12'" },
     { name = "opentelemetry-api", marker = "python_full_version >= '3.12'" },
-    { name = "opentelemetry-exporter-http-transport", extra = ["requests"], marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "opentelemetry-exporter-http-transport", extra = ["requests"], marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
     { name = "opentelemetry-exporter-otlp-common", marker = "python_full_version >= '3.12'" },
     { name = "opentelemetry-exporter-otlp-proto-common", marker = "python_full_version >= '3.12'" },
     { name = "opentelemetry-proto", marker = "python_full_version >= '3.12'" },
@@ -3475,12 +3458,12 @@ version = "0.2.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "jaxlib", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "jaxlib", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b1/45/103ec6ed4594cf8dec67e29ef3f72bb5530a86db4e28a354110e8fc8425b/optax-0.2.9.tar.gz", hash = "sha256:fcaa7e34c37ab2875c72d91e55374ff02a7ef6463b79fdb45bd3d65c6d4d61c5", size = 314052, upload-time = "2026-11-11T18:36:36.667Z" }
 wheels = [
@@ -3496,12 +3479,12 @@ dependencies = [
     { name = "aiofiles" },
     { name = "etils", extra = ["epath", "epy"] },
     { name = "humanize" },
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "msgpack" },
-    { name = "nest-asyncio", marker = "sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nest-asyncio", marker = "sys_platform == 'win32'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "prometheus-client" },
     { name = "protobuf" },
     { name = "psutil" },
@@ -3509,7 +3492,7 @@ dependencies = [
     { name = "simplejson" },
     { name = "tensorstore" },
     { name = "typing-extensions" },
-    { name = "uvloop", marker = "sys_platform != 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "uvloop", marker = "sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d6/b2/7f709a61337465826c7d2acdb98285fa6270e90ba59b76a1f42bcb18bfe2/orbax_checkpoint-0.12.4.tar.gz", hash = "sha256:5e6e14b6ca4a7979e04e6769afa0a39dd535bb4b9bf9af64bdf5b55ca44eb795", size = 749838, upload-time = "2026-08-12T21:05:15.856Z" }
 wheels = [
@@ -3539,10 +3522,10 @@ name = "pandas"
 version = "3.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "python-dateutil" },
-    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/17/ca/24c6bc92aca3d366146358e47f1d374c0e1a50763ef226fc71eff20a63fb/pandas-3.1.1.tar.gz", hash = "sha256:05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859", size = 5936163, upload-time = "2026-11-04T15:08:01.994Z" }
 wheels = [
@@ -3622,8 +3605,8 @@ version = "1.27.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "gymnasium" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e5/14/2c089f488135e699db7d473490b6ceb84df5b470b4bc64f435d9b42041e9/pettingzoo-1.27.0.tar.gz", hash = "sha256:d61210fff2ba59f54e191796dc8b16b37d201137b28882f4c96dd7121a749033", size = 472105, upload-time = "2026-08-13T18:02:41.809Z" }
@@ -3636,7 +3619,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'emscripten' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (sys_platform == 'win32' and extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -4075,8 +4058,8 @@ version = "2.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "xarray" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/24/69/4c2100bddf26d555e6062d8180ce41fc572cb8382c6fd2fc2ab9ad73acc8/pymech-2.0.1.tar.gz", hash = "sha256:b4976b766221fcb78767bc2ddff16ac625f37c12054a74b1307ff7043173d805", size = 56616, upload-time = "2024-11-20T17:53:44.781Z" }
@@ -4098,7 +4081,7 @@ name = "pytest"
 version = "9.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -4170,8 +4153,8 @@ version = "0.46.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pillow" },
     { name = "pooch" },
     { name = "scooby" },
@@ -4263,7 +4246,7 @@ name = "pyzmq"
 version = "27.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "cffi", marker = "implementation_name == 'pypy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e7/8d/5b3d5631c2f4b4b8862f64cd0c9eb777b5710eeb5125b4be8dd0a200a4c0/pyzmq-27.2.0.tar.gz", hash = "sha256:54d4259d1bfae24ecdb5ca79f7acc2eac6c286a02d6a0ae617797cb45f0726d3", size = 292316, upload-time = "2026-08-20T19:08:21.19Z" }
 wheels = [
@@ -4317,7 +4300,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "rpds-py" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz", hash = "sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8", size = 78036, upload-time = "2025-10-13T15:30:48.871Z" }
 wheels = [
@@ -4535,7 +4518,7 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7a/97/5a3609c4f8d58b039179648e62dd220f89864f56f7357f5d4f45c29eb2cc/scipy-1.17.1.tar.gz", hash = "sha256:95d8e012d8cb8816c226aef832200b1d45109ed4464303e997c5b13122b297c0", size = 30573822, upload-time = "2026-02-23T00:26:24.851Z" }
 wheels = [
@@ -4617,7 +4600,7 @@ resolution-markers = [
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", hash = "sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307", size = 30781235, upload-time = "2026-08-21T23:28:50.599Z" }
 wheels = [
@@ -4678,8 +4661,8 @@ version = "0.13.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/86/59/a451d7420a77ab0b98f7affa3a1d78a313d2f7281a57afb1a34bae8ab412/seaborn-0.13.2.tar.gz", hash = "sha256:93e60a40988f4d65e9f4885df477e2fdaff6b73a9ded434c1ab356dd57eefff7", size = 1457696, upload-time = "2024-01-25T13:21:52.551Z" }
@@ -4826,8 +4809,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cloudpickle" },
     { name = "gymnasium" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "torch" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ab/86/fb86bf20bc2321d14a5a40221119043186efaebe2490e1038d17e4a4783e/stable_baselines3-2.9.2.tar.gz", hash = "sha256:8af267e9513343f481b3f0680b7740ad79a746873db24f18a9fb2edcbd9a2df7", size = 223761, upload-time = "2026-10-26T09:35:30.876Z" }
@@ -4855,8 +4838,8 @@ version = "3.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "gymnasium" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "tinyscaler" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/16/a1/7b807a152e4d4ad2fb5ac1b34300adbfc64f3cd30e23a79a46412e0804d6/supersuit-3.11.0.tar.gz", hash = "sha256:fbf1aff42bd084945aa86205af750b6cf5e7bbd864ddcd61d90142267a96afae", size = 34798, upload-time = "2026-05-31T22:27:37.221Z" }
@@ -4884,8 +4867,8 @@ dependencies = [
     { name = "absl-py" },
     { name = "grpcio" },
     { name = "markdown" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "packaging" },
     { name = "pillow" },
     { name = "protobuf" },
@@ -4913,8 +4896,8 @@ version = "0.1.85"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ml-dtypes" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/26/16/a6530387ed22d07e974af2ef55e34fb19a7251a6911c85a0be029a4dcf9c/tensorstore-0.1.85.tar.gz", hash = "sha256:26698bded0278e98e0988eb8f7d76ad248762afc5f55a38b9122ffd1474e505f", size = 7317948, upload-time = "2026-08-05T15:35:56.098Z" }
 wheels = [
@@ -4949,8 +4932,8 @@ name = "terminado"
 version = "0.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "os_name != 'nt' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "pywinpty", marker = "os_name == 'nt' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "ptyprocess", marker = "os_name != 'nt'" },
+    { name = "pywinpty", marker = "os_name == 'nt'" },
     { name = "tornado" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/8a/11/965c6fd8e5cc254f1fe142d547387da17a8ebfd75a3455f637c663fb38a0/terminado-0.18.1.tar.gz", hash = "sha256:de09f2c4b85de4765f7714688fff57d3e75bad1f909b589fde880460c753fd2e", size = 32701, upload-time = "2024-03-12T14:34:39.026Z" }
@@ -4992,8 +4975,8 @@ name = "tinyscaler"
 version = "1.2.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/59/6b6495fe9bb3153306a4bd6dd24c78ff74eaf64f90fc6e545ede0574cfbe/tinyscaler-1.2.8.tar.gz", hash = "sha256:0ce3b77562f1db74b2035ccaf62807af043333ce655e71effd6ec85fbf8ded06", size = 156935, upload-time = "2024-08-02T19:25:10.976Z" }
 wheels = [
@@ -5100,19 +5083,19 @@ name = "torch"
 version = "2.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-bindings", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
+    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "sys_platform == 'linux'" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },
     { name = "networkx" },
-    { name = "nvidia-cudnn-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-cusparselt-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nccl-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "nvidia-nvshmem-cu13", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "nvidia-cudnn-cu13", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cusparselt-cu13", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-nccl-cu13", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-nvshmem-cu13", marker = "sys_platform == 'linux'" },
     { name = "setuptools" },
     { name = "sympy" },
-    { name = "triton", marker = "sys_platform == 'linux' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "triton", marker = "sys_platform == 'linux'" },
     { name = "typing-extensions" },
 ]
 wheels = [
@@ -5179,7 +5162,7 @@ name = "tqdm"
 version = "4.70.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/21/3b/6c24bec5be5e743ffd99576daa5cc077722fc7d5bbc00bd133fa0c698dc6/tqdm-4.70.0.tar.gz", hash = "sha256:55b0b0dbd97462d06ebee91e4dac24ed4d4702be82b24f07e6c1d27e08cea220", size = 795438, upload-time = "2026-07-27T11:33:15.271Z" }
 wheels = [
@@ -5200,8 +5183,8 @@ name = "tree-math"
 version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version < '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-8-hydrogym-all') or (python_full_version >= '3.12' and extra == 'extra-8-hydrogym-jax') or (python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "jax", version = "0.11.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ba/00/9456bd62fd34d4318e3cb93811e6a05ac016f879612b5573e7f1b6e803f7/tree-math-0.2.1.tar.gz", hash = "sha256:77613c2360e067b16c0738b32e7d64aa5e1167e609ca1a32b6fa05dcb0d330bb", size = 16360, upload-time = "2024-04-04T01:01:18.215Z" }
 wheels = [
@@ -5213,8 +5196,8 @@ name = "treescope"
 version = "0.1.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f0/2a/d13d3c38862632742d2fe2f7ae307c431db06538fd05ca03020d207b5dcc/treescope-0.1.10.tar.gz", hash = "sha256:20f74656f34ab2d8716715013e8163a0da79bdc2554c16d5023172c50d27ea95", size = 138870, upload-time = "2025-08-08T05:43:48.048Z" }
 wheels = [
@@ -5603,8 +5586,8 @@ name = "xarray"
 version = "2026.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
-    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-8-hydrogym-all' and extra == 'group-8-hydrogym-docs') or (extra == 'extra-8-hydrogym-jax' and extra == 'group-8-hydrogym-docs')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "packaging" },
     { name = "pandas" },
 ]
